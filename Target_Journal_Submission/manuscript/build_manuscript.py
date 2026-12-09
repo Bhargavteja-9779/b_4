@@ -38,12 +38,14 @@ from docx.oxml.ns import qn
 from docx.shared import Mm, Pt
 
 ROOT = Path(__file__).resolve().parents[1]
-MODE = "quick" if "--quick" in sys.argv else "full"
-SRC = ROOT / "manuscript" / "source" / ("manuscript.md" if MODE == "full" else "manuscript_test.md")
-OUT = ROOT / "manuscript" / ("Final_Manuscript.docx" if MODE == "full" else "test_build.docx")
-RES = ROOT / "results" if MODE == "full" else ROOT / "results" / "quick"
-TABLES = ROOT / "tables" if MODE == "full" else RES / "tables"
-FIGS = ROOT / "figures" if MODE == "full" else RES / "figures"
+MODE = "quick" if "--quick" in sys.argv else ("supp" if "--supp" in sys.argv else "full")
+SRC = ROOT / "manuscript" / "source" / {"full": "manuscript.md", "quick": "manuscript_test.md", "supp": "supplement.md"}[MODE]
+OUT = {"full": ROOT / "manuscript" / "Final_Manuscript.docx", "quick": ROOT / "manuscript" / "test_build.docx",
+       "supp": ROOT / "supplementary" / "Supplementary_Material.docx"}[MODE]
+RES = ROOT / "results" / "quick" if MODE == "quick" else ROOT / "results"
+TABLES = RES / "tables" if MODE == "quick" else ROOT / "tables"
+FIGS = RES / "figures" if MODE == "quick" else ROOT / "figures"
+PREFIX = "S" if MODE == "supp" else ""
 VER = {r["key"]: r for r in json.load(open(ROOT / "supplementary" / "literature" / "citation_verification.json"))}
 METRICS = json.load(open(RES / "metrics.json"))
 STATS = json.load(open(RES / "statistics.json"))
@@ -261,7 +263,7 @@ def set_cell_border(table):
 def add_table(doc, csv: str, colspec: list[tuple[str, str, str]], caption: str, number: int):
     df = pd.read_csv(TABLES / f"{csv}.csv")
     cap = para(doc, "", space_after=4, keep_next=True)
-    add_inline(cap, f"**Table {number}.** {caption}", 10)
+    add_inline(cap, f"**Table {PREFIX}{number}.** {caption}", 10)
     t = doc.add_table(rows=1, cols=len(colspec))
     t.alignment = WD_TABLE_ALIGNMENT.CENTER
     set_cell_border(t)
@@ -300,10 +302,22 @@ def add_figure(doc, fname: str, width_mm: float, caption: str, number: int):
     p.paragraph_format.keep_with_next = True
     p.add_run().add_picture(str(f), width=Mm(width_mm))
     cap = para(doc, "", space_after=10)
-    add_inline(cap, f"**Figure {number}.** {caption}", 10)
+    add_inline(cap, f"**Figure {PREFIX}{number}.** {caption}", 10)
 
 
 # -------------------------------------------------------------------------------------------------- the build
+def check_cross_references(text: str, n_fig: int, n_tab: int) -> None:
+    """Every 'Figure N' / 'Table N' mentioned in the text must exist, and every figure/table must be mentioned."""
+    body = re.sub(r"<<(FIGURE|TABLE)[^>]*>>", "", text)
+    for kind, n in (("Figure", n_fig), ("Table", n_tab)):
+        cited = {int(m) for m in re.findall(rf"{kind}s? (\d+)", body)}
+        cited |= {int(m) for grp in re.findall(rf"{kind}s? (\d+(?:[,–-]\d+)*)", body) for m in re.findall(r"\d+", grp)}
+        bad = sorted(c for c in cited if c < 1 or c > n)
+        missing = [i for i in range(1, n + 1) if i not in cited]
+        if bad or missing:
+            raise ValueError(f"{kind} cross-reference problem: mentioned but not defined {bad}; defined but not mentioned {missing}")
+
+
 def parse_source(text: str):
     blocks, cur = [], []
     for line in text.split("\n"):
@@ -326,6 +340,9 @@ def main() -> None:
     else:
         text = SRC.read_text()
     text = re.sub(r"\{\{([^}]+)\}\}", lambda m: resolve_number(m.group(1)), text)
+    for bad in ("TODO", "TBD", "FIXME", "XXX", "{{", "}}", "nan%", " nan "):
+        if bad in text:
+            raise ValueError(f"unfinished text marker in manuscript source: {bad!r}")
     blocks = parse_source(text)
     doc = Document()
     sec = doc.sections[0]
@@ -377,10 +394,14 @@ def main() -> None:
         elif b.startswith("<<FIGURE"):
             _, f, w, cap = [x.strip() for x in b.strip("<>").split("|", 3)]
             figures.append((f, float(w), sub_citations(cap)))
+            if MODE == "supp":
+                add_figure(doc, f, float(w), sub_citations(cap), len(figures))
         elif b.startswith("<<TABLE"):
             _, csv, spec, cap = [x.strip() for x in b.strip("<>").split("|", 3)]
             cols = [tuple(c.split(":")) if c.count(":") == 2 else (c.split(":")[0], c.split(":")[1], "") for c in spec.split(",")]
             tables.append((csv, cols, sub_citations(cap)))
+            if MODE == "supp":
+                add_table(doc, csv, cols, sub_citations(cap), len(tables))
         elif b.startswith("@equation"):
             body = sub_citations(b.split("\n", 1)[1].strip())
             p = para(doc, "", space_after=8, align=WD_ALIGN_PARAGRAPH.CENTER)
@@ -403,19 +424,23 @@ def main() -> None:
         anchor._p.addprevious(p._p)
     anchor._p.getparent().remove(anchor._p)
     # tables (after references) then figure captions + figures
-    for i, (csv, cols, cap) in enumerate(tables, 1):
-        add_table(doc, csv, cols, cap, i)
-    for i, (f, w, cap) in enumerate(figures, 1):
-        add_figure(doc, f, w, cap, i)
+    if MODE != "supp":
+        for i, (csv, cols, cap) in enumerate(tables, 1):
+            add_table(doc, csv, cols, cap, i)
+        for i, (f, w, cap) in enumerate(figures, 1):
+            add_figure(doc, f, w, cap, i)
+    if MODE == "full":
+        check_cross_references(text, len(figures), len(tables))
     if "wc_par" in locals():
         add_inline(wc_par, f"Word count (main text): {n_words:,}; figures: {len(figures)}; tables: {len(tables)}.", 11, italic=True)
     doc.core_properties.title = title
     doc.core_properties.author = ""
     doc.save(OUT)
-    (ROOT / "manuscript" / "citation_audit.json").write_text(json.dumps(
+    tag = "" if MODE != "supp" else "_supplement"
+    (ROOT / "manuscript" / f"citation_audit{tag}.json").write_text(json.dumps(
         {"cited_keys": keys, "n_cited": len(keys), "all_verified": all(VER[k]["status"] == "VERIFIED" for k in keys),
          "dois": {k: VER[k].get("doi") for k in keys}}, indent=1))
-    (ROOT / "manuscript" / "number_audit.json").write_text(json.dumps(USED_NUMBERS, indent=1))
+    (ROOT / "manuscript" / f"number_audit{tag}.json").write_text(json.dumps(USED_NUMBERS, indent=1))
     print(f"wrote {OUT}  words={n_words} refs={len(keys)} figures={len(figures)} tables={len(tables)} numbers={len(USED_NUMBERS)}")
     if "--pdf" in sys.argv:
         subprocess.run(["soffice", "--headless", "--convert-to", "pdf", "--outdir", str(OUT.parent), str(OUT)], check=True,

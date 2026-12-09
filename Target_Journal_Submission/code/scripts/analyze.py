@@ -116,7 +116,9 @@ def main(mode: str = "full") -> None:
     SC = cell_means(S)
     PMc = PM.groupby(["dataset", "trait", "model", "protocol", "tag"], as_index=False).mean(numeric_only=True)
 
-    metrics: dict = {"n_records": int(len(df)), "proposed": proposed, "alpha": cfg["study"]["alpha"]}
+    metrics: dict = {"n_records": int(len(df)), "proposed": proposed, "alpha": cfg["study"]["alpha"],
+                     "n_trait_cells": int(SC[SC.tag == "main"][["dataset", "trait"]].drop_duplicates().shape[0]),
+                     "n_datasets": int(SC[SC.tag == "main"]["dataset"].nunique())}
     stats_out: dict = {"tests": [], "notes": {
         "unit": "one (dataset, trait) cell per model, seeds averaged (seeds are repeated measurements, not independent)",
         "multiplicity": "Holm-Bonferroni within each hypothesis family",
