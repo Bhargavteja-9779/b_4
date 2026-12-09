@@ -118,3 +118,15 @@
 2026-12-09 22:40:01,089 dataset wheat: 599 lines x 1183 markers, 10 groups
 2026-12-09 22:40:06,369 dataset rice: 315 lines x 10000 markers, 8 groups
 2026-12-09 22:40:12,318 dataset soynam: 5478 lines x 4315 markers, 40 groups
+2026-12-09 22:44:53,156 main soynam group s2 trait=yield done
+2026-12-09 22:50:15,109 main soynam group s2 trait=protein done
+2026-12-09 22:55:39,478 main soynam group s2 trait=oil done
+2026-12-09 23:00:46,820 main soynam group s2 trait=R8 done
+2026-12-09 23:02:15,850 main soynam group s3 trait=yield done
+2026-12-09 23:03:17,635 main soynam group s3 trait=protein done
+2026-12-09 23:04:14,767 main soynam group s3 trait=oil done
+2026-12-09 23:05:08,597 main soynam group s3 trait=R8 done
+2026-12-09 23:06:27,445 main soynam group s4 trait=yield done
+2026-12-09 23:07:21,751 main soynam group s4 trait=protein done
+2026-12-09 23:08:13,981 main soynam group s4 trait=oil done
+2026-12-09 23:09:10,027 main soynam group s4 trait=R8 done
