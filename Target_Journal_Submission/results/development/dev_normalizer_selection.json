@@ -1,0 +1,72 @@
+{
+  "validity_by_kind": {
+    "binned": 0.0173,
+    "linear": 0.019,
+    "isotonic": 0.08
+  },
+  "selected": "binned",
+  "detail": [
+    {
+      "kind": "binned",
+      "protocol": "group",
+      "coverage": 0.9089,
+      "bin_gap_mean": 0.0139,
+      "width_rel": 3.3837,
+      "validity": 0.0114
+    },
+    {
+      "kind": "binned",
+      "protocol": "random",
+      "coverage": 0.9228,
+      "bin_gap_mean": 0.0235,
+      "width_rel": 3.3958,
+      "validity": 0.0232
+    },
+    {
+      "kind": "isotonic",
+      "protocol": "group",
+      "coverage": 0.8822,
+      "bin_gap_mean": 0.0239,
+      "width_rel": 3.1499,
+      "validity": 0.0208
+    },
+    {
+      "kind": "isotonic",
+      "protocol": "random",
+      "coverage": 0.7621,
+      "bin_gap_mean": 0.1403,
+      "width_rel": 2.4535,
+      "validity": 0.1391
+    },
+    {
+      "kind": "linear",
+      "protocol": "group",
+      "coverage": 0.909,
+      "bin_gap_mean": 0.0131,
+      "width_rel": 3.391,
+      "validity": 0.0111
+    },
+    {
+      "kind": "linear",
+      "protocol": "random",
+      "coverage": 0.9255,
+      "bin_gap_mean": 0.0284,
+      "width_rel": 3.4517,
+      "validity": 0.027
+    }
+  ],
+  "reference_unnormalised_grp": [
+    {
+      "protocol": "group",
+      "coverage": 0.902,
+      "bin_gap_mean": 0.0109,
+      "width_rel": 3.321
+    },
+    {
+      "protocol": "random",
+      "coverage": 0.916,
+      "bin_gap_mean": 0.0179,
+      "width_rel": 3.302
+    }
+  ]
+}

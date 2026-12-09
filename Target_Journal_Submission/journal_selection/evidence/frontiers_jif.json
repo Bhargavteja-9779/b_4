@@ -1,0 +1,866 @@
+{
+ "Frontiers in Aging": {
+  "jif": 4.9,
+  "cs": 5.9,
+  "jq": "Q2",
+  "cq": "Q2"
+ },
+ "Frontiers in Aging Neuroscience": {
+  "jif": 5.2,
+  "cs": 10.0,
+  "jq": "Q1",
+  "cq": "Q1"
+ },
+ "Frontiers in Agronomy": {
+  "jif": 4.2,
+  "cs": 6.8,
+  "jq": "Q1",
+  "cq": "Q1"
+ },
+ "Frontiers in Allergy": {
+  "jif": 3.4,
+  "cs": 4.3,
+  "jq": "Q2",
+  "cq": "Q2"
+ },
+ "Frontiers in Amphibian and Reptile Science": {
+  "jif": null,
+  "cs": 0.8,
+  "jq": "-",
+  "cq": "Q4"
+ },
+ "Frontiers in Analytical Science": {
+  "jif": 2.5,
+  "cs": 4.3,
+  "jq": "Q3",
+  "cq": "Q2"
+ },
+ "Frontiers in Anesthesiology": {
+  "jif": null,
+  "cs": 1.1,
+  "jq": "-",
+  "cq": "Q3"
+ },
+ "Frontiers in Animal Science": {
+  "jif": 2.8,
+  "cs": 4.2,
+  "jq": "Q1",
+  "cq": "Q1"
+ },
+ "Frontiers in Antibiotics": {
+  "jif": 3.9,
+  "cs": 5.0,
+  "jq": "Q2",
+  "cq": "Q2"
+ },
+ "Frontiers in Applied Mathematics and Statistics": {
+  "jif": 2.0,
+  "cs": 3.6,
+  "jq": "Q2",
+  "cq": "Q1"
+ },
+ "Frontiers in Aquaculture": {
+  "jif": null,
+  "cs": 3.1,
+  "jq": "-",
+  "cq": "Q2"
+ },
+ "Frontiers in Artificial Intelligence": {
+  "jif": 6.7,
+  "cs": 8.0,
+  "jq": "Q1",
+  "cq": "Q1"
+ },
+ "Frontiers in Astronomy and Space Sciences": {
+  "jif": 2.4,
+  "cs": 5.5,
+  "jq": "Q2",
+  "cq": "Q2"
+ },
+ "Frontiers in Bee Science": {
+  "jif": null,
+  "cs": 4.7,
+  "jq": "-",
+  "cq": "Q1"
+ },
+ "Frontiers in Behavioral Economics": {
+  "jif": null,
+  "cs": 1.1,
+  "jq": "-",
+  "cq": "Q3"
+ },
+ "Frontiers in Behavioral Neuroscience": {
+  "jif": 3.4,
+  "cs": 6.9,
+  "jq": "Q1",
+  "cq": "Q1"
+ },
+ "Frontiers in Big Data": {
+  "jif": 3.8,
+  "cs": 7.3,
+  "jq": "Q1",
+  "cq": "Q1"
+ },
+ "Frontiers in Bioengineering and Biotechnology": {
+  "jif": 5.8,
+  "cs": 10.6,
+  "jq": "Q1",
+  "cq": "Q1"
+ },
+ "Frontiers in Bioinformatics": {
+  "jif": 3.6,
+  "cs": 6.6,
+  "jq": "Q1",
+  "cq": "Q1"
+ },
+ "Frontiers in Blockchain": {
+  "jif": 3.1,
+  "cs": 5.1,
+  "jq": "Q3",
+  "cq": "Q1"
+ },
+ "Frontiers in Built Environment": {
+  "jif": 3.0,
+  "cs": 5.4,
+  "jq": "Q2",
+  "cq": "Q1"
+ },
+ "Frontiers in Cardiovascular Medicine": {
+  "jif": 3.0,
+  "cs": 6.1,
+  "jq": "Q2",
+  "cq": "Q1"
+ },
+ "Frontiers in Cell and Developmental Biology": {
+  "jif": 5.3,
+  "cs": 9.9,
+  "jq": "Q1",
+  "cq": "Q1"
+ },
+ "Frontiers in Cellular and Infection Microbiology": {
+  "jif": 5.5,
+  "cs": 9.6,
+  "jq": "Q1",
+  "cq": "Q1"
+ },
+ "Frontiers in Cellular Neuroscience": {
+  "jif": 4.4,
+  "cs": 8.9,
+  "jq": "Q2",
+  "cq": "Q1"
+ },
+ "Frontiers in Chemical Biology": {
+  "jif": null,
+  "cs": 1.7,
+  "jq": "-",
+  "cq": "Q2"
+ },
+ "Frontiers in Chemical Engineering": {
+  "jif": 4.0,
+  "cs": 6.7,
+  "jq": "Q2",
+  "cq": "Q2"
+ },
+ "Frontiers in Chemistry": {
+  "jif": 5.3,
+  "cs": 10.2,
+  "jq": "Q2",
+  "cq": "Q1"
+ },
+ "Frontiers in Child and Adolescent Psychiatry": {
+  "jif": 1.5,
+  "cs": 1.8,
+  "jq": "Q3",
+  "cq": "Q3"
+ },
+ "Frontiers in Climate": {
+  "jif": 3.9,
+  "cs": 7.7,
+  "jq": "Q2",
+  "cq": "Q1"
+ },
+ "Frontiers in Clinical Diabetes and Healthcare": {
+  "jif": 3.5,
+  "cs": 3.5,
+  "jq": "Q2",
+  "cq": "Q3"
+ },
+ "Frontiers in Cognition": {
+  "jif": 2.6,
+  "cs": 1.9,
+  "jq": "Q2",
+  "cq": "Q3"
+ },
+ "Frontiers in Communication": {
+  "jif": 2.0,
+  "cs": 2.9,
+  "jq": "Q2",
+  "cq": "Q2"
+ },
+ "Frontiers in Communications and Networks": {
+  "jif": 2.7,
+  "cs": 4.7,
+  "jq": "Q3",
+  "cq": "Q2"
+ },
+ "Frontiers in Computational Neuroscience": {
+  "jif": 3.3,
+  "cs": 6.1,
+  "jq": "Q1",
+  "cq": "Q1"
+ },
+ "Frontiers in Computer Science": {
+  "jif": 3.4,
+  "cs": 6.2,
+  "jq": "Q3",
+  "cq": "Q1"
+ },
+ "Frontiers in Conservation Science": {
+  "jif": 2.6,
+  "cs": 3.7,
+  "jq": "Q2",
+  "cq": "Q2"
+ },
+ "Frontiers in Dementia": {
+  "jif": 2.7,
+  "cs": 1.9,
+  "jq": "Q3",
+  "cq": "Q2"
+ },
+ "Frontiers in Dental Medicine": {
+  "jif": 2.7,
+  "cs": 2.7,
+  "jq": "Q2",
+  "cq": "Q1"
+ },
+ "Frontiers in Developmental Psychology": {
+  "jif": null,
+  "cs": 1.2,
+  "jq": "-",
+  "cq": "Q3"
+ },
+ "Frontiers in Digital Health": {
+  "jif": 5.2,
+  "cs": 6.8,
+  "jq": "Q1",
+  "cq": "Q1"
+ },
+ "Frontiers in Drug Delivery": {
+  "jif": 4.4,
+  "cs": 6.4,
+  "jq": "Q2",
+  "cq": "Q1"
+ },
+ "Frontiers in Drug Discovery": {
+  "jif": 5.8,
+  "cs": 5.0,
+  "jq": "Q1",
+  "cq": "Q1"
+ },
+ "Frontiers in Drug Safety and Regulation": {
+  "jif": null,
+  "cs": 4.0,
+  "jq": "-",
+  "cq": "Q1"
+ },
+ "Frontiers in Earth Science": {
+  "jif": 2.3,
+  "cs": 4.9,
+  "jq": "Q3",
+  "cq": "Q1"
+ },
+ "Frontiers in Ecology and Evolution": {
+  "jif": 3.2,
+  "cs": 6.6,
+  "jq": "Q2",
+  "cq": "Q1"
+ },
+ "Frontiers in Education": {
+  "jif": 2.6,
+  "cs": 4.3,
+  "jq": "Q1",
+  "cq": "Q1"
+ },
+ "Frontiers in Electronics": {
+  "jif": 1.8,
+  "cs": null,
+  "jq": "Q3",
+  "cq": "-"
+ },
+ "Frontiers in Endocrinology": {
+  "jif": 5.7,
+  "cs": 9.1,
+  "jq": "Q1",
+  "cq": "Q1"
+ },
+ "Frontiers in Energy Research": {
+  "jif": null,
+  "cs": 6.3,
+  "jq": "-",
+  "cq": "Q1"
+ },
+ "Frontiers in Environmental Archaeology": {
+  "jif": 2.1,
+  "cs": 1.7,
+  "jq": "Q3",
+  "cq": "Q1"
+ },
+ "Frontiers in Environmental Chemistry": {
+  "jif": 4.7,
+  "cs": 5.3,
+  "jq": "Q2",
+  "cq": "Q2"
+ },
+ "Frontiers in Environmental Economics": {
+  "jif": 2.6,
+  "cs": 2.5,
+  "jq": "Q2",
+  "cq": "Q3"
+ },
+ "Frontiers in Environmental Health": {
+  "jif": null,
+  "cs": 2.0,
+  "jq": "-",
+  "cq": "Q3"
+ },
+ "Frontiers in Environmental Science": {
+  "jif": 4.4,
+  "cs": 9.2,
+  "jq": "Q2",
+  "cq": "Q1"
+ },
+ "Frontiers in Epidemiology": {
+  "jif": 2.9,
+  "cs": 3.5,
+  "jq": "Q2",
+  "cq": "Q2"
+ },
+ "Frontiers in Fish Science": {
+  "jif": null,
+  "cs": 1.1,
+  "jq": "-",
+  "cq": "Q4"
+ },
+ "Frontiers in Food Science and Technology": {
+  "jif": 3.8,
+  "cs": 4.4,
+  "jq": "Q2",
+  "cq": "Q1"
+ },
+ "Frontiers in Forests and Global Change": {
+  "jif": 4.3,
+  "cs": 7.2,
+  "jq": "Q1",
+  "cq": "Q1"
+ },
+ "Frontiers in Fungal Biology": {
+  "jif": 4.3,
+  "cs": 6.3,
+  "jq": "Q1",
+  "cq": "Q1"
+ },
+ "Frontiers in Future Transportation": {
+  "jif": 1.9,
+  "cs": 3.7,
+  "jq": "Q3",
+  "cq": "Q2"
+ },
+ "Frontiers in Gastroenterology": {
+  "jif": 1.2,
+  "cs": 1.7,
+  "jq": "Q4",
+  "cq": "Q3"
+ },
+ "Frontiers in Genetics": {
+  "jif": 3.0,
+  "cs": 6.9,
+  "jq": "Q2",
+  "cq": "Q1"
+ },
+ "Frontiers in Genome Editing": {
+  "jif": 5.9,
+  "cs": 9.8,
+  "jq": "Q1",
+  "cq": "Q1"
+ },
+ "Frontiers in Global Women's Health": {
+  "jif": 2.5,
+  "cs": 3.6,
+  "jq": "Q1",
+  "cq": "Q1"
+ },
+ "Frontiers in Health Services": {
+  "jif": 2.6,
+  "cs": 3.6,
+  "jq": "Q2",
+  "cq": "Q1"
+ },
+ "Frontiers in Hematology": {
+  "jif": 1.2,
+  "cs": 1.2,
+  "jq": "Q4",
+  "cq": "Q3"
+ },
+ "Frontiers in Horticulture": {
+  "jif": 3.0,
+  "cs": 3.3,
+  "jq": "Q2",
+  "cq": "Q2"
+ },
+ "Frontiers in Human Dynamics": {
+  "jif": 2.8,
+  "cs": 3.4,
+  "jq": "Q1",
+  "cq": "Q1"
+ },
+ "Frontiers in Human Neuroscience": {
+  "jif": 3.6,
+  "cs": 5.9,
+  "jq": "Q1",
+  "cq": "Q1"
+ },
+ "Frontiers in Immunology": {
+  "jif": 7.0,
+  "cs": 11.3,
+  "jq": "Q1",
+  "cq": "Q1"
+ },
+ "Frontiers in Insect Science": {
+  "jif": 3.7,
+  "cs": 5.1,
+  "jq": "Q1",
+  "cq": "Q1"
+ },
+ "Frontiers in Integrative Neuroscience": {
+  "jif": 3.0,
+  "cs": 7.8,
+  "jq": "Q1",
+  "cq": "Q1"
+ },
+ "Frontiers in Language Sciences": {
+  "jif": 1.4,
+  "cs": 1.2,
+  "jq": "Q2",
+  "cq": "Q2"
+ },
+ "Frontiers in Marine Science": {
+  "jif": 3.4,
+  "cs": 6.5,
+  "jq": "Q1",
+  "cq": "Q1"
+ },
+ "Frontiers in Materials": {
+  "jif": 3.5,
+  "cs": 7.0,
+  "jq": "Q3",
+  "cq": "Q2"
+ },
+ "Frontiers in Mechanical Engineering": {
+  "jif": 3.3,
+  "cs": 5.2,
+  "jq": "Q2",
+  "cq": "Q2"
+ },
+ "Frontiers in Medical Technology": {
+  "jif": 4.6,
+  "cs": 7.8,
+  "jq": "Q2",
+  "cq": "Q1"
+ },
+ "Frontiers in Medicine": {
+  "jif": 3.6,
+  "cs": 5.4,
+  "jq": "Q1",
+  "cq": "Q1"
+ },
+ "Frontiers in Microbiology": {
+  "jif": 5.8,
+  "cs": 9.9,
+  "jq": "Q1",
+  "cq": "Q1"
+ },
+ "Frontiers in Microbiomes": {
+  "jif": 3.0,
+  "cs": 3.2,
+  "jq": "Q3",
+  "cq": "Q2"
+ },
+ "Frontiers in Molecular Biosciences": {
+  "jif": 4.4,
+  "cs": 8.9,
+  "jq": "Q2",
+  "cq": "Q1"
+ },
+ "Frontiers in Molecular Neuroscience": {
+  "jif": 4.4,
+  "cs": 9.3,
+  "jq": "Q2",
+  "cq": "Q1"
+ },
+ "Frontiers in Nanotechnology": {
+  "jif": 5.8,
+  "cs": 9.1,
+  "jq": "Q2",
+  "cq": "Q1"
+ },
+ "Frontiers in Natural Products": {
+  "jif": null,
+  "cs": 4.4,
+  "jq": "-",
+  "cq": "Q1"
+ },
+ "Frontiers in Nephrology": {
+  "jif": 2.9,
+  "cs": 2.7,
+  "jq": "Q2",
+  "cq": "Q3"
+ },
+ "Frontiers in Network Physiology": {
+  "jif": 3.1,
+  "cs": 4.7,
+  "jq": "Q2",
+  "cq": "Q1"
+ },
+ "Frontiers in Neural Circuits": {
+  "jif": 2.9,
+  "cs": 6.7,
+  "jq": "Q3",
+  "cq": "Q1"
+ },
+ "Frontiers in Neuroanatomy": {
+  "jif": 2.4,
+  "cs": 5.1,
+  "jq": "Q1",
+  "cq": "Q1"
+ },
+ "Frontiers in Neuroergonomics": {
+  "jif": 3.1,
+  "cs": 5.1,
+  "jq": "Q2",
+  "cq": "Q2"
+ },
+ "Frontiers in Neuroimaging": {
+  "jif": 2.5,
+  "cs": 3.9,
+  "jq": "Q3",
+  "cq": "Q2"
+ },
+ "Frontiers in Neuroinformatics": {
+  "jif": 2.9,
+  "cs": 6.9,
+  "jq": "Q2",
+  "cq": "Q1"
+ },
+ "Frontiers in Neurology": {
+  "jif": 3.3,
+  "cs": 5.4,
+  "jq": "Q2",
+  "cq": "Q2"
+ },
+ "Frontiers in Neurorobotics": {
+  "jif": 3.5,
+  "cs": 8.6,
+  "jq": "Q2",
+  "cq": "Q1"
+ },
+ "Frontiers in Neuroscience": {
+  "jif": 4.0,
+  "cs": 7.4,
+  "jq": "Q2",
+  "cq": "Q2"
+ },
+ "Frontiers in Nuclear Engineering": {
+  "jif": 1.9,
+  "cs": 2.5,
+  "jq": "Q2",
+  "cq": "Q2"
+ },
+ "Frontiers in Nuclear Medicine": {
+  "jif": 2.5,
+  "cs": 3.1,
+  "jq": "Q2",
+  "cq": "Q2"
+ },
+ "Frontiers in Nutrition": {
+  "jif": 5.5,
+  "cs": 9.6,
+  "jq": "Q1",
+  "cq": "Q1"
+ },
+ "Frontiers in Oncology": {
+  "jif": 3.4,
+  "cs": 6.6,
+  "jq": "Q2",
+  "cq": "Q1"
+ },
+ "Frontiers in Ophthalmology": {
+  "jif": 2.4,
+  "cs": 2.4,
+  "jq": "Q2",
+  "cq": "Q2"
+ },
+ "Frontiers in Oral Health": {
+  "jif": 3.4,
+  "cs": 3.6,
+  "jq": "Q1",
+  "cq": "Q1"
+ },
+ "Frontiers in Pain Research": {
+  "jif": 3.5,
+  "cs": 5.0,
+  "jq": "Q2",
+  "cq": "Q1"
+ },
+ "Frontiers in Parasitology": {
+  "jif": 2.1,
+  "cs": 2.9,
+  "jq": "Q2",
+  "cq": "Q2"
+ },
+ "Frontiers in Pediatrics": {
+  "jif": 2.2,
+  "cs": 4.2,
+  "jq": "Q2",
+  "cq": "Q1"
+ },
+ "Frontiers in Pharmacology": {
+  "jif": 5.4,
+  "cs": 9.5,
+  "jq": "Q1",
+  "cq": "Q1"
+ },
+ "Frontiers in Photonics": {
+  "jif": 1.9,
+  "cs": 4.7,
+  "jq": "Q3",
+  "cq": "Q2"
+ },
+ "Frontiers in Physics": {
+  "jif": 2.2,
+  "cs": 5.2,
+  "jq": "Q2",
+  "cq": "Q1"
+ },
+ "Frontiers in Physiology": {
+  "jif": 4.3,
+  "cs": 8.0,
+  "jq": "Q1",
+  "cq": "Q1"
+ },
+ "Frontiers in Plant Science": {
+  "jif": 5.9,
+  "cs": 10.8,
+  "jq": "Q1",
+  "cq": "Q1"
+ },
+ "Frontiers in Political Science": {
+  "jif": 2.0,
+  "cs": 2.5,
+  "jq": "Q2",
+  "cq": "Q2"
+ },
+ "Frontiers in Psychiatry": {
+  "jif": 3.8,
+  "cs": 6.3,
+  "jq": "Q2",
+  "cq": "Q1"
+ },
+ "Frontiers in Psychology": {
+  "jif": 3.8,
+  "cs": 7.0,
+  "jq": "Q1",
+  "cq": "Q1"
+ },
+ "Frontiers in Public Health": {
+  "jif": 4.1,
+  "cs": 6.4,
+  "jq": "Q1",
+  "cq": "Q1"
+ },
+ "Frontiers in Radiology": {
+  "jif": 4.0,
+  "cs": 3.9,
+  "jq": "Q1",
+  "cq": "Q2"
+ },
+ "Frontiers in Rehabilitation Sciences": {
+  "jif": 2.5,
+  "cs": 3.5,
+  "jq": "Q1",
+  "cq": "Q2"
+ },
+ "Frontiers in Remote Sensing": {
+  "jif": 3.5,
+  "cs": 6.9,
+  "jq": "Q2",
+  "cq": "Q1"
+ },
+ "Frontiers in Reproductive Health": {
+  "jif": 3.1,
+  "cs": 4.2,
+  "jq": "Q2",
+  "cq": "Q1"
+ },
+ "Frontiers in Research Metrics and Analytics": {
+  "jif": 3.1,
+  "cs": 3.8,
+  "jq": "Q2",
+  "cq": "Q1"
+ },
+ "Frontiers in Robotics and AI": {
+  "jif": 3.7,
+  "cs": 7.0,
+  "jq": "Q2",
+  "cq": "Q1"
+ },
+ "Frontiers in Sensors": {
+  "jif": null,
+  "cs": 4.2,
+  "jq": "-",
+  "cq": "Q2"
+ },
+ "Frontiers in Signal Processing": {
+  "jif": 2.6,
+  "cs": 7.5,
+  "jq": "Q3",
+  "cq": "Q1"
+ },
+ "Frontiers in Sleep": {
+  "jif": 2.0,
+  "cs": 2.0,
+  "jq": "Q3",
+  "cq": "Q3"
+ },
+ "Frontiers in Social Psychology": {
+  "jif": null,
+  "cs": 1.6,
+  "jq": "-",
+  "cq": "Q2"
+ },
+ "Frontiers in Sociology": {
+  "jif": 2.3,
+  "cs": 4.0,
+  "jq": "Q2",
+  "cq": "Q1"
+ },
+ "Frontiers in Soil Science": {
+  "jif": 6.0,
+  "cs": 7.8,
+  "jq": "Q1",
+  "cq": "Q1"
+ },
+ "Frontiers in Space Technologies": {
+  "jif": 2.4,
+  "cs": null,
+  "jq": "Q2",
+  "cq": "-"
+ },
+ "Frontiers in Sports and Active Living": {
+  "jif": 3.0,
+  "cs": 3.9,
+  "jq": "Q2",
+  "cq": "Q1"
+ },
+ "Frontiers in Stroke": {
+  "jif": 1.2,
+  "cs": 1.1,
+  "jq": "Q4",
+  "cq": "Q3"
+ },
+ "Frontiers in Surgery": {
+  "jif": 1.9,
+  "cs": 3.9,
+  "jq": "Q2",
+  "cq": "Q1"
+ },
+ "Frontiers in Sustainability": {
+  "jif": 4.2,
+  "cs": 6.3,
+  "jq": "Q2",
+  "cq": "Q1"
+ },
+ "Frontiers in Sustainable Cities": {
+  "jif": 3.3,
+  "cs": 5.1,
+  "jq": "Q1",
+  "cq": "Q1"
+ },
+ "Frontiers in Sustainable Food Systems": {
+  "jif": 4.1,
+  "cs": 6.0,
+  "jq": "Q2",
+  "cq": "Q1"
+ },
+ "Frontiers in Sustainable Tourism": {
+  "jif": 1.7,
+  "cs": 2.0,
+  "jq": "Q3",
+  "cq": "Q3"
+ },
+ "Frontiers in Synaptic Neuroscience": {
+  "jif": 6.9,
+  "cs": 9.9,
+  "jq": "Q1",
+  "cq": "Q1"
+ },
+ "Frontiers in Systems Biology": {
+  "jif": 2.6,
+  "cs": 4.7,
+  "jq": "Q2",
+  "cq": "Q1"
+ },
+ "Frontiers in Systems Neuroscience": {
+  "jif": 3.6,
+  "cs": 8.6,
+  "jq": "Q2",
+  "cq": "Q1"
+ },
+ "Frontiers in Toxicology": {
+  "jif": 5.1,
+  "cs": 7.5,
+  "jq": "Q1",
+  "cq": "Q1"
+ },
+ "Frontiers in Transplantation": {
+  "jif": 2.1,
+  "cs": 2.2,
+  "jq": "Q3",
+  "cq": "Q2"
+ },
+ "Frontiers in Tropical Diseases": {
+  "jif": null,
+  "cs": 3.8,
+  "jq": "-",
+  "cq": "Q2"
+ },
+ "Frontiers in Urology": {
+  "jif": 1.7,
+  "cs": 2.2,
+  "jq": "Q3",
+  "cq": "Q3"
+ },
+ "Frontiers in Veterinary Science": {
+  "jif": 3.1,
+  "cs": 5.3,
+  "jq": "Q1",
+  "cq": "Q1"
+ },
+ "Frontiers in Virology": {
+  "jif": 2.3,
+  "cs": 4.1,
+  "jq": "Q3",
+  "cq": "Q2"
+ },
+ "Frontiers in Virtual Reality": {
+  "jif": 3.9,
+  "cs": 7.9,
+  "jq": "Q2",
+  "cq": "Q1"
+ },
+ "Frontiers in Water": {
+  "jif": 3.7,
+  "cs": 6.2,
+  "jq": "Q2",
+  "cq": "Q1"
+ }
+}

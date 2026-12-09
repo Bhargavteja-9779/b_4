@@ -1,0 +1,351 @@
+{
+ "tests": [
+  {
+   "family": "H1_accuracy_loss_under_shift",
+   "name": "gblup: Pearson r random-CV vs leave-group-out",
+   "rationale": "paired comparison of predictive ability on the same trait cells under the two protocols",
+   "assumptions": "paired differences symmetric about the median under H0; cells treated as exchangeable",
+   "unit": "dataset x trait",
+   "n_pairs": 4,
+   "median_diff": 0.16799898213704556,
+   "mean_diff": 0.1909566814614196,
+   "p": NaN,
+   "rank_biserial": NaN,
+   "ci": [
+    NaN,
+    NaN
+   ],
+   "note": "too few non-tied pairs",
+   "p_holm": NaN,
+   "alternative": "random > group"
+  },
+  {
+   "family": "H1_accuracy_loss_under_shift",
+   "name": "lgbm: Pearson r random-CV vs leave-group-out",
+   "rationale": "paired comparison of predictive ability on the same trait cells under the two protocols",
+   "assumptions": "paired differences symmetric about the median under H0; cells treated as exchangeable",
+   "unit": "dataset x trait",
+   "n_pairs": 4,
+   "median_diff": 0.26792289641828326,
+   "mean_diff": 0.2372751952597893,
+   "p": NaN,
+   "rank_biserial": NaN,
+   "ci": [
+    NaN,
+    NaN
+   ],
+   "note": "too few non-tied pairs",
+   "p_holm": NaN,
+   "alternative": "random > group"
+  },
+  {
+   "family": "H1_accuracy_loss_under_shift",
+   "name": "mlp: Pearson r random-CV vs leave-group-out",
+   "rationale": "paired comparison of predictive ability on the same trait cells under the two protocols",
+   "assumptions": "paired differences symmetric about the median under H0; cells treated as exchangeable",
+   "unit": "dataset x trait",
+   "n_pairs": 4,
+   "median_diff": 0.23920180358562865,
+   "mean_diff": 0.23417145282141447,
+   "p": NaN,
+   "rank_biserial": NaN,
+   "ci": [
+    NaN,
+    NaN
+   ],
+   "note": "too few non-tied pairs",
+   "p_holm": NaN,
+   "alternative": "random > group"
+  },
+  {
+   "family": "ablation",
+   "name": "RM-CP vs RM-CP, in-sample scale: gap",
+   "rationale": "paired Wilcoxon across trait cells (models averaged within cell)",
+   "assumptions": "symmetric paired differences",
+   "unit": "dataset x trait",
+   "n_pairs": 4,
+   "median_diff": 0.005949212539636539,
+   "mean_diff": 0.002813244803383148,
+   "p": NaN,
+   "rank_biserial": NaN,
+   "ci": [
+    NaN,
+    NaN
+   ],
+   "note": "too few non-tied pairs",
+   "p_holm": NaN,
+   "alternative": "two-sided"
+  },
+  {
+   "family": "ablation",
+   "name": "RM-CP vs RM-CP, in-sample scale: bin_gap_mean",
+   "rationale": "paired Wilcoxon across trait cells (models averaged within cell)",
+   "assumptions": "symmetric paired differences",
+   "unit": "dataset x trait",
+   "n_pairs": 4,
+   "median_diff": 0.0036190145968032503,
+   "mean_diff": 0.002440360649843207,
+   "p": NaN,
+   "rank_biserial": NaN,
+   "ci": [
+    NaN,
+    NaN
+   ],
+   "note": "too few non-tied pairs",
+   "p_holm": NaN,
+   "alternative": "two-sided"
+  },
+  {
+   "family": "ablation",
+   "name": "RM-CP vs RM-CP, in-sample scale: iscore_rel",
+   "rationale": "paired Wilcoxon across trait cells (models averaged within cell)",
+   "assumptions": "symmetric paired differences",
+   "unit": "dataset x trait",
+   "n_pairs": 4,
+   "median_diff": 0.023093369964981125,
+   "mean_diff": 0.012869454042889972,
+   "p": NaN,
+   "rank_biserial": NaN,
+   "ci": [
+    NaN,
+    NaN
+   ],
+   "note": "too few non-tied pairs",
+   "p_holm": NaN,
+   "alternative": "two-sided"
+  },
+  {
+   "family": "ablation",
+   "name": "RM-CP vs Group cross-conformal: gap",
+   "rationale": "paired Wilcoxon across trait cells (models averaged within cell)",
+   "assumptions": "symmetric paired differences",
+   "unit": "dataset x trait",
+   "n_pairs": 4,
+   "median_diff": 0.01083877666831671,
+   "mean_diff": 0.01028556838282018,
+   "p": NaN,
+   "rank_biserial": NaN,
+   "ci": [
+    NaN,
+    NaN
+   ],
+   "note": "too few non-tied pairs",
+   "p_holm": NaN,
+   "alternative": "two-sided"
+  },
+  {
+   "family": "ablation",
+   "name": "RM-CP vs Group cross-conformal: bin_gap_mean",
+   "rationale": "paired Wilcoxon across trait cells (models averaged within cell)",
+   "assumptions": "symmetric paired differences",
+   "unit": "dataset x trait",
+   "n_pairs": 4,
+   "median_diff": 0.00871231543464843,
+   "mean_diff": 0.007919934271473809,
+   "p": NaN,
+   "rank_biserial": NaN,
+   "ci": [
+    NaN,
+    NaN
+   ],
+   "note": "too few non-tied pairs",
+   "p_holm": NaN,
+   "alternative": "two-sided"
+  },
+  {
+   "family": "ablation",
+   "name": "RM-CP vs Group cross-conformal: iscore_rel",
+   "rationale": "paired Wilcoxon across trait cells (models averaged within cell)",
+   "assumptions": "symmetric paired differences",
+   "unit": "dataset x trait",
+   "n_pairs": 4,
+   "median_diff": 0.03393858945452255,
+   "mean_diff": 0.05601722710353041,
+   "p": NaN,
+   "rank_biserial": NaN,
+   "ci": [
+    NaN,
+    NaN
+   ],
+   "note": "too few non-tied pairs",
+   "p_holm": NaN,
+   "alternative": "two-sided"
+  },
+  {
+   "family": "ablation",
+   "name": "RM-CP vs Group + Mondrian bins: gap",
+   "rationale": "paired Wilcoxon across trait cells (models averaged within cell)",
+   "assumptions": "symmetric paired differences",
+   "unit": "dataset x trait",
+   "n_pairs": 4,
+   "median_diff": -0.0006810387951037269,
+   "mean_diff": 0.002853419848434347,
+   "p": NaN,
+   "rank_biserial": NaN,
+   "ci": [
+    NaN,
+    NaN
+   ],
+   "note": "too few non-tied pairs",
+   "p_holm": NaN,
+   "alternative": "two-sided"
+  },
+  {
+   "family": "ablation",
+   "name": "RM-CP vs Group + Mondrian bins: bin_gap_mean",
+   "rationale": "paired Wilcoxon across trait cells (models averaged within cell)",
+   "assumptions": "symmetric paired differences",
+   "unit": "dataset x trait",
+   "n_pairs": 4,
+   "median_diff": 0.003858804653028492,
+   "mean_diff": 0.004189644807344958,
+   "p": NaN,
+   "rank_biserial": NaN,
+   "ci": [
+    NaN,
+    NaN
+   ],
+   "note": "too few non-tied pairs",
+   "p_holm": NaN,
+   "alternative": "two-sided"
+  },
+  {
+   "family": "ablation",
+   "name": "RM-CP vs Group + Mondrian bins: iscore_rel",
+   "rationale": "paired Wilcoxon across trait cells (models averaged within cell)",
+   "assumptions": "symmetric paired differences",
+   "unit": "dataset x trait",
+   "n_pairs": 4,
+   "median_diff": 0.007190172004933437,
+   "mean_diff": 0.005527894951334877,
+   "p": NaN,
+   "rank_biserial": NaN,
+   "ci": [
+    NaN,
+    NaN
+   ],
+   "note": "too few non-tied pairs",
+   "p_holm": NaN,
+   "alternative": "two-sided"
+  },
+  {
+   "family": "ablation",
+   "name": "RM-CP vs Random cross-fit + scale: gap",
+   "rationale": "paired Wilcoxon across trait cells (models averaged within cell)",
+   "assumptions": "symmetric paired differences",
+   "unit": "dataset x trait",
+   "n_pairs": 4,
+   "median_diff": -0.024217910483802896,
+   "mean_diff": -0.025084656837017393,
+   "p": NaN,
+   "rank_biserial": NaN,
+   "ci": [
+    NaN,
+    NaN
+   ],
+   "note": "too few non-tied pairs",
+   "p_holm": NaN,
+   "alternative": "two-sided"
+  },
+  {
+   "family": "ablation",
+   "name": "RM-CP vs Random cross-fit + scale: bin_gap_mean",
+   "rationale": "paired Wilcoxon across trait cells (models averaged within cell)",
+   "assumptions": "symmetric paired differences",
+   "unit": "dataset x trait",
+   "n_pairs": 4,
+   "median_diff": -0.018697914193926177,
+   "mean_diff": -0.01797436075245099,
+   "p": NaN,
+   "rank_biserial": NaN,
+   "ci": [
+    NaN,
+    NaN
+   ],
+   "note": "too few non-tied pairs",
+   "p_holm": NaN,
+   "alternative": "two-sided"
+  },
+  {
+   "family": "ablation",
+   "name": "RM-CP vs Random cross-fit + scale: iscore_rel",
+   "rationale": "paired Wilcoxon across trait cells (models averaged within cell)",
+   "assumptions": "symmetric paired differences",
+   "unit": "dataset x trait",
+   "n_pairs": 4,
+   "median_diff": -0.011499909931144803,
+   "mean_diff": -0.004811834636017531,
+   "p": NaN,
+   "rank_biserial": NaN,
+   "ci": [
+    NaN,
+    NaN
+   ],
+   "note": "too few non-tied pairs",
+   "p_holm": NaN,
+   "alternative": "two-sided"
+  },
+  {
+   "family": "ablation",
+   "name": "RM-CP vs Cross-conformal (random): gap",
+   "rationale": "paired Wilcoxon across trait cells (models averaged within cell)",
+   "assumptions": "symmetric paired differences",
+   "unit": "dataset x trait",
+   "n_pairs": 4,
+   "median_diff": -0.026272492745573958,
+   "mean_diff": -0.02540974356396935,
+   "p": NaN,
+   "rank_biserial": NaN,
+   "ci": [
+    NaN,
+    NaN
+   ],
+   "note": "too few non-tied pairs",
+   "p_holm": NaN,
+   "alternative": "two-sided"
+  },
+  {
+   "family": "ablation",
+   "name": "RM-CP vs Cross-conformal (random): bin_gap_mean",
+   "rationale": "paired Wilcoxon across trait cells (models averaged within cell)",
+   "assumptions": "symmetric paired differences",
+   "unit": "dataset x trait",
+   "n_pairs": 4,
+   "median_diff": -0.02395911471933407,
+   "mean_diff": -0.022294054112190265,
+   "p": NaN,
+   "rank_biserial": NaN,
+   "ci": [
+    NaN,
+    NaN
+   ],
+   "note": "too few non-tied pairs",
+   "p_holm": NaN,
+   "alternative": "two-sided"
+  },
+  {
+   "family": "ablation",
+   "name": "RM-CP vs Cross-conformal (random): iscore_rel",
+   "rationale": "paired Wilcoxon across trait cells (models averaged within cell)",
+   "assumptions": "symmetric paired differences",
+   "unit": "dataset x trait",
+   "n_pairs": 4,
+   "median_diff": -0.04702066344554057,
+   "mean_diff": -0.039735577731506266,
+   "p": NaN,
+   "rank_biserial": NaN,
+   "ci": [
+    NaN,
+    NaN
+   ],
+   "note": "too few non-tied pairs",
+   "p_holm": NaN,
+   "alternative": "two-sided"
+  }
+ ],
+ "notes": {
+  "unit": "one (dataset, trait) cell per model, seeds averaged (seeds are repeated measurements, not independent)",
+  "multiplicity": "Holm-Bonferroni within each hypothesis family",
+  "caveat": "cells from the same dataset share lines and population structure; p-values describe consistency across traits/datasets studied here and do not support inference to arbitrary populations"
+ }
+}

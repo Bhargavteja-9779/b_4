@@ -1,0 +1,25 @@
+# Quick mode: pipeline verification on reduced computation (NOT used for any reported number).
+study:
+  seeds: [0]
+datasets:
+  wheat: {traits: [GY_env1]}
+  soynam: {traits: [yield], max_groups: 10}
+  rice: {traits: [YLD], n_markers: 2000}
+run:
+  models: [gblup, lgbm, mlp]
+  seeds_by_model: {gblup: [0], lgbm: [0], mlp: [0]}
+  datasets: [wheat, rice, soynam]
+robustness:
+  models: [gblup]
+  train_fractions: [0.5]
+  marker_fractions: [0.1]
+  label_noise_sd: [0.5]
+  outer_folds: [3]
+  cluster_counts: [5]
+  relatedness_k: [5]
+  inner_folds: [3]
+  seeds: [0]
+  soynam_traits: [yield]
+generalization:
+  models: [gblup]
+  seeds: [0]

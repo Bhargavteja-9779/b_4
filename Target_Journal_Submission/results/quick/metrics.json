@@ -1,0 +1,1092 @@
+{
+ "n_records": 40912,
+ "proposed": "grp_norm",
+ "alpha": 0.1,
+ "accuracy": {
+  "mean_r_random": 0.3466982306366941,
+  "mean_r_group": 0.1258971207891529,
+  "by_model": {
+   "gblup": {
+    "r_random": 0.32062812377739736,
+    "r_group": 0.12967144231597777
+   },
+   "lgbm": {
+    "r_random": 0.3858674850985194,
+    "r_group": 0.14859228983873016
+   },
+   "mlp": {
+    "r_random": 0.3335990830341653,
+    "r_group": 0.0994276302127508
+   }
+  }
+ },
+ "intervals_group": {
+  "gauss": {
+   "coverage": 0.8643705478265572,
+   "cond_gap_mean": 0.053298766265907266,
+   "cov_lowest_rho_quintile": 0.8837627174269774,
+   "width_rel": 3.075711112788042,
+   "interval_score_rel": 4.484358173115001,
+   "abs_cov_gap": 0.03562945217344282
+  },
+  "pev": {
+   "coverage": 0.8857485477663924,
+   "cond_gap_mean": 0.032545599942704666,
+   "cov_lowest_rho_quintile": 0.9004751941800678,
+   "width_rel": 4.378676076903803,
+   "interval_score_rel": 5.477920256568547,
+   "abs_cov_gap": 0.017428709758691152
+  },
+  "split": {
+   "coverage": 0.869529866227416,
+   "cond_gap_mean": 0.05464852081166646,
+   "cov_lowest_rho_quintile": 0.8859613736644423,
+   "width_rel": 3.1527516757299994,
+   "interval_score_rel": 4.433988231952081,
+   "abs_cov_gap": 0.03606624082854509
+  },
+  "cv_rand": {
+   "coverage": 0.8614796822940598,
+   "cond_gap_mean": 0.05801999394491772,
+   "cov_lowest_rho_quintile": 0.8792835849469424,
+   "width_rel": 3.0958839801554094,
+   "interval_score_rel": 4.506530017069083,
+   "abs_cov_gap": 0.04229160724365316
+  },
+  "rand_norm": {
+   "coverage": 0.867994094347119,
+   "cond_gap_mean": 0.053700300585178454,
+   "cov_lowest_rho_quintile": 0.8870712996389891,
+   "width_rel": 3.1616391485974624,
+   "interval_score_rel": 4.471606273973594,
+   "abs_cov_gap": 0.042468192757503825
+  },
+  "grp": {
+   "coverage": 0.8993753785764906,
+   "cond_gap_mean": 0.027806005561253653,
+   "cov_lowest_rho_quintile": 0.9193708292309375,
+   "width_rel": 3.422079988766166,
+   "interval_score_rel": 4.410777212234046,
+   "abs_cov_gap": 0.004395910961222216
+  },
+  "grp_norm": {
+   "coverage": 0.9125977818859844,
+   "cond_gap_mean": 0.03572593983272746,
+   "cov_lowest_rho_quintile": 0.9299137585238668,
+   "width_rel": 3.5867259362002306,
+   "interval_score_rel": 4.466794439337576,
+   "abs_cov_gap": 0.01657663553094829
+  },
+  "grp_norm_naive": {
+   "coverage": 0.9019659505494906,
+   "cond_gap_mean": 0.03328557918288426,
+   "cov_lowest_rho_quintile": 0.9215952393975858,
+   "width_rel": 3.44764701111244,
+   "interval_score_rel": 4.4539249852946865,
+   "abs_cov_gap": 0.014570291117103257
+  },
+  "grp_mond": {
+   "coverage": 0.9103286692161812,
+   "cond_gap_mean": 0.0315362950253825,
+   "cov_lowest_rho_quintile": 0.9232514677460526,
+   "width_rel": 3.5816039674519518,
+   "interval_score_rel": 4.461266544386241,
+   "abs_cov_gap": 0.010412141670271352
+  }
+ },
+ "intervals_random_control": {
+  "gauss": {
+   "coverage": 0.8999966466649855,
+   "cond_gap_mean": 0.027290703063053576,
+   "width_rel": 3.080948143517141
+  },
+  "pev": {
+   "coverage": 0.894654418339068,
+   "cond_gap_mean": 0.026779802998403508,
+   "width_rel": 3.0347594637378106
+  },
+  "split": {
+   "coverage": 0.9050163620188753,
+   "cond_gap_mean": 0.03162679885368017,
+   "width_rel": 3.1819833263124515
+  },
+  "cv_rand": {
+   "coverage": 0.8993999810632816,
+   "cond_gap_mean": 0.028415359791667094,
+   "width_rel": 3.0605602181837277
+  },
+  "rand_norm": {
+   "coverage": 0.9043587052819766,
+   "cond_gap_mean": 0.02328889143642386,
+   "width_rel": 3.133874277534959
+  },
+  "grp": {
+   "coverage": 0.9241998116875235,
+   "cond_gap_mean": 0.042147207382222836,
+   "width_rel": 3.3791223147050355
+  },
+  "grp_norm": {
+   "coverage": 0.9359116997563819,
+   "cond_gap_mean": 0.04354855939472125,
+   "width_rel": 3.5143905576530767
+  },
+  "grp_norm_naive": {
+   "coverage": 0.9298194923160908,
+   "cond_gap_mean": 0.0413341244517406,
+   "width_rel": 3.4523584472895292
+  },
+  "grp_mond": {
+   "coverage": 0.9466281239319598,
+   "cond_gap_mean": 0.04990221101559017,
+   "width_rel": 3.7044144504864085
+  }
+ },
+ "undercoverage_cells": {
+  "gauss": 0.5,
+  "pev": 0.25,
+  "split": 0.5833333333333334,
+  "cv_rand": 0.5833333333333334,
+  "grp_norm": 0.08333333333333333,
+  "grp": 0.08333333333333333,
+  "grp_mond": 0.08333333333333333
+ },
+ "ablation": {
+  "grp_norm": {
+   "coverage": 0.9125977818859844,
+   "abs_cov_gap": 0.017383535920486443,
+   "cond_gap_mean": 0.03572593983272746,
+   "cov_lowest_rho_quintile": 0.9299137585238668,
+   "width_rel": 3.5867259362002306,
+   "interval_score_rel": 4.466794439337576
+  },
+  "grp_norm_naive": {
+   "coverage": 0.9019659505494906,
+   "abs_cov_gap": 0.014570291117103295,
+   "cond_gap_mean": 0.03328557918288426,
+   "cov_lowest_rho_quintile": 0.9215952393975858,
+   "width_rel": 3.44764701111244,
+   "interval_score_rel": 4.4539249852946865
+  },
+  "grp": {
+   "coverage": 0.8993753785764906,
+   "abs_cov_gap": 0.007097967537666264,
+   "cond_gap_mean": 0.027806005561253653,
+   "cov_lowest_rho_quintile": 0.9193708292309375,
+   "width_rel": 3.422079988766166,
+   "interval_score_rel": 4.410777212234046
+  },
+  "grp_mond": {
+   "coverage": 0.9103286692161812,
+   "abs_cov_gap": 0.014530116072052096,
+   "cond_gap_mean": 0.0315362950253825,
+   "cov_lowest_rho_quintile": 0.9232514677460526,
+   "width_rel": 3.5816039674519518,
+   "interval_score_rel": 4.461266544386241
+  },
+  "rand_norm": {
+   "coverage": 0.867994094347119,
+   "abs_cov_gap": 0.04246819275750384,
+   "cond_gap_mean": 0.053700300585178454,
+   "cov_lowest_rho_quintile": 0.8870712996389891,
+   "width_rel": 3.1616391485974624,
+   "interval_score_rel": 4.471606273973594
+  },
+  "cv_rand": {
+   "coverage": 0.8614796822940598,
+   "abs_cov_gap": 0.04279327948445579,
+   "cond_gap_mean": 0.05801999394491772,
+   "cov_lowest_rho_quintile": 0.8792835849469424,
+   "width_rel": 3.0958839801554094,
+   "interval_score_rel": 4.506530017069083
+  }
+ },
+ "robustness": [
+  {
+   "scenario": "gen_cluster",
+   "method": "Cross-conformal (random)",
+   "key": "cv_rand",
+   "n_cells": 1,
+   "coverage": 0.8729,
+   "cond_gap_mean": 0.032,
+   "cov_lowest_rho_quintile": 0.8773,
+   "width_rel": 2.7936,
+   "main_coverage_matched": 0.8339,
+   "main_cond_gap_matched": 0.0661,
+   "main_width_matched": 2.7679
+  },
+  {
+   "scenario": "gen_cluster",
+   "method": "Group cross-conformal",
+   "key": "grp",
+   "n_cells": 1,
+   "coverage": 0.9047,
+   "cond_gap_mean": 0.0233,
+   "cov_lowest_rho_quintile": 0.8989,
+   "width_rel": 3.1103,
+   "main_coverage_matched": 0.9047,
+   "main_cond_gap_matched": 0.0095,
+   "main_width_matched": 3.326
+  },
+  {
+   "scenario": "gen_cluster",
+   "method": "RM-CP (proposed)",
+   "key": "grp_norm",
+   "n_cells": 1,
+   "coverage": 0.9141,
+   "cond_gap_mean": 0.0246,
+   "cov_lowest_rho_quintile": 0.9061,
+   "width_rel": 3.1742,
+   "main_coverage_matched": 0.9213,
+   "main_cond_gap_matched": 0.0213,
+   "main_width_matched": 3.5004
+  },
+  {
+   "scenario": "gen_cluster",
+   "method": "Group + Mondrian bins",
+   "key": "grp_mond",
+   "n_cells": 1,
+   "coverage": 0.9061,
+   "cond_gap_mean": 0.0258,
+   "cov_lowest_rho_quintile": 0.8917,
+   "width_rel": 3.0904,
+   "main_coverage_matched": 0.9126,
+   "main_cond_gap_matched": 0.0126,
+   "main_width_matched": 3.4131
+  },
+  {
+   "scenario": "gen_cluster",
+   "method": "Model-based PEV",
+   "key": "pev",
+   "n_cells": 1,
+   "coverage": 0.8881,
+   "cond_gap_mean": 0.0269,
+   "cov_lowest_rho_quintile": 0.8881,
+   "width_rel": 2.9741,
+   "main_coverage_matched": 0.8924,
+   "main_cond_gap_matched": 0.0086,
+   "main_width_matched": 7.8168
+  },
+  {
+   "scenario": "gen_half",
+   "method": "Cross-conformal (random)",
+   "key": "cv_rand",
+   "n_cells": 1,
+   "coverage": 0.7957,
+   "cond_gap_mean": 0.1043,
+   "cov_lowest_rho_quintile": 0.8592,
+   "width_rel": 2.8252,
+   "main_coverage_matched": 0.8339,
+   "main_cond_gap_matched": 0.0661,
+   "main_width_matched": 2.7679
+  },
+  {
+   "scenario": "gen_half",
+   "method": "Group cross-conformal",
+   "key": "grp",
+   "n_cells": 1,
+   "coverage": 0.8563,
+   "cond_gap_mean": 0.0548,
+   "cov_lowest_rho_quintile": 0.8953,
+   "width_rel": 3.2596,
+   "main_coverage_matched": 0.9047,
+   "main_cond_gap_matched": 0.0095,
+   "main_width_matched": 3.326
+  },
+  {
+   "scenario": "gen_half",
+   "method": "RM-CP (proposed)",
+   "key": "grp_norm",
+   "n_cells": 1,
+   "coverage": 0.8578,
+   "cond_gap_mean": 0.0519,
+   "cov_lowest_rho_quintile": 0.8953,
+   "width_rel": 3.2324,
+   "main_coverage_matched": 0.9213,
+   "main_cond_gap_matched": 0.0213,
+   "main_width_matched": 3.5004
+  },
+  {
+   "scenario": "gen_half",
+   "method": "Group + Mondrian bins",
+   "key": "grp_mond",
+   "n_cells": 1,
+   "coverage": 0.8354,
+   "cond_gap_mean": 0.0646,
+   "cov_lowest_rho_quintile": 0.8917,
+   "width_rel": 3.1341,
+   "main_coverage_matched": 0.9126,
+   "main_cond_gap_matched": 0.0126,
+   "main_width_matched": 3.4131
+  },
+  {
+   "scenario": "gen_half",
+   "method": "Model-based PEV",
+   "key": "pev",
+   "n_cells": 1,
+   "coverage": 0.8931,
+   "cond_gap_mean": 0.0301,
+   "cov_lowest_rho_quintile": 0.9242,
+   "width_rel": 14.1318,
+   "main_coverage_matched": 0.8924,
+   "main_cond_gap_matched": 0.0086,
+   "main_width_matched": 7.8168
+  },
+  {
+   "scenario": "rob_alpha0.05",
+   "method": "Cross-conformal (random)",
+   "key": "cv_rand",
+   "n_cells": 4,
+   "coverage": 0.9226,
+   "cond_gap_mean": 0.0342,
+   "cov_lowest_rho_quintile": 0.9314,
+   "width_rel": 3.6622,
+   "main_coverage_matched": 0.8671,
+   "main_cond_gap_matched": 0.0527,
+   "main_width_matched": 3.0639
+  },
+  {
+   "scenario": "rob_alpha0.05",
+   "method": "Group cross-conformal",
+   "key": "grp",
+   "n_cells": 4,
+   "coverage": 0.9474,
+   "cond_gap_mean": 0.0537,
+   "cov_lowest_rho_quintile": 0.9582,
+   "width_rel": 4.0248,
+   "main_coverage_matched": 0.9029,
+   "main_cond_gap_matched": 0.0241,
+   "main_width_matched": 3.375
+  },
+  {
+   "scenario": "rob_alpha0.05",
+   "method": "RM-CP (proposed)",
+   "key": "grp_norm",
+   "n_cells": 4,
+   "coverage": 0.9599,
+   "cond_gap_mean": 0.0599,
+   "cov_lowest_rho_quintile": 0.9649,
+   "width_rel": 4.2789,
+   "main_coverage_matched": 0.9147,
+   "main_cond_gap_matched": 0.0339,
+   "main_width_matched": 3.5414
+  },
+  {
+   "scenario": "rob_alpha0.05",
+   "method": "Group + Mondrian bins",
+   "key": "grp_mond",
+   "n_cells": 4,
+   "coverage": 0.9525,
+   "cond_gap_mean": 0.0542,
+   "cov_lowest_rho_quintile": 0.9541,
+   "width_rel": 4.2852,
+   "main_coverage_matched": 0.9143,
+   "main_cond_gap_matched": 0.0284,
+   "main_width_matched": 3.5561
+  },
+  {
+   "scenario": "rob_alpha0.05",
+   "method": "Model-based PEV",
+   "key": "pev",
+   "n_cells": 4,
+   "coverage": 0.9365,
+   "cond_gap_mean": 0.0383,
+   "cov_lowest_rho_quintile": 0.9424,
+   "width_rel": 5.2175,
+   "main_coverage_matched": 0.8857,
+   "main_cond_gap_matched": 0.0325,
+   "main_width_matched": 4.3787
+  },
+  {
+   "scenario": "rob_alpha0.2",
+   "method": "Cross-conformal (random)",
+   "key": "cv_rand",
+   "n_cells": 4,
+   "coverage": 0.7635,
+   "cond_gap_mean": 0.1365,
+   "cov_lowest_rho_quintile": 0.7915,
+   "width_rel": 2.3751,
+   "main_coverage_matched": 0.8671,
+   "main_cond_gap_matched": 0.0527,
+   "main_width_matched": 3.0639
+  },
+  {
+   "scenario": "rob_alpha0.2",
+   "method": "Group cross-conformal",
+   "key": "grp",
+   "n_cells": 4,
+   "coverage": 0.8022,
+   "cond_gap_mean": 0.0978,
+   "cov_lowest_rho_quintile": 0.8357,
+   "width_rel": 2.6057,
+   "main_coverage_matched": 0.9029,
+   "main_cond_gap_matched": 0.0241,
+   "main_width_matched": 3.375
+  },
+  {
+   "scenario": "rob_alpha0.2",
+   "method": "RM-CP (proposed)",
+   "key": "grp_norm",
+   "n_cells": 4,
+   "coverage": 0.8117,
+   "cond_gap_mean": 0.0928,
+   "cov_lowest_rho_quintile": 0.8357,
+   "width_rel": 2.6855,
+   "main_coverage_matched": 0.9147,
+   "main_cond_gap_matched": 0.0339,
+   "main_width_matched": 3.5414
+  },
+  {
+   "scenario": "rob_alpha0.2",
+   "method": "Group + Mondrian bins",
+   "key": "grp_mond",
+   "n_cells": 4,
+   "coverage": 0.8123,
+   "cond_gap_mean": 0.0939,
+   "cov_lowest_rho_quintile": 0.8384,
+   "width_rel": 2.7149,
+   "main_coverage_matched": 0.9143,
+   "main_cond_gap_matched": 0.0284,
+   "main_width_matched": 3.5561
+  },
+  {
+   "scenario": "rob_alpha0.2",
+   "method": "Model-based PEV",
+   "key": "pev",
+   "n_cells": 4,
+   "coverage": 0.7858,
+   "cond_gap_mean": 0.1142,
+   "cov_lowest_rho_quintile": 0.8106,
+   "width_rel": 3.4115,
+   "main_coverage_matched": 0.8857,
+   "main_cond_gap_matched": 0.0325,
+   "main_width_matched": 4.3787
+  },
+  {
+   "scenario": "rob_clusters5",
+   "method": "Cross-conformal (random)",
+   "key": "cv_rand",
+   "n_cells": 3,
+   "coverage": 0.8675,
+   "cond_gap_mean": 0.0636,
+   "cov_lowest_rho_quintile": 0.9207,
+   "width_rel": 3.1841,
+   "main_coverage_matched": 0.8782,
+   "main_cond_gap_matched": 0.0483,
+   "main_width_matched": 3.1625
+  },
+  {
+   "scenario": "rob_clusters5",
+   "method": "Group cross-conformal",
+   "key": "grp",
+   "n_cells": 3,
+   "coverage": 0.904,
+   "cond_gap_mean": 0.0427,
+   "cov_lowest_rho_quintile": 0.9485,
+   "width_rel": 3.4757,
+   "main_coverage_matched": 0.9023,
+   "main_cond_gap_matched": 0.029,
+   "main_width_matched": 3.3913
+  },
+  {
+   "scenario": "rob_clusters5",
+   "method": "RM-CP (proposed)",
+   "key": "grp_norm",
+   "n_cells": 3,
+   "coverage": 0.9078,
+   "cond_gap_mean": 0.0362,
+   "cov_lowest_rho_quintile": 0.954,
+   "width_rel": 3.5204,
+   "main_coverage_matched": 0.9125,
+   "main_cond_gap_matched": 0.0381,
+   "main_width_matched": 3.5551
+  },
+  {
+   "scenario": "rob_clusters5",
+   "method": "Group + Mondrian bins",
+   "key": "grp_mond",
+   "n_cells": 3,
+   "coverage": 0.919,
+   "cond_gap_mean": 0.041,
+   "cov_lowest_rho_quintile": 0.9545,
+   "width_rel": 3.6561,
+   "main_coverage_matched": 0.9149,
+   "main_cond_gap_matched": 0.0336,
+   "main_width_matched": 3.6038
+  },
+  {
+   "scenario": "rob_clusters5",
+   "method": "Model-based PEV",
+   "key": "pev",
+   "n_cells": 3,
+   "coverage": 0.8814,
+   "cond_gap_mean": 0.0484,
+   "cov_lowest_rho_quintile": 0.9295,
+   "width_rel": 3.3299,
+   "main_coverage_matched": 0.8835,
+   "main_cond_gap_matched": 0.0405,
+   "main_width_matched": 3.2326
+  },
+  {
+   "scenario": "rob_inner3",
+   "method": "Cross-conformal (random)",
+   "key": "cv_rand",
+   "n_cells": 4,
+   "coverage": 0.8676,
+   "cond_gap_mean": 0.0523,
+   "cov_lowest_rho_quintile": 0.893,
+   "width_rel": 3.0764,
+   "main_coverage_matched": 0.8671,
+   "main_cond_gap_matched": 0.0527,
+   "main_width_matched": 3.0639
+  },
+  {
+   "scenario": "rob_inner3",
+   "method": "Group cross-conformal",
+   "key": "grp",
+   "n_cells": 4,
+   "coverage": 0.9099,
+   "cond_gap_mean": 0.0306,
+   "cov_lowest_rho_quintile": 0.9277,
+   "width_rel": 3.4448,
+   "main_coverage_matched": 0.9029,
+   "main_cond_gap_matched": 0.0241,
+   "main_width_matched": 3.375
+  },
+  {
+   "scenario": "rob_inner3",
+   "method": "RM-CP (proposed)",
+   "key": "grp_norm",
+   "n_cells": 4,
+   "coverage": 0.9156,
+   "cond_gap_mean": 0.0342,
+   "cov_lowest_rho_quintile": 0.9215,
+   "width_rel": 3.6149,
+   "main_coverage_matched": 0.9147,
+   "main_cond_gap_matched": 0.0339,
+   "main_width_matched": 3.5414
+  },
+  {
+   "scenario": "rob_inner3",
+   "method": "Group + Mondrian bins",
+   "key": "grp_mond",
+   "n_cells": 4,
+   "coverage": 0.9193,
+   "cond_gap_mean": 0.0342,
+   "cov_lowest_rho_quintile": 0.9298,
+   "width_rel": 3.6111,
+   "main_coverage_matched": 0.9143,
+   "main_cond_gap_matched": 0.0284,
+   "main_width_matched": 3.5561
+  },
+  {
+   "scenario": "rob_inner3",
+   "method": "Model-based PEV",
+   "key": "pev",
+   "n_cells": 4,
+   "coverage": 0.8857,
+   "cond_gap_mean": 0.0325,
+   "cov_lowest_rho_quintile": 0.9005,
+   "width_rel": 4.3787,
+   "main_coverage_matched": 0.8857,
+   "main_cond_gap_matched": 0.0325,
+   "main_width_matched": 4.3787
+  },
+  {
+   "scenario": "rob_k5",
+   "method": "Cross-conformal (random)",
+   "key": "cv_rand",
+   "n_cells": 4,
+   "coverage": 0.8704,
+   "cond_gap_mean": 0.054,
+   "cov_lowest_rho_quintile": 0.8796,
+   "width_rel": 3.0772,
+   "main_coverage_matched": 0.8671,
+   "main_cond_gap_matched": 0.0527,
+   "main_width_matched": 3.0639
+  },
+  {
+   "scenario": "rob_k5",
+   "method": "Group cross-conformal",
+   "key": "grp",
+   "n_cells": 4,
+   "coverage": 0.9022,
+   "cond_gap_mean": 0.0281,
+   "cov_lowest_rho_quintile": 0.9107,
+   "width_rel": 3.3715,
+   "main_coverage_matched": 0.9029,
+   "main_cond_gap_matched": 0.0241,
+   "main_width_matched": 3.375
+  },
+  {
+   "scenario": "rob_k5",
+   "method": "RM-CP (proposed)",
+   "key": "grp_norm",
+   "n_cells": 4,
+   "coverage": 0.9125,
+   "cond_gap_mean": 0.0361,
+   "cov_lowest_rho_quintile": 0.9211,
+   "width_rel": 3.4826,
+   "main_coverage_matched": 0.9147,
+   "main_cond_gap_matched": 0.0339,
+   "main_width_matched": 3.5414
+  },
+  {
+   "scenario": "rob_k5",
+   "method": "Group + Mondrian bins",
+   "key": "grp_mond",
+   "n_cells": 4,
+   "coverage": 0.9181,
+   "cond_gap_mean": 0.0374,
+   "cov_lowest_rho_quintile": 0.9244,
+   "width_rel": 3.5815,
+   "main_coverage_matched": 0.9143,
+   "main_cond_gap_matched": 0.0284,
+   "main_width_matched": 3.5561
+  },
+  {
+   "scenario": "rob_k5",
+   "method": "Model-based PEV",
+   "key": "pev",
+   "n_cells": 4,
+   "coverage": 0.8857,
+   "cond_gap_mean": 0.0354,
+   "cov_lowest_rho_quintile": 0.8924,
+   "width_rel": 4.3787,
+   "main_coverage_matched": 0.8857,
+   "main_cond_gap_matched": 0.0325,
+   "main_width_matched": 4.3787
+  },
+  {
+   "scenario": "rob_markers0.1",
+   "method": "Cross-conformal (random)",
+   "key": "cv_rand",
+   "n_cells": 4,
+   "coverage": 0.8683,
+   "cond_gap_mean": 0.0488,
+   "cov_lowest_rho_quintile": 0.8844,
+   "width_rel": 3.0943,
+   "main_coverage_matched": 0.8671,
+   "main_cond_gap_matched": 0.0527,
+   "main_width_matched": 3.0639
+  },
+  {
+   "scenario": "rob_markers0.1",
+   "method": "Group cross-conformal",
+   "key": "grp",
+   "n_cells": 4,
+   "coverage": 0.9031,
+   "cond_gap_mean": 0.037,
+   "cov_lowest_rho_quintile": 0.9045,
+   "width_rel": 3.367,
+   "main_coverage_matched": 0.9029,
+   "main_cond_gap_matched": 0.0241,
+   "main_width_matched": 3.375
+  },
+  {
+   "scenario": "rob_markers0.1",
+   "method": "RM-CP (proposed)",
+   "key": "grp_norm",
+   "n_cells": 4,
+   "coverage": 0.9038,
+   "cond_gap_mean": 0.0335,
+   "cov_lowest_rho_quintile": 0.9171,
+   "width_rel": 3.3708,
+   "main_coverage_matched": 0.9147,
+   "main_cond_gap_matched": 0.0339,
+   "main_width_matched": 3.5414
+  },
+  {
+   "scenario": "rob_markers0.1",
+   "method": "Group + Mondrian bins",
+   "key": "grp_mond",
+   "n_cells": 4,
+   "coverage": 0.9121,
+   "cond_gap_mean": 0.0382,
+   "cov_lowest_rho_quintile": 0.9219,
+   "width_rel": 3.4967,
+   "main_coverage_matched": 0.9143,
+   "main_cond_gap_matched": 0.0284,
+   "main_width_matched": 3.5561
+  },
+  {
+   "scenario": "rob_markers0.1",
+   "method": "Model-based PEV",
+   "key": "pev",
+   "n_cells": 4,
+   "coverage": 0.8695,
+   "cond_gap_mean": 0.0441,
+   "cov_lowest_rho_quintile": 0.8758,
+   "width_rel": 3.1103,
+   "main_coverage_matched": 0.8857,
+   "main_cond_gap_matched": 0.0325,
+   "main_width_matched": 4.3787
+  },
+  {
+   "scenario": "rob_noise0.5",
+   "method": "Cross-conformal (random)",
+   "key": "cv_rand",
+   "n_cells": 4,
+   "coverage": 0.9083,
+   "cond_gap_mean": 0.0308,
+   "cov_lowest_rho_quintile": 0.9176,
+   "width_rel": 3.5212,
+   "main_coverage_matched": 0.8671,
+   "main_cond_gap_matched": 0.0527,
+   "main_width_matched": 3.0639
+  },
+  {
+   "scenario": "rob_noise0.5",
+   "method": "Group cross-conformal",
+   "key": "grp",
+   "n_cells": 4,
+   "coverage": 0.9353,
+   "cond_gap_mean": 0.0431,
+   "cov_lowest_rho_quintile": 0.9486,
+   "width_rel": 3.752,
+   "main_coverage_matched": 0.9029,
+   "main_cond_gap_matched": 0.0241,
+   "main_width_matched": 3.375
+  },
+  {
+   "scenario": "rob_noise0.5",
+   "method": "RM-CP (proposed)",
+   "key": "grp_norm",
+   "n_cells": 4,
+   "coverage": 0.9476,
+   "cond_gap_mean": 0.0502,
+   "cov_lowest_rho_quintile": 0.9571,
+   "width_rel": 3.9741,
+   "main_coverage_matched": 0.9147,
+   "main_cond_gap_matched": 0.0339,
+   "main_width_matched": 3.5414
+  },
+  {
+   "scenario": "rob_noise0.5",
+   "method": "Group + Mondrian bins",
+   "key": "grp_mond",
+   "n_cells": 4,
+   "coverage": 0.9468,
+   "cond_gap_mean": 0.0478,
+   "cov_lowest_rho_quintile": 0.9586,
+   "width_rel": 4.0579,
+   "main_coverage_matched": 0.9143,
+   "main_cond_gap_matched": 0.0284,
+   "main_width_matched": 3.5561
+  },
+  {
+   "scenario": "rob_noise0.5",
+   "method": "Model-based PEV",
+   "key": "pev",
+   "n_cells": 4,
+   "coverage": 0.922,
+   "cond_gap_mean": 0.0374,
+   "cov_lowest_rho_quintile": 0.9307,
+   "width_rel": 4.6996,
+   "main_coverage_matched": 0.8857,
+   "main_cond_gap_matched": 0.0325,
+   "main_width_matched": 4.3787
+  },
+  {
+   "scenario": "rob_outer3",
+   "method": "Cross-conformal (random)",
+   "key": "cv_rand",
+   "n_cells": 4,
+   "coverage": 0.8491,
+   "cond_gap_mean": 0.0677,
+   "cov_lowest_rho_quintile": 0.8848,
+   "width_rel": 3.0708,
+   "main_coverage_matched": 0.8671,
+   "main_cond_gap_matched": 0.0527,
+   "main_width_matched": 3.0639
+  },
+  {
+   "scenario": "rob_outer3",
+   "method": "Group cross-conformal",
+   "key": "grp",
+   "n_cells": 4,
+   "coverage": 0.8938,
+   "cond_gap_mean": 0.0459,
+   "cov_lowest_rho_quintile": 0.9359,
+   "width_rel": 3.3854,
+   "main_coverage_matched": 0.9029,
+   "main_cond_gap_matched": 0.0241,
+   "main_width_matched": 3.375
+  },
+  {
+   "scenario": "rob_outer3",
+   "method": "RM-CP (proposed)",
+   "key": "grp_norm",
+   "n_cells": 4,
+   "coverage": 0.906,
+   "cond_gap_mean": 0.0446,
+   "cov_lowest_rho_quintile": 0.9381,
+   "width_rel": 3.6039,
+   "main_coverage_matched": 0.9147,
+   "main_cond_gap_matched": 0.0339,
+   "main_width_matched": 3.5414
+  },
+  {
+   "scenario": "rob_outer3",
+   "method": "Group + Mondrian bins",
+   "key": "grp_mond",
+   "n_cells": 4,
+   "coverage": 0.9148,
+   "cond_gap_mean": 0.0484,
+   "cov_lowest_rho_quintile": 0.9406,
+   "width_rel": 3.6923,
+   "main_coverage_matched": 0.9143,
+   "main_cond_gap_matched": 0.0284,
+   "main_width_matched": 3.5561
+  },
+  {
+   "scenario": "rob_outer3",
+   "method": "Model-based PEV",
+   "key": "pev",
+   "n_cells": 4,
+   "coverage": 0.8814,
+   "cond_gap_mean": 0.04,
+   "cov_lowest_rho_quintile": 0.901,
+   "width_rel": 4.3842,
+   "main_coverage_matched": 0.8857,
+   "main_cond_gap_matched": 0.0325,
+   "main_width_matched": 4.3787
+  },
+  {
+   "scenario": "rob_reestimate",
+   "method": "Cross-conformal (random)",
+   "key": "cv_rand",
+   "n_cells": 3,
+   "coverage": 0.8822,
+   "cond_gap_mean": 0.0488,
+   "cov_lowest_rho_quintile": 0.9063,
+   "width_rel": 3.2006,
+   "main_coverage_matched": 0.8782,
+   "main_cond_gap_matched": 0.0483,
+   "main_width_matched": 3.1625
+  },
+  {
+   "scenario": "rob_reestimate",
+   "method": "Group cross-conformal",
+   "key": "grp",
+   "n_cells": 3,
+   "coverage": 0.9052,
+   "cond_gap_mean": 0.0307,
+   "cov_lowest_rho_quintile": 0.9285,
+   "width_rel": 3.4117,
+   "main_coverage_matched": 0.9023,
+   "main_cond_gap_matched": 0.029,
+   "main_width_matched": 3.3913
+  },
+  {
+   "scenario": "rob_reestimate",
+   "method": "RM-CP (proposed)",
+   "key": "grp_norm",
+   "n_cells": 3,
+   "coverage": 0.9126,
+   "cond_gap_mean": 0.038,
+   "cov_lowest_rho_quintile": 0.9396,
+   "width_rel": 3.5719,
+   "main_coverage_matched": 0.9125,
+   "main_cond_gap_matched": 0.0381,
+   "main_width_matched": 3.5551
+  },
+  {
+   "scenario": "rob_reestimate",
+   "method": "Group + Mondrian bins",
+   "key": "grp_mond",
+   "n_cells": 3,
+   "coverage": 0.9157,
+   "cond_gap_mean": 0.0366,
+   "cov_lowest_rho_quintile": 0.9396,
+   "width_rel": 3.6009,
+   "main_coverage_matched": 0.9149,
+   "main_cond_gap_matched": 0.0336,
+   "main_width_matched": 3.6038
+  },
+  {
+   "scenario": "rob_reestimate",
+   "method": "Model-based PEV",
+   "key": "pev",
+   "n_cells": 3,
+   "coverage": 0.8835,
+   "cond_gap_mean": 0.0405,
+   "cov_lowest_rho_quintile": 0.9058,
+   "width_rel": 3.2326,
+   "main_coverage_matched": 0.8835,
+   "main_cond_gap_matched": 0.0405,
+   "main_width_matched": 3.2326
+  },
+  {
+   "scenario": "rob_train0.5",
+   "method": "Cross-conformal (random)",
+   "key": "cv_rand",
+   "n_cells": 4,
+   "coverage": 0.8657,
+   "cond_gap_mean": 0.0561,
+   "cov_lowest_rho_quintile": 0.8993,
+   "width_rel": 3.1683,
+   "main_coverage_matched": 0.8671,
+   "main_cond_gap_matched": 0.0527,
+   "main_width_matched": 3.0639
+  },
+  {
+   "scenario": "rob_train0.5",
+   "method": "Group cross-conformal",
+   "key": "grp",
+   "n_cells": 4,
+   "coverage": 0.8913,
+   "cond_gap_mean": 0.0388,
+   "cov_lowest_rho_quintile": 0.9149,
+   "width_rel": 3.3754,
+   "main_coverage_matched": 0.9029,
+   "main_cond_gap_matched": 0.0241,
+   "main_width_matched": 3.375
+  },
+  {
+   "scenario": "rob_train0.5",
+   "method": "RM-CP (proposed)",
+   "key": "grp_norm",
+   "n_cells": 4,
+   "coverage": 0.8925,
+   "cond_gap_mean": 0.0399,
+   "cov_lowest_rho_quintile": 0.9178,
+   "width_rel": 3.5215,
+   "main_coverage_matched": 0.9147,
+   "main_cond_gap_matched": 0.0339,
+   "main_width_matched": 3.5414
+  },
+  {
+   "scenario": "rob_train0.5",
+   "method": "Group + Mondrian bins",
+   "key": "grp_mond",
+   "n_cells": 4,
+   "coverage": 0.9118,
+   "cond_gap_mean": 0.0301,
+   "cov_lowest_rho_quintile": 0.9214,
+   "width_rel": 3.7988,
+   "main_coverage_matched": 0.9143,
+   "main_cond_gap_matched": 0.0284,
+   "main_width_matched": 3.5561
+  },
+  {
+   "scenario": "rob_train0.5",
+   "method": "Model-based PEV",
+   "key": "pev",
+   "n_cells": 4,
+   "coverage": 0.895,
+   "cond_gap_mean": 0.0371,
+   "cov_lowest_rho_quintile": 0.9206,
+   "width_rel": 8.8403,
+   "main_coverage_matched": 0.8857,
+   "main_cond_gap_matched": 0.0325,
+   "main_width_matched": 4.3787
+  }
+ ],
+ "selection": [
+  {
+   "model": "gblup",
+   "scorer": "cvrand_lower",
+   "mean_z": 0.2508,
+   "bad_rate": 0.3883
+  },
+  {
+   "model": "gblup",
+   "scorer": "mondrian_lower",
+   "mean_z": 0.2933,
+   "bad_rate": 0.3523
+  },
+  {
+   "model": "gblup",
+   "scorer": "pev_lower",
+   "mean_z": 0.2854,
+   "bad_rate": 0.3823
+  },
+  {
+   "model": "gblup",
+   "scorer": "point",
+   "mean_z": 0.2508,
+   "bad_rate": 0.3883
+  },
+  {
+   "model": "gblup",
+   "scorer": "rmcp_lower",
+   "mean_z": 0.2775,
+   "bad_rate": 0.3663
+  },
+  {
+   "model": "lgbm",
+   "scorer": "cvrand_lower",
+   "mean_z": 0.2593,
+   "bad_rate": 0.3836
+  },
+  {
+   "model": "lgbm",
+   "scorer": "mondrian_lower",
+   "mean_z": 0.2265,
+   "bad_rate": 0.4148
+  },
+  {
+   "model": "lgbm",
+   "scorer": "point",
+   "mean_z": 0.2593,
+   "bad_rate": 0.3836
+  },
+  {
+   "model": "lgbm",
+   "scorer": "rmcp_lower",
+   "mean_z": 0.266,
+   "bad_rate": 0.3888
+  },
+  {
+   "model": "mlp",
+   "scorer": "cvrand_lower",
+   "mean_z": 0.0504,
+   "bad_rate": 0.4762
+  },
+  {
+   "model": "mlp",
+   "scorer": "mondrian_lower",
+   "mean_z": 0.1131,
+   "bad_rate": 0.4447
+  },
+  {
+   "model": "mlp",
+   "scorer": "point",
+   "mean_z": 0.0504,
+   "bad_rate": 0.4762
+  },
+  {
+   "model": "mlp",
+   "scorer": "rmcp_lower",
+   "mean_z": 0.1117,
+   "bad_rate": 0.4245
+  }
+ ],
+ "efficiency_peak_rss_mb": 1932.140625,
+ "error_analysis": {
+  "cv_rand": {
+   "spearman_rho_vs_group_coverage": -0.3948136198712127,
+   "share_groups_below_0.80": 0.21904761904761905,
+   "share_groups_below_0.70": 0.047619047619047616,
+   "min_group_coverage": 0.6142857142857143
+  },
+  "grp_mond": {
+   "spearman_rho_vs_group_coverage": -0.1718331416977634,
+   "share_groups_below_0.80": 0.08571428571428572,
+   "share_groups_below_0.70": 0.0,
+   "min_group_coverage": 0.72
+  },
+  "grp_norm": {
+   "spearman_rho_vs_group_coverage": -0.2677525190530274,
+   "share_groups_below_0.80": 0.08571428571428572,
+   "share_groups_below_0.70": 0.0,
+   "min_group_coverage": 0.72
+  },
+  "pev": {
+   "spearman_rho_vs_group_coverage": -0.19391903072288855,
+   "share_groups_below_0.80": 0.14285714285714285,
+   "share_groups_below_0.70": 0.0,
+   "min_group_coverage": 0.76
+  }
+ }
+}

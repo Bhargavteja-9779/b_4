@@ -1,0 +1,228 @@
+{
+  "wheat": {
+    "n_lines": 599,
+    "n_markers_after_qc": 1183,
+    "n_groups": 10,
+    "group_kind": "genotype_cluster",
+    "group_sizes_min_median_max": [
+      12,
+      49.5,
+      116
+    ],
+    "duplicate_id_count": 0,
+    "hygiene": {
+      "rule": "exclude lines with a near-identical genotype (r>=0.98) in a different group",
+      "n_excluded": 0,
+      "n_before": 599
+    },
+    "exact_duplicate_genotype_sets": 0,
+    "exact_duplicate_sets_spanning_groups": 0,
+    "near_duplicate_pairs_r_ge_0.98": 11,
+    "near_duplicate_pairs_spanning_groups": 0,
+    "mean_relationship_within_groups": 0.21624466121232597,
+    "mean_relationship_between_groups": -0.034749790305850695,
+    "group_folds_disjoint_by_construction": true,
+    "traits": {
+      "GY_env1": {
+        "n": 599,
+        "missing_frac": 0.0,
+        "n_abs_z_gt_4": 0,
+        "mean": 9.489719342371956e-17,
+        "sd": 0.9991649267854616
+      },
+      "GY_env2": {
+        "n": 599,
+        "missing_frac": 0.0,
+        "n_abs_z_gt_4": 0,
+        "mean": 3.3214017698301845e-16,
+        "sd": 0.9991649267854619
+      },
+      "GY_env4": {
+        "n": 599,
+        "missing_frac": 0.0,
+        "n_abs_z_gt_4": 1,
+        "mean": 1.1862149177964944e-16,
+        "sd": 0.9991649267854616
+      },
+      "GY_env5": {
+        "n": 599,
+        "missing_frac": 0.0,
+        "n_abs_z_gt_4": 0,
+        "mean": -1.4234579013557933e-16,
+        "sd": 0.9991649267854616
+      }
+    },
+    "meta": {
+      "source": "BGLR::wheat (CIMMYT global wheat program, 599 lines, DArT markers)",
+      "qc": {
+        "n_markers_in": 1279,
+        "n_markers_kept": 1183,
+        "maf_min": 0.05,
+        "miss_max": 0.2
+      },
+      "trait_note": "grain yield in four target environments, provided standardised (mean 0, sd 1)",
+      "group_definition": "Ward clusters (k=10) on top-10 marker PCs",
+      "hygiene": {
+        "rule": "exclude lines with a near-identical genotype (r>=0.98) in a different group",
+        "n_excluded": 0,
+        "n_before": 599
+      }
+    }
+  },
+  "rice": {
+    "n_lines": 315,
+    "n_markers_after_qc": 10000,
+    "n_groups": 8,
+    "group_kind": "genotype_cluster",
+    "group_sizes_min_median_max": [
+      9,
+      38.0,
+      70
+    ],
+    "duplicate_id_count": 0,
+    "hygiene": {
+      "rule": "exclude lines with a near-identical genotype (r>=0.98) in a different group",
+      "n_excluded": 0,
+      "n_before": 315
+    },
+    "exact_duplicate_genotype_sets": 0,
+    "exact_duplicate_sets_spanning_groups": 0,
+    "near_duplicate_pairs_r_ge_0.98": 13,
+    "near_duplicate_pairs_spanning_groups": 0,
+    "mean_relationship_within_groups": 0.09601372735072605,
+    "mean_relationship_between_groups": -0.022703201549999545,
+    "group_folds_disjoint_by_construction": true,
+    "traits": {
+      "YLD_DS": {
+        "n": 274,
+        "missing_frac": 0.13015873015873014,
+        "n_abs_z_gt_4": 0,
+        "mean": 4932.945255474453,
+        "sd": 741.7984709175341
+      },
+      "PH_DS": {
+        "n": 274,
+        "missing_frac": 0.13015873015873014,
+        "n_abs_z_gt_4": 0,
+        "mean": 106.20291970802919,
+        "sd": 7.506298490118167
+      },
+      "FLW_DS": {
+        "n": 274,
+        "missing_frac": 0.13015873015873014,
+        "n_abs_z_gt_4": 0,
+        "mean": 84.57335766423358,
+        "sd": 4.655338161468374
+      },
+      "YLD_WS": {
+        "n": 299,
+        "missing_frac": 0.050793650793650835,
+        "n_abs_z_gt_4": 0,
+        "mean": 4803.446822742475,
+        "sd": 558.3132669284929
+      },
+      "PH_WS": {
+        "n": 299,
+        "missing_frac": 0.050793650793650835,
+        "n_abs_z_gt_4": 0,
+        "mean": 119.77491638795986,
+        "sd": 7.3863749357858675
+      },
+      "FLW_WS": {
+        "n": 299,
+        "missing_frac": 0.050793650793650835,
+        "n_abs_z_gt_4": 0,
+        "mean": 92.56889632107023,
+        "sd": 4.221445779293103
+      }
+    },
+    "meta": {
+      "source": "Spindel et al. 2015 PLoS Genet, IRRI irrigated breeding lines, genotypes + 2012 DS/WS yield trials (ricediversity.org)",
+      "qc": {
+        "n_markers_in": 73147,
+        "n_markers_kept": 39778,
+        "maf_min": 0.05,
+        "miss_max": 0.2,
+        "n_markers_subsampled": 10000
+      },
+      "trait_note": "'predicted means' from the original mixed-model analysis; DS = dry season, WS = wet season",
+      "group_definition": "Ward clusters (k=8) on top-10 marker PCs",
+      "hygiene": {
+        "rule": "exclude lines with a near-identical genotype (r>=0.98) in a different group",
+        "n_excluded": 0,
+        "n_before": 315
+      }
+    }
+  },
+  "soynam": {
+    "n_lines": 5478,
+    "n_markers_after_qc": 4315,
+    "n_groups": 40,
+    "group_kind": "family",
+    "group_sizes_min_median_max": [
+      113,
+      140.0,
+      140
+    ],
+    "duplicate_id_count": 0,
+    "hygiene": {
+      "rule": "exclude lines with a near-identical genotype (r>=0.98) in a different group",
+      "n_excluded": 66,
+      "n_before": 5544
+    },
+    "exact_duplicate_genotype_sets": 1,
+    "exact_duplicate_sets_spanning_groups": 0,
+    "near_duplicate_pairs_r_ge_0.98": 674,
+    "near_duplicate_pairs_spanning_groups": 0,
+    "mean_relationship_within_groups": 0.1805290979210529,
+    "mean_relationship_between_groups": -0.004792583501682035,
+    "group_folds_disjoint_by_construction": true,
+    "traits": {
+      "yield": {
+        "n": 5478,
+        "missing_frac": 0.0,
+        "n_abs_z_gt_4": 6,
+        "mean": -2.950487074653851,
+        "sd": 370.57348999274626
+      },
+      "protein": {
+        "n": 5478,
+        "missing_frac": 0.0,
+        "n_abs_z_gt_4": 1,
+        "mean": 0.009361601274317044,
+        "sd": 0.9699489233039671
+      },
+      "oil": {
+        "n": 5478,
+        "missing_frac": 0.0,
+        "n_abs_z_gt_4": 2,
+        "mean": 0.007810053256630907,
+        "sd": 0.6298438874689879
+      },
+      "R8": {
+        "n": 5478,
+        "missing_frac": 0.0,
+        "n_abs_z_gt_4": 0,
+        "mean": 0.10054935566997006,
+        "sd": 4.828583106156911
+      }
+    },
+    "meta": {
+      "source": "SoyNAM::soynam (Song et al. 2017; 40 NAM families, 18 environments 2012-2013)",
+      "qc": {
+        "n_markers_in": 4611,
+        "n_markers_kept": 4315,
+        "maf_min": 0.05,
+        "miss_max": 0.2
+      },
+      "trait_note": "line effects from additive line+environment backfitting model over all environments",
+      "group_definition": "40 NAM families (real biparental families sharing the common parent IA3023)",
+      "n_lines_without_genotype_or_phenotype_dropped": 2,
+      "hygiene": {
+        "rule": "exclude lines with a near-identical genotype (r>=0.98) in a different group",
+        "n_excluded": 66,
+        "n_before": 5544
+      }
+    }
+  }
+}

@@ -1,0 +1,1974 @@
+[
+ {
+  "key": "vovk2005",
+  "candidate": {
+   "key": "vovk2005",
+   "author": "Vovk",
+   "year": 2005,
+   "title": "Algorithmic Learning in a Random World",
+   "note": "book"
+  },
+  "status": "VERIFIED",
+  "source": "openalex",
+  "doi": "https://doi.org/10.1007/b106715",
+  "title": "Algorithmic Learning in a Random World",
+  "year": 2005,
+  "authors": [
+   "Vladimir Vovk",
+   "Alex Gammerman",
+   "Glenn Shafer"
+  ],
+  "container": "Springer eBooks",
+  "volume": null,
+  "issue": null,
+  "pages": "",
+  "type": "book",
+  "sim": 1.0
+ },
+ {
+  "key": "papadopoulos2002",
+  "candidate": {
+   "key": "papadopoulos2002",
+   "author": "Papadopoulos",
+   "year": 2002,
+   "title": "Inductive Confidence Machines for Regression"
+  },
+  "status": "VERIFIED",
+  "source": "crossref",
+  "doi": "10.1007/3-540-36755-1_29",
+  "title": "Inductive Confidence Machines for Regression",
+  "year": 2002,
+  "authors": [
+   "Papadopoulos, Harris",
+   "Proedrou, Kostas",
+   "Vovk, Volodya",
+   "Gammerman, Alex"
+  ],
+  "container": "Lecture Notes in Computer Science",
+  "volume": null,
+  "issue": null,
+  "pages": "345-356",
+  "type": "book-chapter",
+  "publisher": "Springer Berlin Heidelberg",
+  "sim": 1.0
+ },
+ {
+  "key": "lei2018",
+  "candidate": {
+   "key": "lei2018",
+   "author": "Lei",
+   "year": 2018,
+   "title": "Distribution-Free Predictive Inference for Regression"
+  },
+  "status": "VERIFIED",
+  "source": "openalex",
+  "doi": "https://doi.org/10.1080/01621459.2017.1307116",
+  "title": "Distribution-Free Predictive Inference for Regression",
+  "year": 2018,
+  "authors": [
+   "Jing Lei",
+   "Max G\u2019Sell",
+   "Alessandro Rinaldo",
+   "Ryan J. Tibshirani",
+   "Larry Wasserman"
+  ],
+  "container": "Journal of the American Statistical Association",
+  "volume": "113",
+  "issue": "523",
+  "pages": "1094-1111",
+  "type": "article",
+  "sim": 1.0
+ },
+ {
+  "key": "barber2021jackknife",
+  "candidate": {
+   "key": "barber2021jackknife",
+   "author": "Barber",
+   "year": 2021,
+   "title": "Predictive inference with the jackknife+"
+  },
+  "status": "VERIFIED",
+  "source": "crossref",
+  "doi": "10.1214/20-aos1965",
+  "title": "Predictive inference with the jackknife+",
+  "year": 2021,
+  "authors": [
+   "Barber, Rina Foygel",
+   "Cand\u00e8s, Emmanuel J.",
+   "Ramdas, Aaditya",
+   "Tibshirani, Ryan J."
+  ],
+  "container": "The Annals of Statistics",
+  "volume": "49",
+  "issue": "1",
+  "pages": "486-507",
+  "type": "journal-article",
+  "publisher": "Institute of Mathematical Statistics",
+  "sim": 1.0
+ },
+ {
+  "key": "romano2019",
+  "candidate": {
+   "key": "romano2019",
+   "author": "Romano",
+   "year": 2019,
+   "title": "Conformalized Quantile Regression"
+  },
+  "status": "VERIFIED",
+  "source": "openalex",
+  "doi": "https://doi.org/10.48550/arxiv.1905.03222",
+  "title": "Conformalized Quantile Regression",
+  "year": 2019,
+  "authors": [
+   "Yaniv Romano",
+   "Evan Patterson",
+   "Emmanuel J. Cand\u00e8s"
+  ],
+  "container": "neural information processing systems",
+  "volume": "32",
+  "issue": null,
+  "pages": "3538-3548",
+  "type": "conference-paper",
+  "sim": 1.0
+ },
+ {
+  "key": "vovk2013",
+  "candidate": {
+   "key": "vovk2013",
+   "author": "Vovk",
+   "year": 2013,
+   "title": "Conditional validity of inductive conformal predictors"
+  },
+  "status": "VERIFIED",
+  "source": "crossref",
+  "doi": "10.1007/s10994-013-5355-6",
+  "title": "Conditional validity of inductive conformal predictors",
+  "year": 2013,
+  "authors": [
+   "Vovk, Vladimir"
+  ],
+  "container": "Machine Learning",
+  "volume": "92",
+  "issue": "2-3",
+  "pages": "349-376",
+  "type": "journal-article",
+  "publisher": "Springer Science and Business Media LLC",
+  "sim": 1.0
+ },
+ {
+  "key": "tibshirani2019",
+  "candidate": {
+   "key": "tibshirani2019",
+   "author": "Tibshirani",
+   "year": 2019,
+   "title": "Conformal Prediction Under Covariate Shift"
+  },
+  "status": "VERIFIED",
+  "source": "openalex",
+  "doi": "https://doi.org/10.48550/arxiv.1904.06019",
+  "title": "Conformal Prediction Under Covariate Shift",
+  "year": 2019,
+  "authors": [
+   "Ryan J. Tibshirani",
+   "Rina Foygel Barber",
+   "Emmanuel J. Cand\u00e8s",
+   "Aaditya Ramdas"
+  ],
+  "container": "neural information processing systems",
+  "volume": "32",
+  "issue": null,
+  "pages": "2526-2536",
+  "type": "conference-paper",
+  "sim": 1.0
+ },
+ {
+  "key": "barber2023",
+  "candidate": {
+   "key": "barber2023",
+   "author": "Barber",
+   "year": 2023,
+   "title": "Conformal prediction beyond exchangeability"
+  },
+  "status": "VERIFIED",
+  "source": "crossref",
+  "doi": "10.1214/23-aos2276",
+  "title": "Conformal prediction beyond exchangeability",
+  "year": 2023,
+  "authors": [
+   "Barber, Rina Foygel",
+   "Cand\u00e8s, Emmanuel J.",
+   "Ramdas, Aaditya",
+   "Tibshirani, Ryan J."
+  ],
+  "container": "The Annals of Statistics",
+  "volume": "51",
+  "issue": "2",
+  "pages": "816-845",
+  "type": "journal-article",
+  "publisher": "Institute of Mathematical Statistics",
+  "sim": 1.0
+ },
+ {
+  "key": "angelopoulos2023",
+  "candidate": {
+   "key": "angelopoulos2023",
+   "author": "Angelopoulos",
+   "year": 2023,
+   "title": "Conformal Prediction: A Gentle Introduction"
+  },
+  "status": "VERIFIED",
+  "source": "crossref",
+  "doi": "10.1561/9781638281597",
+  "title": "Conformal Prediction: A Gentle Introduction",
+  "year": 2023,
+  "authors": [
+   "Angelopoulos, Anastasios N.",
+   "Bates, Stephen"
+  ],
+  "container": "",
+  "volume": null,
+  "issue": null,
+  "pages": null,
+  "type": "monograph",
+  "publisher": "Now Publishers",
+  "sim": 1.0
+ },
+ {
+  "key": "barber2021limits",
+  "candidate": {
+   "key": "barber2021limits",
+   "author": "Barber",
+   "year": 2021,
+   "title": "The limits of distribution-free conditional predictive inference"
+  },
+  "status": "VERIFIED",
+  "source": "crossref",
+  "doi": "10.1093/imaiai/iaaa017",
+  "title": "The limits of distribution-free conditional predictive inference",
+  "year": 2020,
+  "authors": [
+   "Foygel Barber, Rina",
+   "Cand\u00e8s, Emmanuel J",
+   "Ramdas, Aaditya",
+   "Tibshirani, Ryan J"
+  ],
+  "container": "Information and Inference: A Journal of the IMA",
+  "volume": "10",
+  "issue": "2",
+  "pages": "455-482",
+  "type": "journal-article",
+  "publisher": "Oxford University Press (OUP)",
+  "sim": 1.0
+ },
+ {
+  "key": "vovk2015cross",
+  "candidate": {
+   "key": "vovk2015cross",
+   "author": "Vovk",
+   "year": 2015,
+   "title": "Cross-conformal predictors"
+  },
+  "status": "VERIFIED",
+  "source": "crossref",
+  "doi": "10.1007/s10472-013-9368-4",
+  "title": "Cross-conformal predictors",
+  "year": 2013,
+  "authors": [
+   "Vovk, Vladimir"
+  ],
+  "container": "Annals of Mathematics and Artificial Intelligence",
+  "volume": "74",
+  "issue": "1-2",
+  "pages": "9-28",
+  "type": "journal-article",
+  "publisher": "Springer Science and Business Media LLC",
+  "sim": 1.0
+ },
+ {
+  "key": "papadopoulos2011",
+  "candidate": {
+   "key": "papadopoulos2011",
+   "author": "Papadopoulos",
+   "year": 2011,
+   "title": "Reliable prediction intervals with regression neural networks"
+  },
+  "status": "VERIFIED",
+  "source": "crossref",
+  "doi": "10.1016/j.neunet.2011.05.008",
+  "title": "Reliable prediction intervals with regression neural networks",
+  "year": 2011,
+  "authors": [
+   "Papadopoulos, Harris",
+   "Haralambous, Haris"
+  ],
+  "container": "Neural Networks",
+  "volume": "24",
+  "issue": "8",
+  "pages": "842-851",
+  "type": "journal-article",
+  "publisher": "Elsevier BV",
+  "sim": 1.0
+ },
+ {
+  "key": "johansson2014",
+  "candidate": {
+   "key": "johansson2014",
+   "author": "Johansson",
+   "year": 2014,
+   "title": "Regression conformal prediction with random forests"
+  },
+  "status": "VERIFIED",
+  "source": "crossref",
+  "doi": "10.1007/s10994-014-5453-0",
+  "title": "Regression conformal prediction with random forests",
+  "year": 2014,
+  "authors": [
+   "Johansson, Ulf",
+   "Bostr\u00f6m, Henrik",
+   "L\u00f6fstr\u00f6m, Tuve",
+   "Linusson, Henrik"
+  ],
+  "container": "Machine Learning",
+  "volume": "97",
+  "issue": "1-2",
+  "pages": "155-176",
+  "type": "journal-article",
+  "publisher": "Springer Science and Business Media LLC",
+  "sim": 1.0
+ },
+ {
+  "key": "bostrom2020",
+  "candidate": {
+   "key": "bostrom2020",
+   "author": "Bostrom",
+   "year": 2020,
+   "title": "Mondrian conformal regressors"
+  },
+  "status": "VERIFIED",
+  "source": "openalex",
+  "doi": null,
+  "title": "Mondrian conformal regressors.",
+  "year": 2020,
+  "authors": [
+   "Henrik Bostr\u00f6m",
+   "Ulf Johansson"
+  ],
+  "container": null,
+  "volume": null,
+  "issue": null,
+  "pages": "114-133",
+  "type": "article",
+  "sim": 1.0
+ },
+ {
+  "key": "gibbs2025",
+  "candidate": {
+   "key": "gibbs2025",
+   "author": "Gibbs",
+   "year": 2025,
+   "title": "Conformal prediction with conditional guarantees"
+  },
+  "status": "VERIFIED",
+  "source": "crossref",
+  "doi": "10.1093/jrsssb/qkaf008",
+  "title": "Conformal prediction with conditional guarantees",
+  "year": 2025,
+  "authors": [
+   "Gibbs, Isaac",
+   "Cherian, John J",
+   "Cand\u00e8s, Emmanuel J"
+  ],
+  "container": "Journal of the Royal Statistical Society Series B: Statistical Methodology",
+  "volume": "87",
+  "issue": "4",
+  "pages": "1100-1126",
+  "type": "journal-article",
+  "publisher": "Oxford University Press (OUP)",
+  "sim": 1.0
+ },
+ {
+  "key": "dunn2023",
+  "candidate": {
+   "key": "dunn2023",
+   "author": "Dunn",
+   "year": 2023,
+   "title": "Distribution-Free Prediction Sets for Two-Layer Hierarchical Models"
+  },
+  "status": "VERIFIED",
+  "source": "crossref",
+  "doi": "10.1080/01621459.2022.2060112",
+  "title": "Distribution-Free Prediction Sets for Two-Layer Hierarchical Models",
+  "year": 2022,
+  "authors": [
+   "Dunn, Robin",
+   "Wasserman, Larry",
+   "Ramdas, Aaditya"
+  ],
+  "container": "Journal of the American Statistical Association",
+  "volume": "118",
+  "issue": "544",
+  "pages": "2491-2502",
+  "type": "journal-article",
+  "publisher": "Informa UK Limited",
+  "sim": 1.0
+ },
+ {
+  "key": "gibbs2021",
+  "candidate": {
+   "key": "gibbs2021",
+   "author": "Gibbs",
+   "year": 2021,
+   "title": "Adaptive Conformal Inference Under Distribution Shift"
+  },
+  "status": "VERIFIED",
+  "source": "openalex",
+  "doi": "https://doi.org/10.48550/arxiv.2106.00170",
+  "title": "Adaptive Conformal Inference Under Distribution Shift",
+  "year": 2021,
+  "authors": [
+   "Isaac Gibbs",
+   "Emmanuel J. Cand\u00e8s"
+  ],
+  "container": "neural information processing systems",
+  "volume": "34",
+  "issue": null,
+  "pages": "",
+  "type": "conference-paper",
+  "sim": 1.0
+ },
+ {
+  "key": "mao2024",
+  "candidate": {
+   "key": "mao2024",
+   "author": "Mao",
+   "year": 2024,
+   "title": "Valid Model-Free Spatial Prediction"
+  },
+  "status": "VERIFIED",
+  "source": "crossref",
+  "doi": "10.1080/01621459.2022.2147531",
+  "title": "Valid Model-Free Spatial Prediction",
+  "year": 2023,
+  "authors": [
+   "Mao, Huiying",
+   "Martin, Ryan",
+   "Reich, Brian J."
+  ],
+  "container": "Journal of the American Statistical Association",
+  "volume": "119",
+  "issue": "546",
+  "pages": "904-914",
+  "type": "journal-article",
+  "publisher": "Informa UK Limited",
+  "sim": 1.0
+ },
+ {
+  "key": "guan2023",
+  "candidate": {
+   "key": "guan2023",
+   "author": "Guan",
+   "year": 2023,
+   "title": "Localized conformal prediction: a generalized inference framework for conformal prediction"
+  },
+  "status": "VERIFIED",
+  "source": "crossref",
+  "doi": "10.1093/biomet/asac040",
+  "title": "Localized conformal prediction: a generalized inference framework for conformal prediction",
+  "year": 2022,
+  "authors": [
+   "Guan, Leying"
+  ],
+  "container": "Biometrika",
+  "volume": "110",
+  "issue": "1",
+  "pages": "33-50",
+  "type": "journal-article",
+  "publisher": "Oxford University Press (OUP)",
+  "sim": 1.0
+ },
+ {
+  "key": "hore2023",
+  "candidate": {
+   "key": "hore2023",
+   "author": "Hore",
+   "year": 2023,
+   "title": "Conformal prediction with local weights: randomization enables local guarantees"
+  },
+  "status": "VERIFIED",
+  "source": "crossref",
+  "doi": "10.1093/jrsssb/qkae103",
+  "title": "Conformal prediction with local weights: randomization enables robust guarantees",
+  "year": 2024,
+  "authors": [
+   "Hore, Rohan",
+   "Barber, Rina Foygel"
+  ],
+  "container": "Journal of the Royal Statistical Society Series B: Statistical Methodology",
+  "volume": "87",
+  "issue": "2",
+  "pages": "549-578",
+  "type": "journal-article",
+  "publisher": "Oxford University Press (OUP)",
+  "sim": 0.943
+ },
+ {
+  "key": "romano2020equalized",
+  "candidate": {
+   "key": "romano2020equalized",
+   "author": "Romano",
+   "year": 2020,
+   "title": "With Malice Toward None: Assessing Uncertainty via Equalized Coverage"
+  },
+  "status": "VERIFIED",
+  "source": "crossref",
+  "doi": "10.1162/99608f92.03f00592",
+  "title": "With Malice Toward None: Assessing Uncertainty via Equalized Coverage",
+  "year": 2020,
+  "authors": [
+   "Romano, Yaniv",
+   "Barber, Rina Foygel",
+   "Sabatti, Chiara",
+   "Cand\u00e8s, Emmanuel"
+  ],
+  "container": "Harvard Data Science Review",
+  "volume": "2",
+  "issue": "2",
+  "pages": null,
+  "type": "journal-article",
+  "publisher": "MIT Press",
+  "sim": 1.0
+ },
+ {
+  "key": "lin2021",
+  "candidate": {
+   "key": "lin2021",
+   "author": "Lin",
+   "year": 2021,
+   "title": "Locally Valid and Discriminative Prediction Intervals for Deep Learning Models"
+  },
+  "status": "VERIFIED",
+  "source": "openalex",
+  "doi": "https://doi.org/10.48550/arxiv.2106.00225",
+  "title": "Locally Valid and Discriminative Prediction Intervals for Deep Learning Models",
+  "year": 2021,
+  "authors": [
+   "Zhen Lin",
+   "Shubhendu Trivedi",
+   "Jimeng Sun"
+  ],
+  "container": "neural information processing systems",
+  "volume": "34",
+  "issue": null,
+  "pages": "",
+  "type": "conference-paper",
+  "sim": 1.0
+ },
+ {
+  "key": "meuwissen2001",
+  "candidate": {
+   "key": "meuwissen2001",
+   "author": "Meuwissen",
+   "year": 2001,
+   "title": "Prediction of total genetic value using genome-wide dense marker maps"
+  },
+  "status": "VERIFIED",
+  "source": "crossref",
+  "doi": "10.1093/genetics/157.4.1819",
+  "title": "Prediction of Total Genetic Value Using Genome-Wide Dense Marker Maps",
+  "year": 2001,
+  "authors": [
+   "Meuwissen, T H E",
+   "Hayes, B J",
+   "Goddard, M E"
+  ],
+  "container": "Genetics",
+  "volume": "157",
+  "issue": "4",
+  "pages": "1819-1829",
+  "type": "journal-article",
+  "publisher": "Oxford University Press (OUP)",
+  "sim": 1.0
+ },
+ {
+  "key": "vanraden2008",
+  "candidate": {
+   "key": "vanraden2008",
+   "author": "VanRaden",
+   "year": 2008,
+   "title": "Efficient Methods to Compute Genomic Predictions"
+  },
+  "status": "VERIFIED",
+  "source": "crossref",
+  "doi": "10.3168/jds.2007-0980",
+  "title": "Efficient Methods to Compute Genomic Predictions",
+  "year": 2008,
+  "authors": [
+   "VanRaden, P.M."
+  ],
+  "container": "Journal of Dairy Science",
+  "volume": "91",
+  "issue": "11",
+  "pages": "4414-4423",
+  "type": "journal-article",
+  "publisher": "American Dairy Science Association",
+  "sim": 1.0
+ },
+ {
+  "key": "habier2007",
+  "candidate": {
+   "key": "habier2007",
+   "author": "Habier",
+   "year": 2007,
+   "title": "The Impact of Genetic Relationship Information on Genome-Assisted Breeding Values"
+  },
+  "status": "VERIFIED",
+  "source": "crossref",
+  "doi": "10.1534/genetics.107.081190",
+  "title": "The Impact of Genetic Relationship Information on Genome-Assisted Breeding Values",
+  "year": 2007,
+  "authors": [
+   "Habier, D",
+   "Fernando, R L",
+   "Dekkers, J C M"
+  ],
+  "container": "Genetics",
+  "volume": "177",
+  "issue": "4",
+  "pages": "2389-2397",
+  "type": "journal-article",
+  "publisher": "Oxford University Press (OUP)",
+  "sim": 1.0
+ },
+ {
+  "key": "habier2013",
+  "candidate": {
+   "key": "habier2013",
+   "author": "Habier",
+   "year": 2013,
+   "title": "Genomic BLUP Decoded: A Look into the Black Box of Genomic Prediction"
+  },
+  "status": "VERIFIED",
+  "source": "crossref",
+  "doi": "10.1534/genetics.113.152207",
+  "title": "Genomic BLUP Decoded: A Look into the Black Box of Genomic Prediction",
+  "year": 2013,
+  "authors": [
+   "Habier, David",
+   "Fernando, Rohan L",
+   "Garrick, Dorian J"
+  ],
+  "container": "Genetics",
+  "volume": "194",
+  "issue": "3",
+  "pages": "597-607",
+  "type": "journal-article",
+  "publisher": "Oxford University Press (OUP)",
+  "sim": 1.0
+ },
+ {
+  "key": "clark2012",
+  "candidate": {
+   "key": "clark2012",
+   "author": "Clark",
+   "year": 2012,
+   "title": "The importance of information on relatives for the prediction of genomic breeding values and the implications for the makeup of reference data sets in livestock breeding schemes"
+  },
+  "status": "VERIFIED",
+  "source": "crossref",
+  "doi": "10.1186/1297-9686-44-4",
+  "title": "The importance of information on relatives for the prediction of genomic breeding values and the implications for the makeup of reference data sets in livestock breeding schemes",
+  "year": 2012,
+  "authors": [
+   "Clark, Samuel A",
+   "Hickey, John M",
+   "Daetwyler, Hans D",
+   "van der Werf, Julius HJ"
+  ],
+  "container": "Genetics Selection Evolution",
+  "volume": "44",
+  "issue": "1",
+  "pages": null,
+  "type": "journal-article",
+  "publisher": "Springer Science and Business Media LLC",
+  "sim": 1.0
+ },
+ {
+  "key": "pszczola2012",
+  "candidate": {
+   "key": "pszczola2012",
+   "author": "Pszczola",
+   "year": 2012,
+   "title": "Reliability of direct genomic values for animals with different relationships within and to the reference population"
+  },
+  "status": "VERIFIED",
+  "source": "crossref",
+  "doi": "10.3168/jds.2011-4338",
+  "title": "Reliability of direct genomic values for animals with different relationships within and to the reference population",
+  "year": 2012,
+  "authors": [
+   "Pszczola, M.",
+   "Strabel, T.",
+   "Mulder, H.A.",
+   "Calus, M.P.L."
+  ],
+  "container": "Journal of Dairy Science",
+  "volume": "95",
+  "issue": "1",
+  "pages": "389-400",
+  "type": "journal-article",
+  "publisher": "American Dairy Science Association",
+  "sim": 1.0
+ },
+ {
+  "key": "wientjes2013",
+  "candidate": {
+   "key": "wientjes2013",
+   "author": "Wientjes",
+   "year": 2013,
+   "title": "The Effect of Linkage Disequilibrium and Family Relationships on the Reliability of Genomic Prediction"
+  },
+  "status": "VERIFIED",
+  "source": "crossref",
+  "doi": "10.1534/genetics.112.146290",
+  "title": "The Effect of Linkage Disequilibrium and Family Relationships on the Reliability of Genomic Prediction",
+  "year": 2013,
+  "authors": [
+   "Wientjes, Yvonne C J",
+   "Veerkamp, Roel F",
+   "Calus, Mario P L"
+  ],
+  "container": "Genetics",
+  "volume": "193",
+  "issue": "2",
+  "pages": "621-631",
+  "type": "journal-article",
+  "publisher": "Oxford University Press (OUP)",
+  "sim": 1.0
+ },
+ {
+  "key": "gianola2008",
+  "candidate": {
+   "key": "gianola2008",
+   "author": "Gianola",
+   "year": 2008,
+   "title": "Reproducing Kernel Hilbert Spaces Regression Methods for Genomic Assisted Prediction of Quantitative Traits"
+  },
+  "status": "VERIFIED",
+  "source": "crossref",
+  "doi": "10.1534/genetics.107.084285",
+  "title": "Reproducing Kernel Hilbert Spaces Regression Methods for Genomic Assisted Prediction of Quantitative Traits",
+  "year": 2008,
+  "authors": [
+   "Gianola, Daniel",
+   "van Kaam, Johannes B C H M"
+  ],
+  "container": "Genetics",
+  "volume": "178",
+  "issue": "4",
+  "pages": "2289-2303",
+  "type": "journal-article",
+  "publisher": "Oxford University Press (OUP)",
+  "sim": 1.0
+ },
+ {
+  "key": "perez2014",
+  "candidate": {
+   "key": "perez2014",
+   "author": "Perez",
+   "year": 2014,
+   "title": "Genome-Wide Regression and Prediction with the BGLR Statistical Package"
+  },
+  "status": "VERIFIED",
+  "source": "crossref",
+  "doi": "10.1534/genetics.114.164442",
+  "title": "Genome-Wide Regression and Prediction with the BGLR Statistical Package",
+  "year": 2014,
+  "authors": [
+   "P\u00e9rez, Paulino",
+   "de los Campos, Gustavo"
+  ],
+  "container": "Genetics",
+  "volume": "198",
+  "issue": "2",
+  "pages": "483-495",
+  "type": "journal-article",
+  "publisher": "Oxford University Press (OUP)",
+  "sim": 1.0
+ },
+ {
+  "key": "crossa2017",
+  "candidate": {
+   "key": "crossa2017",
+   "author": "Crossa",
+   "year": 2017,
+   "title": "Genomic Selection in Plant Breeding: Methods, Models, and Perspectives"
+  },
+  "status": "VERIFIED",
+  "source": "crossref",
+  "doi": "10.1016/j.tplants.2017.08.011",
+  "title": "Genomic Selection in Plant Breeding: Methods, Models, and Perspectives",
+  "year": 2017,
+  "authors": [
+   "Crossa, Jos\u00e9",
+   "P\u00e9rez-Rodr\u00edguez, Paulino",
+   "Cuevas, Jaime",
+   "Montesinos-L\u00f3pez, Osval",
+   "Jarqu\u00edn, Diego",
+   "de los Campos, Gustavo",
+   "Burgue\u00f1o, Juan",
+   "Gonz\u00e1lez-Camacho, Juan M.",
+   "P\u00e9rez-Elizalde, Sergio",
+   "Beyene, Yoseph",
+   "Dreisigacker, Susanne",
+   "Singh, Ravi",
+   "Zhang, Xuecai",
+   "Gowda, Manje",
+   "Roorkiwal, Manish",
+   "Rutkoski, Jessica",
+   "Varshney, Rajeev K."
+  ],
+  "container": "Trends in Plant Science",
+  "volume": "22",
+  "issue": "11",
+  "pages": "961-975",
+  "type": "journal-article",
+  "publisher": "Elsevier BV",
+  "sim": 1.0
+ },
+ {
+  "key": "heslot2012",
+  "candidate": {
+   "key": "heslot2012",
+   "author": "Heslot",
+   "year": 2012,
+   "title": "Genomic Selection in Plant Breeding: A Comparison of Models"
+  },
+  "status": "VERIFIED",
+  "source": "crossref",
+  "doi": "10.2135/cropsci2011.06.0297",
+  "title": "Genomic Selection in Plant Breeding: A Comparison of Models",
+  "year": 2012,
+  "authors": [
+   "Heslot, Nicolas",
+   "Yang, Hsiao\u2010Pei",
+   "Sorrells, Mark E.",
+   "Jannink, Jean\u2010Luc"
+  ],
+  "container": "Crop Science",
+  "volume": "52",
+  "issue": "1",
+  "pages": "146-160",
+  "type": "journal-article",
+  "publisher": "Wiley",
+  "sim": 1.0
+ },
+ {
+  "key": "montesinos2021",
+  "candidate": {
+   "key": "montesinos2021",
+   "author": "Montesinos-Lopez",
+   "year": 2021,
+   "title": "A review of deep learning applications for genomic selection"
+  },
+  "status": "VERIFIED",
+  "source": "crossref",
+  "doi": "10.1186/s12864-020-07319-x",
+  "title": "A review of deep learning applications for genomic selection",
+  "year": 2021,
+  "authors": [
+   "Montesinos-L\u00f3pez, Osval Antonio",
+   "Montesinos-L\u00f3pez, Abelardo",
+   "P\u00e9rez-Rodr\u00edguez, Paulino",
+   "Barr\u00f3n-L\u00f3pez, Jos\u00e9 Alberto",
+   "Martini, Johannes W. R.",
+   "Fajardo-Flores, Silvia Berenice",
+   "Gaytan-Lugo, Laura S.",
+   "Santana-Mancilla, Pedro C.",
+   "Crossa, Jos\u00e9"
+  ],
+  "container": "BMC Genomics",
+  "volume": "22",
+  "issue": "1",
+  "pages": null,
+  "type": "journal-article",
+  "publisher": "Springer Science and Business Media LLC",
+  "sim": 1.0
+ },
+ {
+  "key": "bellot2018",
+  "candidate": {
+   "key": "bellot2018",
+   "author": "Bellot",
+   "year": 2018,
+   "title": "Can Deep Learning Improve Genomic Prediction of Complex Human Traits?"
+  },
+  "status": "VERIFIED",
+  "source": "crossref",
+  "doi": "10.1534/genetics.118.301298",
+  "title": "Can Deep Learning Improve Genomic Prediction of Complex Human Traits?",
+  "year": 2018,
+  "authors": [
+   "Bellot, Pau",
+   "de los Campos, Gustavo",
+   "P\u00e9rez-Enciso, Miguel"
+  ],
+  "container": "Genetics",
+  "volume": "210",
+  "issue": "3",
+  "pages": "809-819",
+  "type": "journal-article",
+  "publisher": "Oxford University Press (OUP)",
+  "sim": 1.0
+ },
+ {
+  "key": "rincent2012",
+  "candidate": {
+   "key": "rincent2012",
+   "author": "Rincent",
+   "year": 2012,
+   "title": "Maximizing the Reliability of Genomic Selection by Optimizing the Calibration Set of Reference Individuals: Comparison of Methods in Two Diverse Groups of Maize Inbreds (Zea mays L.)"
+  },
+  "status": "VERIFIED",
+  "source": "crossref",
+  "doi": "10.1534/genetics.112.141473",
+  "title": "Maximizing the Reliability of Genomic Selection by Optimizing the Calibration Set of Reference Individuals: Comparison of Methods in Two Diverse Groups of Maize Inbreds (<i>Zea mays</i>L.)",
+  "year": 2012,
+  "authors": [
+   "Rincent, R",
+   "Lalo\u00eb, D",
+   "Nicolas, S",
+   "Altmann, T",
+   "Brunel, D",
+   "Revilla, P",
+   "Rodr\u00edguez, V M",
+   "Moreno-Gonzalez, J",
+   "Melchinger, A",
+   "Bauer, E",
+   "Schoen, C-C",
+   "Meyer, N",
+   "Giauffret, C",
+   "Bauland, C",
+   "Jamin, P",
+   "Laborde, J",
+   "Monod, H",
+   "Flament, P",
+   "Charcosset, A",
+   "Moreau, L"
+  ],
+  "container": "Genetics",
+  "volume": "192",
+  "issue": "2",
+  "pages": "715-728",
+  "type": "journal-article",
+  "publisher": "Oxford University Press (OUP)",
+  "sim": 0.992
+ },
+ {
+  "key": "isidro2015",
+  "candidate": {
+   "key": "isidro2015",
+   "author": "Isidro",
+   "year": 2015,
+   "title": "Training set optimization under population structure in genomic selection"
+  },
+  "status": "VERIFIED",
+  "source": "crossref",
+  "doi": "10.1007/s00122-014-2418-4",
+  "title": "Training set optimization under population structure in genomic selection",
+  "year": 2014,
+  "authors": [
+   "Isidro, Julio",
+   "Jannink, Jean-Luc",
+   "Akdemir, Deniz",
+   "Poland, Jesse",
+   "Heslot, Nicolas",
+   "Sorrells, Mark E."
+  ],
+  "container": "Theoretical and Applied Genetics",
+  "volume": "128",
+  "issue": "1",
+  "pages": "145-158",
+  "type": "journal-article",
+  "publisher": "Springer Science and Business Media LLC",
+  "sim": 1.0
+ },
+ {
+  "key": "endelman2011",
+  "candidate": {
+   "key": "endelman2011",
+   "author": "Endelman",
+   "year": 2011,
+   "title": "Ridge Regression and Other Kernels for Genomic Selection with R Package rrBLUP"
+  },
+  "status": "VERIFIED",
+  "source": "crossref",
+  "doi": "10.3835/plantgenome2011.08.0024",
+  "title": "Ridge Regression and Other Kernels for Genomic Selection with R Package rrBLUP",
+  "year": 2011,
+  "authors": [
+   "Endelman, Jeffrey B."
+  ],
+  "container": "The Plant Genome",
+  "volume": "4",
+  "issue": "3",
+  "pages": "250-255",
+  "type": "journal-article",
+  "publisher": "Wiley",
+  "sim": 1.0
+ },
+ {
+  "key": "kang2008",
+  "candidate": {
+   "key": "kang2008",
+   "author": "Kang",
+   "year": 2008,
+   "title": "Efficient Control of Population Structure in Model Organism Association Mapping"
+  },
+  "status": "VERIFIED",
+  "source": "crossref",
+  "doi": "10.1534/genetics.107.080101",
+  "title": "Efficient Control of Population Structure in Model Organism Association Mapping",
+  "year": 2008,
+  "authors": [
+   "Kang, Hyun Min",
+   "Zaitlen, Noah A",
+   "Wade, Claire M",
+   "Kirby, Andrew",
+   "Heckerman, David",
+   "Daly, Mark J",
+   "Eskin, Eleazar"
+  ],
+  "container": "Genetics",
+  "volume": "178",
+  "issue": "3",
+  "pages": "1709-1723",
+  "type": "journal-article",
+  "publisher": "Oxford University Press (OUP)",
+  "sim": 1.0
+ },
+ {
+  "key": "roberts2017",
+  "candidate": {
+   "key": "roberts2017",
+   "author": "Roberts",
+   "year": 2017,
+   "title": "Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure"
+  },
+  "status": "VERIFIED",
+  "source": "crossref",
+  "doi": "10.1111/ecog.02881",
+  "title": "Cross\u2010validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure",
+  "year": 2017,
+  "authors": [
+   "Roberts, David R.",
+   "Bahn, Volker",
+   "Ciuti, Simone",
+   "Boyce, Mark S.",
+   "Elith, Jane",
+   "Guillera\u2010Arroita, Gurutzeta",
+   "Hauenstein, Severin",
+   "Lahoz\u2010Monfort, Jos\u00e9 J.",
+   "Schr\u00f6der, Boris",
+   "Thuiller, Wilfried",
+   "Warton, David I.",
+   "Wintle, Brendan A.",
+   "Hartig, Florian",
+   "Dormann, Carsten F."
+  ],
+  "container": "Ecography",
+  "volume": "40",
+  "issue": "8",
+  "pages": "913-929",
+  "type": "journal-article",
+  "publisher": "Wiley",
+  "sim": 1.0
+ },
+ {
+  "key": "crossa2014",
+  "candidate": {
+   "key": "crossa2014",
+   "author": "Crossa",
+   "year": 2014,
+   "title": "Genomic prediction in CIMMYT maize and wheat breeding programs"
+  },
+  "status": "VERIFIED",
+  "source": "crossref",
+  "doi": "10.1038/hdy.2013.16",
+  "title": "Genomic prediction in CIMMYT maize and wheat breeding programs",
+  "year": 2013,
+  "authors": [
+   "Crossa, J",
+   "P\u00e9rez, P",
+   "Hickey, J",
+   "Burgue\u00f1o, J",
+   "Ornella, L",
+   "Cer\u00f3n-Rojas, J",
+   "Zhang, X",
+   "Dreisigacker, S",
+   "Babu, R",
+   "Li, Y",
+   "Bonnett, D",
+   "Mathews, K"
+  ],
+  "container": "Heredity",
+  "volume": "112",
+  "issue": "1",
+  "pages": "48-60",
+  "type": "journal-article",
+  "publisher": "Springer Science and Business Media LLC",
+  "sim": 1.0
+ },
+ {
+  "key": "song2017",
+  "candidate": {
+   "key": "song2017",
+   "author": "Song",
+   "year": 2017,
+   "title": "Genetic Characterization of the Soybean Nested Association Mapping Population"
+  },
+  "status": "VERIFIED",
+  "source": "crossref",
+  "doi": "10.3835/plantgenome2016.10.0109",
+  "title": "Genetic Characterization of the Soybean Nested Association Mapping Population",
+  "year": 2017,
+  "authors": [
+   "Song, Qijian",
+   "Yan, Long",
+   "Quigley, Charles",
+   "Jordan, Brandon D.",
+   "Fickus, Edward",
+   "Schroeder, Steve",
+   "Song, Bao\u2010Hua",
+   "Charles An, Yong\u2010Qiang",
+   "Hyten, David",
+   "Nelson, Randall",
+   "Rainey, Katy",
+   "Beavis, William D",
+   "Specht, Jim",
+   "Diers, Brian",
+   "Cregan, Perry"
+  ],
+  "container": "The Plant Genome",
+  "volume": "10",
+  "issue": "2",
+  "pages": null,
+  "type": "journal-article",
+  "publisher": "Wiley",
+  "sim": 1.0
+ },
+ {
+  "key": "diers2018",
+  "candidate": {
+   "key": "diers2018",
+   "author": "Diers",
+   "year": 2018,
+   "title": "Genetic Architecture of Soybean Yield and Agronomic Traits"
+  },
+  "status": "VERIFIED",
+  "source": "openalex",
+  "doi": "https://doi.org/10.1534/g3.118.200332",
+  "title": "Genetic Architecture of Soybean Yield and Agronomic Traits",
+  "year": 2018,
+  "authors": [
+   "Brian W. Diers",
+   "J. E. Specht",
+   "Katy Martin Rainey",
+   "Perry B. Cregan",
+   "Qijian Song",
+   "Vishnu Ramasubramanian",
+   "George Lewis Graef",
+   "Randall L. Nelson",
+   "William T. Schapaugh Jr.",
+   "Dechun Wang",
+   "Grover J. Shannon",
+   "Leah K. McHale",
+   "Stella K. Kantartzi",
+   "Alencar Xavier",
+   "M. A. Rouf Mian",
+   "Robert M. Stupar",
+   "Jean\u2010Michel Michno",
+   "Yong\u2010qiang Charles An",
+   "Wolfgang Goettel",
+   "Russell Ward",
+   "Carolyn M. Fox",
+   "Alexander Edward Lipka",
+   "David L. Hyten",
+   "Troy R. Cary",
+   "William Dale Beavis"
+  ],
+  "container": "G3 Genes Genomes Genetics",
+  "volume": "8",
+  "issue": "10",
+  "pages": "3367-3375",
+  "type": "article",
+  "sim": 1.0
+ },
+ {
+  "key": "valdar2006",
+  "candidate": {
+   "key": "valdar2006",
+   "author": "Valdar",
+   "year": 2006,
+   "title": "Genome-wide genetic association of complex traits in heterogeneous stock mice"
+  },
+  "status": "VERIFIED",
+  "source": "crossref",
+  "doi": "10.1038/ng1840",
+  "title": "Genome-wide genetic association of complex traits in heterogeneous stock mice",
+  "year": 2006,
+  "authors": [
+   "Valdar, William",
+   "Solberg, Leah C",
+   "Gauguier, Dominique",
+   "Burnett, Stephanie",
+   "Klenerman, Paul",
+   "Cookson, William O",
+   "Taylor, Martin S",
+   "Rawlins, J Nicholas P",
+   "Mott, Richard",
+   "Flint, Jonathan"
+  ],
+  "container": "Nature Genetics",
+  "volume": "38",
+  "issue": "8",
+  "pages": "879-887",
+  "type": "journal-article",
+  "publisher": "Springer Science and Business Media LLC",
+  "sim": 1.0
+ },
+ {
+  "key": "jannink2010",
+  "candidate": {
+   "key": "jannink2010",
+   "author": "Jannink",
+   "year": 2010,
+   "title": "Genomic selection in plant breeding: from theory to practice"
+  },
+  "status": "VERIFIED",
+  "source": "crossref",
+  "doi": "10.1093/bfgp/elq001",
+  "title": "Genomic selection in plant breeding: from theory to practice",
+  "year": 2010,
+  "authors": [
+   "Jannink, J.-L.",
+   "Lorenz, A. J.",
+   "Iwata, H."
+  ],
+  "container": "Briefings in Functional Genomics",
+  "volume": "9",
+  "issue": "2",
+  "pages": "166-177",
+  "type": "journal-article",
+  "publisher": "Oxford University Press (OUP)",
+  "sim": 1.0
+ },
+ {
+  "key": "ding2023",
+  "status": "VERIFIED",
+  "source": "crossref (DOI-pinned)",
+  "doi": "10.1038/s41586-023-06079-4",
+  "title": "Polygenic scoring accuracy varies across the genetic ancestry continuum",
+  "year": 2023,
+  "authors": [
+   "Ding, Yi",
+   "Hou, Kangcheng",
+   "Xu, Ziqi",
+   "Pimplaskar, Aditya",
+   "Petter, Ella",
+   "Boulier, Kristin",
+   "Priv\u00e9, Florian",
+   "Vilhj\u00e1lmsson, Bjarni J.",
+   "Olde Loohuis, Loes M.",
+   "Pasaniuc, Bogdan"
+  ],
+  "container": "Nature",
+  "volume": "618",
+  "issue": "7966",
+  "pages": "774-781",
+  "type": "journal-article",
+  "publisher": "Springer Science and Business Media LLC"
+ },
+ {
+  "key": "kumar2026",
+  "candidate": {
+   "key": "kumar2026",
+   "author": "Kumar",
+   "year": 2026,
+   "title": "Calibrated genomic selection: split-conformal prediction intervals for deep and linear genomic prediction in simulated sesame breeding panels"
+  },
+  "status": "VERIFIED",
+  "source": "crossref",
+  "doi": "10.3389/fpls.2026.2021142",
+  "title": "Calibrated genomic selection: split-conformal prediction intervals for deep and linear genomic prediction in simulated sesame (Sesamum indicum L.) panels",
+  "year": 2026,
+  "authors": [
+   "Kumar, Praveen",
+   "Bharteey, Prem Kumar",
+   "Swami, Priyanka"
+  ],
+  "container": "Frontiers in Plant Science",
+  "volume": "17",
+  "issue": null,
+  "pages": null,
+  "type": "journal-article",
+  "publisher": "Frontiers Media SA",
+  "sim": 0.934
+ },
+ {
+  "key": "strande2009",
+  "candidate": {
+   "key": "strande2009",
+   "author": "Stranden",
+   "year": 2009,
+   "title": "Derivation of equivalent computing algorithms for genomic predictions and reliabilities of animal merit"
+  },
+  "status": "VERIFIED",
+  "source": "crossref",
+  "doi": "10.3168/jds.2008-1929",
+  "title": "Technical note: Derivation of equivalent computing algorithms for genomic predictions and reliabilities of animal merit",
+  "year": 2009,
+  "authors": [
+   "Strand\u00e9n, I.",
+   "Garrick, D.J."
+  ],
+  "container": "Journal of Dairy Science",
+  "volume": "92",
+  "issue": "6",
+  "pages": "2971-2975",
+  "type": "journal-article",
+  "publisher": "American Dairy Science Association",
+  "sim": 0.932
+ },
+ {
+  "key": "ke2017",
+  "candidate": {
+   "key": "ke2017",
+   "author": "Ke",
+   "year": 2017,
+   "title": "LightGBM: A Highly Efficient Gradient Boosting Decision Tree"
+  },
+  "status": "VERIFIED",
+  "source": "openalex",
+  "doi": null,
+  "title": "LightGBM: A Highly Efficient Gradient Boosting Decision Tree",
+  "year": 2017,
+  "authors": [
+   "Guolin Ke",
+   "Qi Meng",
+   "Thomas Finley",
+   "Taifeng Wang",
+   "Wei Chen",
+   "Weidong Ma",
+   "Qiwei Ye",
+   "Tie\u2010Yan Liu"
+  ],
+  "container": "neural information processing systems",
+  "volume": "30",
+  "issue": null,
+  "pages": "",
+  "type": "conference-paper",
+  "sim": 1.0
+ },
+ {
+  "key": "paszke2019",
+  "candidate": {
+   "key": "paszke2019",
+   "author": "Paszke",
+   "year": 2019,
+   "title": "PyTorch: An Imperative Style, High-Performance Deep Learning Library"
+  },
+  "status": "VERIFIED",
+  "source": "openalex",
+  "doi": "https://doi.org/10.48550/arxiv.1912.01703",
+  "title": "PyTorch: An Imperative Style, High-Performance Deep Learning Library",
+  "year": 2019,
+  "authors": [
+   "Adam Paszke",
+   "Sam Gross",
+   "Francisco Massa",
+   "Adam K. Lerer",
+   "James Bradbury",
+   "Gregory Chanan",
+   "Trevor Killeen",
+   "Zeming Lin",
+   "Natalia E. Gimelshein",
+   "Luca Antiga",
+   "Alban Desmaison",
+   "K\u00f6pf, Andreas",
+   "Edward Z. Yang",
+   "Zachary DeVito",
+   "Martin Raison",
+   "Alykhan Tejani",
+   "Sasank Chilamkurthy",
+   "Benoit Steiner",
+   "Lu Fang",
+   "Junjie Bai",
+   "Soumith Chintala"
+  ],
+  "container": "neural information processing systems",
+  "volume": "32",
+  "issue": null,
+  "pages": "8026-8037",
+  "type": "conference-paper",
+  "sim": 1.0
+ },
+ {
+  "key": "wilcoxon1945",
+  "candidate": {
+   "key": "wilcoxon1945",
+   "author": "Wilcoxon",
+   "year": 1945,
+   "title": "Individual Comparisons by Ranking Methods"
+  },
+  "status": "VERIFIED",
+  "source": "crossref",
+  "doi": "10.2307/3001968",
+  "title": "Individual Comparisons by Ranking Methods",
+  "year": 1945,
+  "authors": [
+   "Wilcoxon, Frank"
+  ],
+  "container": "Biometrics Bulletin",
+  "volume": "1",
+  "issue": "6",
+  "pages": "80",
+  "type": "journal-article",
+  "publisher": "JSTOR",
+  "sim": 1.0
+ },
+ {
+  "key": "holm1979",
+  "candidate": {
+   "key": "holm1979",
+   "author": "Holm",
+   "year": 1979,
+   "title": "A simple sequentially rejective multiple test procedure"
+  },
+  "status": "VERIFIED",
+  "source": "openalex",
+  "doi": null,
+  "title": "A Simple Sequentially Rejective Multiple Test Procedure",
+  "year": 1979,
+  "authors": [
+   "Sture Holm"
+  ],
+  "container": "Scandinavian Journal of Statistics",
+  "volume": "6",
+  "issue": null,
+  "pages": "65-70",
+  "type": "article",
+  "sim": 1.0
+ },
+ {
+  "key": "efron1979",
+  "candidate": {
+   "key": "efron1979",
+   "author": "Efron",
+   "year": 1979,
+   "title": "Bootstrap Methods: Another Look at the Jackknife"
+  },
+  "status": "VERIFIED",
+  "source": "crossref",
+  "doi": "10.1214/aos/1176344552",
+  "title": "Bootstrap Methods: Another Look at the Jackknife",
+  "year": 1979,
+  "authors": [
+   "Efron, B."
+  ],
+  "container": "The Annals of Statistics",
+  "volume": "7",
+  "issue": "1",
+  "pages": "1-26",
+  "type": "journal-article",
+  "publisher": "Institute of Mathematical Statistics",
+  "sim": 1.0
+ },
+ {
+  "key": "gneiting2007",
+  "status": "VERIFIED",
+  "source": "crossref (DOI-pinned)",
+  "doi": "10.1198/016214506000001437",
+  "title": "Strictly Proper Scoring Rules, Prediction, and Estimation",
+  "year": 2007,
+  "authors": [
+   "Gneiting, Tilmann",
+   "Raftery, Adrian E"
+  ],
+  "container": "Journal of the American Statistical Association",
+  "volume": "102",
+  "issue": "477",
+  "pages": "359-378",
+  "type": "journal-article",
+  "publisher": "Informa UK Limited"
+ },
+ {
+  "key": "winkler1972",
+  "candidate": {
+   "key": "winkler1972",
+   "author": "Winkler",
+   "year": 1972,
+   "title": "A Decision-Theoretic Approach to Interval Estimation"
+  },
+  "status": "VERIFIED",
+  "source": "crossref",
+  "doi": "10.1080/01621459.1972.10481224",
+  "title": "A Decision-Theoretic Approach to Interval Estimation",
+  "year": 1972,
+  "authors": [
+   "Winkler, Robert L."
+  ],
+  "container": "Journal of the American Statistical Association",
+  "volume": "67",
+  "issue": "337",
+  "pages": "187-191",
+  "type": "journal-article",
+  "publisher": "Informa UK Limited",
+  "sim": 1.0
+ },
+ {
+  "key": "demsar2006",
+  "candidate": {
+   "key": "demsar2006",
+   "author": "Demsar",
+   "year": 2006,
+   "title": "Statistical Comparisons of Classifiers over Multiple Data Sets"
+  },
+  "status": "VERIFIED",
+  "source": "openalex",
+  "doi": null,
+  "title": "Statistical Comparisons of Classifiers over Multiple Data Sets",
+  "year": 2006,
+  "authors": [
+   "Janez Dem\u0161ar"
+  ],
+  "container": "Journal of Machine Learning Research",
+  "volume": "7",
+  "issue": "1",
+  "pages": "1-30",
+  "type": "article",
+  "sim": 1.0
+ },
+ {
+  "key": "ward1963",
+  "candidate": {
+   "key": "ward1963",
+   "author": "Ward",
+   "year": 1963,
+   "title": "Hierarchical Grouping to Optimize an Objective Function"
+  },
+  "status": "VERIFIED",
+  "source": "crossref",
+  "doi": "10.1080/01621459.1963.10500845",
+  "title": "Hierarchical Grouping to Optimize an Objective Function",
+  "year": 1963,
+  "authors": [
+   "Ward, Joe H."
+  ],
+  "container": "Journal of the American Statistical Association",
+  "volume": "58",
+  "issue": "301",
+  "pages": "236-244",
+  "type": "journal-article",
+  "publisher": "Informa UK Limited",
+  "sim": 1.0
+ },
+ {
+  "key": "kerby2014",
+  "candidate": {
+   "key": "kerby2014",
+   "author": "Kerby",
+   "year": 2014,
+   "title": "The Simple Difference Formula: An Approach to Teaching Nonparametric Correlation"
+  },
+  "status": "VERIFIED",
+  "source": "crossref",
+  "doi": "10.2466/11.it.3.1",
+  "title": "The Simple Difference Formula: An Approach to Teaching Nonparametric Correlation",
+  "year": 2014,
+  "authors": [
+   "Kerby, Dave S."
+  ],
+  "container": "Comprehensive Psychology",
+  "volume": "3",
+  "issue": null,
+  "pages": "11.IT.3.1",
+  "type": "journal-article",
+  "publisher": "Ammons Scientific",
+  "sim": 1.0
+ },
+ {
+  "key": "patterson1971",
+  "candidate": {
+   "key": "patterson1971",
+   "author": "Patterson",
+   "year": 1971,
+   "title": "Recovery of inter-block information when block sizes are unequal"
+  },
+  "status": "VERIFIED",
+  "source": "crossref",
+  "doi": "10.1093/biomet/58.3.545",
+  "title": "Recovery of inter-block information when block sizes are unequal",
+  "year": 1971,
+  "authors": [
+   "PATTERSON, H. D.",
+   "THOMPSON, R."
+  ],
+  "container": "Biometrika",
+  "volume": "58",
+  "issue": "3",
+  "pages": "545-554",
+  "type": "journal-article",
+  "publisher": "Oxford University Press (OUP)",
+  "sim": 1.0
+ },
+ {
+  "key": "wang2025prs",
+  "candidate": {
+   "key": "wang2025prs",
+   "author": "Wang",
+   "year": 2025,
+   "title": "Individualized Uncertainty Quantification in Polygenic Risk Scores Using Conformalized Quantile Regression"
+  },
+  "status": "VERIFIED",
+  "source": "crossref",
+  "doi": "10.1101/2025.10.13.682102",
+  "title": "Individualized Uncertainty Quantification in Polygenic Risk Scores Using Conformalized Quantile Regression",
+  "year": 2025,
+  "authors": [
+   "Wang, Chen",
+   "Wang, Fan",
+   "Bogdan, Malgorzata",
+   "Masala, Marco",
+   "Fiorillo, Edoardo",
+   "Devoto, Marcella",
+   "Cucca, Francesco",
+   "Belsky, Dan",
+   "Ionita-Laza, Iuliana"
+  ],
+  "container": "",
+  "volume": null,
+  "issue": null,
+  "pages": null,
+  "type": "posted-content",
+  "publisher": "openRxiv",
+  "sim": 1.0
+ },
+ {
+  "key": "yun2026",
+  "candidate": {
+   "key": "yun2026",
+   "author": "Yun",
+   "year": 2026,
+   "title": "Locally adaptive conformal prediction intervals for polygenic score-based phenotype prediction via residual normalization and data-driven stratification"
+  },
+  "status": "VERIFIED",
+  "source": "crossref",
+  "doi": "10.64898/2026.05.28.26354326",
+  "title": "Locally adaptive conformal prediction intervals for polygenic score-based phenotype prediction via residual normalization and data-driven stratification",
+  "year": 2026,
+  "authors": [
+   "Yun, Yu",
+   "Hao, Xingjie",
+   "Zhang, Yan Dora"
+  ],
+  "container": "",
+  "volume": null,
+  "issue": null,
+  "pages": null,
+  "type": "posted-content",
+  "publisher": "openRxiv",
+  "sim": 1.0
+ },
+ {
+  "key": "shi2026",
+  "candidate": {
+   "key": "shi2026",
+   "author": "Shi",
+   "year": 2026,
+   "title": "CalPred yields calibrated intervals for polygenic risk prediction"
+  },
+  "status": "VERIFIED",
+  "source": "crossref",
+  "doi": "10.64898/2026.04.21.26351410",
+  "title": "CalPred yields calibrated intervals for polygenic risk prediction",
+  "year": 2026,
+  "authors": [
+   "Shi, Zhuozheng",
+   "Zhang, Zixuan (Eleanor)",
+   "Mandla, Ravi",
+   "Hou, Kangcheng",
+   "Pasaniuc, Bogdan"
+  ],
+  "container": "",
+  "volume": null,
+  "issue": null,
+  "pages": null,
+  "type": "posted-content",
+  "publisher": "openRxiv",
+  "sim": 1.0
+ },
+ {
+  "key": "xu2026",
+  "candidate": {
+   "key": "xu2026",
+   "author": "Xu",
+   "year": 2026,
+   "title": "Calibrated Prediction Intervals for Polygenic Scores: Updated Comparisons, Contextual Calibration, and Data Normalization"
+  },
+  "status": "VERIFIED",
+  "source": "crossref",
+  "doi": "10.64898/2026.05.15.26353336",
+  "title": "Calibrated Prediction Intervals for Polygenic Scores: Updated Comparisons, Contextual Calibration, and Data Normalization",
+  "year": 2026,
+  "authors": [
+   "Xu, Chang",
+   "Hou, Siyu",
+   "Zhou, Xiang"
+  ],
+  "container": "",
+  "volume": null,
+  "issue": null,
+  "pages": null,
+  "type": "posted-content",
+  "publisher": "openRxiv",
+  "sim": 1.0
+ },
+ {
+  "key": "hou2024",
+  "status": "VERIFIED",
+  "source": "crossref (DOI-pinned)",
+  "doi": "10.1038/s41588-024-01792-w",
+  "title": "Calibrated prediction intervals for polygenic scores across diverse contexts",
+  "year": 2024,
+  "authors": [
+   "Hou, Kangcheng",
+   "Xu, Ziqi",
+   "Ding, Yi",
+   "Mandla, Ravi",
+   "Shi, Zhuozheng",
+   "Boulier, Kristin",
+   "Harpak, Arbel",
+   "Pasaniuc, Bogdan"
+  ],
+  "container": "Nature Genetics",
+  "volume": "56",
+  "issue": "7",
+  "pages": "1386-1396",
+  "type": "journal-article",
+  "publisher": "Springer Science and Business Media LLC"
+ },
+ {
+  "key": "xu2025predinterval",
+  "status": "VERIFIED",
+  "source": "crossref (DOI-pinned)",
+  "doi": "10.1038/s41588-025-02360-6",
+  "title": "Statistical construction of calibrated prediction intervals for polygenic score-based phenotype prediction",
+  "year": 2025,
+  "authors": [
+   "Xu, Chang",
+   "Ganesh, Santhi K.",
+   "Zhou, Xiang"
+  ],
+  "container": "Nature Genetics",
+  "volume": "57",
+  "issue": "11",
+  "pages": "2891-2900",
+  "type": "journal-article",
+  "publisher": "Springer Science and Business Media LLC"
+ },
+ {
+  "key": "scutari2016",
+  "candidate": {
+   "key": "scutari2016",
+   "author": "Scutari",
+   "year": 2016,
+   "title": "Using Genetic Distance to Infer the Accuracy of Genomic Prediction"
+  },
+  "status": "VERIFIED",
+  "source": "crossref",
+  "doi": "10.1371/journal.pgen.1006288",
+  "title": "Using Genetic Distance to Infer the Accuracy of Genomic Prediction",
+  "year": 2016,
+  "authors": [
+   "Scutari, Marco",
+   "Mackay, Ian",
+   "Balding, David"
+  ],
+  "container": "PLOS Genetics",
+  "volume": "12",
+  "issue": "9",
+  "pages": "e1006288",
+  "type": "journal-article",
+  "publisher": "Public Library of Science (PLoS)"
+ },
+ {
+  "key": "eklund2012",
+  "candidate": {
+   "key": "eklund2012",
+   "author": "Eklund",
+   "year": 2012,
+   "title": "Application of Conformal Prediction in QSAR"
+  },
+  "status": "VERIFIED",
+  "source": "crossref",
+  "doi": "10.1007/978-3-642-33412-2_17",
+  "title": "Application of Conformal Prediction in QSAR",
+  "year": 2012,
+  "authors": [
+   "Eklund, Martin",
+   "Norinder, Ulf",
+   "Boyer, Scott",
+   "Carlsson, Lars"
+  ],
+  "container": "IFIP Advances in Information and Communication Technology",
+  "volume": null,
+  "issue": null,
+  "pages": "166-175",
+  "type": "book-chapter",
+  "publisher": "Springer Berlin Heidelberg"
+ },
+ {
+  "key": "klingspohn2017",
+  "candidate": {
+   "key": "klingspohn2017",
+   "author": "Klingspohn",
+   "year": 2017,
+   "title": "Efficiency of different measures for defining the applicability domain of classification models"
+  },
+  "status": "VERIFIED",
+  "source": "crossref",
+  "doi": "10.1186/s13321-017-0230-2",
+  "title": "Efficiency of different measures for defining the applicability domain of classification models",
+  "year": 2017,
+  "authors": [
+   "Klingspohn, Waldemar",
+   "Mathea, Miriam",
+   "ter Laak, Antonius",
+   "Heinrich, Nikolaus",
+   "Baumann, Knut"
+  ],
+  "container": "Journal of Cheminformatics",
+  "volume": "9",
+  "issue": "1",
+  "pages": null,
+  "type": "journal-article",
+  "publisher": "Springer Science and Business Media LLC"
+ },
+ {
+  "key": "spindel2015",
+  "candidate": {
+   "key": "spindel2015",
+   "author": "Spindel",
+   "year": 2015,
+   "title": "Genomic Selection and Association Mapping in Rice (Oryza sativa): Effect of Trait Genetic Architecture, Training Population Composition, Marker Number and Statistical Model on Accuracy of Rice Genomic Selection in Elite, Tropical Rice Breeding Lines"
+  },
+  "status": "VERIFIED",
+  "source": "crossref",
+  "doi": "10.1371/journal.pgen.1005350",
+  "title": "Correction: Genomic Selection and Association Mapping in Rice (Oryza sativa): Effect of Trait Genetic Architecture, Training Population Composition, Marker Number and Statistical Model on Accuracy of Rice Genomic Selection in Elite, Tropical Rice Breeding Lines",
+  "year": 2015,
+  "authors": [
+   "Spindel, Jennifer",
+   "Begum, Hasina",
+   "Akdemir, Deniz",
+   "Virk, Parminder",
+   "Collard, Bertrand",
+   "Redo\u00f1a, Edilberto",
+   "Atlin, Gary",
+   "Jannink, Jean-Luc",
+   "McCouch, Susan R."
+  ],
+  "container": "PLOS Genetics",
+  "volume": "11",
+  "issue": "6",
+  "pages": "e1005350",
+  "type": "journal-article",
+  "publisher": "Public Library of Science (PLoS)"
+ },
+ {
+  "key": "legarra2008",
+  "candidate": {
+   "key": "legarra2008",
+   "author": "Legarra",
+   "year": 2008,
+   "title": "Performance of Genomic Selection in Mice"
+  },
+  "status": "VERIFIED",
+  "source": "crossref",
+  "doi": "10.1534/genetics.108.088575",
+  "title": "Performance of Genomic Selection in Mice",
+  "year": 2008,
+  "authors": [
+   "Legarra, Andre\u0301s",
+   "Robert-Granie\u0301, Christe\u0300le",
+   "Manfredi, Eduardo",
+   "Elsen, Jean-Michel"
+  ],
+  "container": "Genetics",
+  "volume": "180",
+  "issue": "1",
+  "pages": "611-618",
+  "type": "journal-article",
+  "publisher": "Oxford University Press (OUP)"
+ },
+ {
+  "key": "xavier2016",
+  "candidate": {
+   "key": "xavier2016",
+   "author": "Xavier",
+   "year": 2016,
+   "title": "Assessing Predictive Properties of Genome-Wide Selection in Soybeans"
+  },
+  "status": "VERIFIED",
+  "source": "crossref",
+  "doi": "10.1534/g3.116.032268",
+  "title": "Assessing Predictive Properties of Genome-Wide Selection in Soybeans",
+  "year": 2016,
+  "authors": [
+   "Xavier, Alencar",
+   "Muir, William M",
+   "Rainey, Katy Martin"
+  ],
+  "container": "G3 Genes|Genomes|Genetics",
+  "volume": "6",
+  "issue": "8",
+  "pages": "2611-2616",
+  "type": "journal-article",
+  "publisher": "Oxford University Press (OUP)"
+ },
+ {
+  "key": "crossa2010",
+  "candidate": {
+   "key": "crossa2010",
+   "author": "Crossa",
+   "year": 2010,
+   "title": "Prediction of Genetic Values of Quantitative Traits in Plant Breeding Using Pedigree and Molecular Markers"
+  },
+  "status": "VERIFIED",
+  "source": "crossref",
+  "doi": "10.1534/genetics.110.118521",
+  "title": "Prediction of Genetic Values of Quantitative Traits in Plant Breeding Using Pedigree and Molecular Markers",
+  "year": 2010,
+  "authors": [
+   "Crossa, Jose\u0301",
+   "Campos, Gustavo de los",
+   "Pe\u0301rez, Paulino",
+   "Gianola, Daniel",
+   "Burguen\u0303o, Juan",
+   "Araus, Jose\u0301 Luis",
+   "Makumbi, Dan",
+   "Singh, Ravi P",
+   "Dreisigacker, Susanne",
+   "Yan, Jianbing",
+   "Arief, Vivi",
+   "Banziger, Marianne",
+   "Braun, Hans-Joachim"
+  ],
+  "container": "Genetics",
+  "volume": "186",
+  "issue": "2",
+  "pages": "713-724",
+  "type": "journal-article",
+  "publisher": "Oxford University Press (OUP)"
+ }
+]

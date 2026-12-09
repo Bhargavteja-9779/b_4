@@ -1,0 +1,85 @@
+2026-12-09 20:06:59,519 hardware: {'device': 'cpu', 'cpu_count': 4, 'platform': 'Linux-6.18.44-fc-v1422-x86_64-with-glibc2.39', 'python': '3.13.18', 'torch': '2.15.0+cpu'}
+2026-12-09 20:07:00,772 dataset wheat: 599 lines x 1183 markers, 10 groups
+2026-12-09 20:07:27,612 main wheat group s0 trait=GY_env1 done
+2026-12-09 20:07:55,610 main wheat random s0 trait=GY_env1 done
+2026-12-09 20:08:01,553 dataset rice: 315 lines x 2000 markers, 8 groups
+2026-12-09 20:08:25,603 main rice group s0 trait=YLD_DS done
+2026-12-09 20:08:50,285 main rice group s0 trait=YLD_WS done
+2026-12-09 20:09:14,288 main rice random s0 trait=YLD_DS done
+2026-12-09 20:09:38,799 main rice random s0 trait=YLD_WS done
+2026-12-09 20:09:45,487 dataset soynam: 1385 lines x 4315 markers, 10 groups
+2026-12-09 20:11:03,661 main soynam group s0 trait=yield done
+2026-12-09 20:12:30,310 main soynam random s0 trait=yield done
+2026-12-09 20:12:30,373 stage main finished in 5.5 min
+2026-12-09 20:12:31,402 rob_train0.5 wheat group s0 trait=GY_env1 done
+2026-12-09 20:12:31,436 robustness wheat rob_train0.5 done
+2026-12-09 20:12:33,199 rob_markers0.1 wheat group s0 trait=GY_env1 done
+2026-12-09 20:12:33,219 robustness wheat rob_markers0.1 done
+2026-12-09 20:12:34,658 rob_noise0.5 wheat group s0 trait=GY_env1 done
+2026-12-09 20:12:34,684 robustness wheat rob_noise0.5 done
+2026-12-09 20:12:35,397 rob_outer3 wheat group s0 trait=GY_env1 done
+2026-12-09 20:12:35,408 robustness wheat rob_outer3 done
+2026-12-09 20:12:36,809 rob_clusters5 wheat group s0 trait=GY_env1 done
+2026-12-09 20:12:36,823 robustness wheat rob_clusters5 done
+2026-12-09 20:12:38,639 rob_reestimate wheat group s0 trait=GY_env1 done
+2026-12-09 20:12:38,655 robustness wheat rob_reestimate done
+2026-12-09 20:12:39,693 rob_k5 wheat group s0 trait=GY_env1 done
+2026-12-09 20:12:39,708 robustness wheat rob_k5 done
+2026-12-09 20:12:41,463 rob_inner3 wheat group s0 trait=GY_env1 done
+2026-12-09 20:12:41,479 robustness wheat rob_inner3 done
+2026-12-09 20:12:43,246 rob_alpha0.2 wheat group s0 trait=GY_env1 done
+2026-12-09 20:12:43,261 robustness wheat rob_alpha0.2 done
+2026-12-09 20:12:45,098 rob_alpha0.05 wheat group s0 trait=GY_env1 done
+2026-12-09 20:12:45,123 robustness wheat rob_alpha0.05 done
+2026-12-09 20:12:52,781 rob_train0.5 rice group s0 trait=YLD_DS done
+2026-12-09 20:12:53,131 rob_train0.5 rice group s0 trait=YLD_WS done
+2026-12-09 20:12:53,163 robustness rice rob_train0.5 done
+2026-12-09 20:12:54,277 rob_markers0.1 rice group s0 trait=YLD_DS done
+2026-12-09 20:12:55,261 rob_markers0.1 rice group s0 trait=YLD_WS done
+2026-12-09 20:12:55,282 robustness rice rob_markers0.1 done
+2026-12-09 20:12:55,938 rob_noise0.5 rice group s0 trait=YLD_DS done
+2026-12-09 20:12:56,944 rob_noise0.5 rice group s0 trait=YLD_WS done
+2026-12-09 20:12:56,955 robustness rice rob_noise0.5 done
+2026-12-09 20:12:57,194 rob_outer3 rice group s0 trait=YLD_DS done
+2026-12-09 20:12:57,770 rob_outer3 rice group s0 trait=YLD_WS done
+2026-12-09 20:12:57,784 robustness rice rob_outer3 done
+2026-12-09 20:12:58,218 rob_clusters5 rice group s0 trait=YLD_DS done
+2026-12-09 20:12:58,837 rob_clusters5 rice group s0 trait=YLD_WS done
+2026-12-09 20:12:58,858 robustness rice rob_clusters5 done
+2026-12-09 20:12:59,949 rob_reestimate rice group s0 trait=YLD_DS done
+2026-12-09 20:13:01,226 rob_reestimate rice group s0 trait=YLD_WS done
+2026-12-09 20:13:01,251 robustness rice rob_reestimate done
+2026-12-09 20:13:02,102 rob_k5 rice group s0 trait=YLD_DS done
+2026-12-09 20:13:02,595 rob_k5 rice group s0 trait=YLD_WS done
+2026-12-09 20:13:02,612 robustness rice rob_k5 done
+2026-12-09 20:13:03,747 rob_inner3 rice group s0 trait=YLD_DS done
+2026-12-09 20:13:04,378 rob_inner3 rice group s0 trait=YLD_WS done
+2026-12-09 20:13:04,390 robustness rice rob_inner3 done
+2026-12-09 20:13:05,425 rob_alpha0.2 rice group s0 trait=YLD_DS done
+2026-12-09 20:13:06,172 rob_alpha0.2 rice group s0 trait=YLD_WS done
+2026-12-09 20:13:06,211 robustness rice rob_alpha0.2 done
+2026-12-09 20:13:07,288 rob_alpha0.05 rice group s0 trait=YLD_DS done
+2026-12-09 20:13:07,939 rob_alpha0.05 rice group s0 trait=YLD_WS done
+2026-12-09 20:13:07,951 robustness rice rob_alpha0.05 done
+2026-12-09 20:13:16,749 rob_train0.5 soynam group s0 trait=yield done
+2026-12-09 20:13:16,770 robustness soynam rob_train0.5 done
+2026-12-09 20:13:20,070 rob_markers0.1 soynam group s0 trait=yield done
+2026-12-09 20:13:20,095 robustness soynam rob_markers0.1 done
+2026-12-09 20:13:24,263 rob_noise0.5 soynam group s0 trait=yield done
+2026-12-09 20:13:24,281 robustness soynam rob_noise0.5 done
+2026-12-09 20:13:26,439 rob_outer3 soynam group s0 trait=yield done
+2026-12-09 20:13:26,462 robustness soynam rob_outer3 done
+2026-12-09 20:13:30,043 rob_k5 soynam group s0 trait=yield done
+2026-12-09 20:13:30,064 robustness soynam rob_k5 done
+2026-12-09 20:13:33,254 rob_inner3 soynam group s0 trait=yield done
+2026-12-09 20:13:33,271 robustness soynam rob_inner3 done
+2026-12-09 20:13:37,025 rob_alpha0.2 soynam group s0 trait=yield done
+2026-12-09 20:13:37,043 robustness soynam rob_alpha0.2 done
+2026-12-09 20:13:40,807 rob_alpha0.05 soynam group s0 trait=yield done
+2026-12-09 20:13:40,827 robustness soynam rob_alpha0.05 done
+2026-12-09 20:13:40,829 stage robustness finished in 1.2 min
+2026-12-09 20:13:50,572 gen_cluster soynam group s0 trait=yield done
+2026-12-09 20:13:51,812 gen_half soynam group s0 trait=yield done
+2026-12-09 20:13:51,824 generalization seed 0 done
+2026-12-09 20:13:51,825 stage generalization finished in 0.2 min
+2026-12-09 20:13:51,825 all requested stages finished in 6.9 min

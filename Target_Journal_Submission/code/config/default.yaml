@@ -1,0 +1,94 @@
+# ---------------------------------------------------------------------------------------------------------------
+# Study design, frozen before the full evaluation was run.  Every number used by run_all.py lives here.
+# Disclosure: during implementation a single smoke-test run (one wheat trait, one seed) was inspected; the difficulty-function
+# family was afterwards chosen on a separate development panel (mouse) with a pre-registered rule (experiments/dev_normalizer.py);
+# no design parameter was changed after the full-evaluation runs started.
+# ---------------------------------------------------------------------------------------------------------------
+study:
+  title: "Relatedness-matched conformal calibration for genomic selection of unseen families"
+  seeds: [0, 1, 2, 3, 4]          # predefined; never chosen after seeing results
+  alpha: 0.10                     # miscoverage level (nominal coverage 0.90)
+  extra_alphas: [0.20, 0.05]      # robustness analysis only
+  device: auto                    # auto | cpu | cuda | mps  (used by the neural baseline only)
+  data_hygiene:                   # added after the pre-training leakage audit (label-free)
+    exclude_cross_group_near_duplicates: true
+    near_dup_r: 0.98
+
+datasets:
+  mice_dev:                       # DEVELOPMENT ONLY - excluded from run.datasets and from every reported result
+    maf_min: 0.05
+    miss_max: 0.20
+    n_clusters: 10
+    traits: [BMI, BodyLength]
+  wheat:
+    maf_min: 0.05
+    miss_max: 0.20
+    n_clusters: 10
+    traits: [GY_env1, GY_env2, GY_env4, GY_env5]
+  soynam:
+    maf_min: 0.05
+    miss_max: 0.20
+    traits: [yield, protein, oil, R8]   # 6 were available; 4 kept for CPU budget (chosen before any result)
+  rice:
+    maf_min: 0.05
+    miss_max: 0.20
+    n_markers: 10000              # random subset (seeded) of the 73k SNPs, identical for all models
+    marker_seed: 0
+    n_clusters: 8
+    traits: [YLD, PH, FLW]        # evaluated separately in the dry (DS) and wet (WS) season
+
+protocols:
+  group:  {n_outer_folds: 5}      # leave-groups-out: test groups never appear in training or calibration
+  random: {n_outer_folds: 5}      # exchangeable control (ordinary random K-fold)
+
+uq:
+  inner_folds: 5                  # cross-fitting folds used to obtain calibration residuals
+  cal_frac: 0.20                  # hold-out fraction for the classical split-conformal baseline
+  relatedness_k: 10               # rho(x) = mean of the k largest genomic relationships to the training lines
+  mondrian_bins: 5
+  proposed: grp_norm              # the single pre-specified "proposed" procedure (RM-CP)
+  normalizer: binned              # FROZEN by the pre-registered development rule (experiments/dev_normalizer.py, mouse panel)
+  min_sigma_frac: 0.05            # floor of the difficulty function, as a fraction of its mean (numerical safety)
+
+models:
+  gblup:  {kind: kernel, kernel: linear}
+  rkhs:   {kind: kernel, kernel: rbf}
+  lgbm:   {kind: lgbm, n_estimators: 150, learning_rate: 0.08, num_leaves: 15, min_child_samples: 10,
+           colsample_bytree: 0.2, subsample: 0.8, subsample_freq: 1, reg_lambda: 1.0}
+  mlp:    {kind: mlp, hidden: [128, 32], dropout: 0.25, weight_decay: 0.01, lr: 0.001, epochs: 80,
+           batch_size: 128, patience: 10, val_frac: 0.1}
+
+run:
+  models: [gblup, rkhs, lgbm, mlp]
+  seeds_by_model:                 # compute budget: the two slow baselines use the first three predefined seeds
+    gblup: [0, 1, 2, 3, 4]
+    rkhs:  [0, 1, 2, 3, 4]
+    lgbm:  [0, 1, 2]
+    mlp:   [0, 1, 2]
+  datasets: [wheat, rice, soynam]
+  methods: [gauss, pev, split, cv_rand, grp, grp_norm, grp_norm_naive, grp_mond, rand_norm]
+  n_jobs_lgbm: 4
+
+robustness:                       # run for the cheap kernel models only (see experiments/)
+  models: [gblup, rkhs]
+  train_fractions: [0.5, 0.25]
+  marker_fractions: [0.1, 0.01]
+  label_noise_sd: [0.5, 1.0]      # in units of the trait's standard deviation
+  outer_folds: [3, 10]
+  cluster_counts: [5, 20]
+  relatedness_k: [1, 5, 25, 100]
+  inner_folds: [3, 10]
+  seeds: [0, 1]
+  protocol: group
+  soynam_traits: [yield, protein]   # robustness on the largest dataset restricted to two traits (compute)
+
+generalization:                   # alternative shift definitions on SoyNAM (real families vs clusters vs half-split)
+  models: [gblup, rkhs]
+  seeds: [0, 1, 2]
+  cluster_k: 8
+  half_split_folds: 2
+
+paths:
+  results: ../results
+  figures: ../figures
+  tables:  ../tables

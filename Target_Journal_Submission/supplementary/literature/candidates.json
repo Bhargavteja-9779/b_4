@@ -1,0 +1,429 @@
+[
+ {
+  "key": "vovk2005",
+  "author": "Vovk",
+  "year": 2005,
+  "title": "Algorithmic Learning in a Random World",
+  "note": "book"
+ },
+ {
+  "key": "papadopoulos2002",
+  "author": "Papadopoulos",
+  "year": 2002,
+  "title": "Inductive Confidence Machines for Regression"
+ },
+ {
+  "key": "lei2018",
+  "author": "Lei",
+  "year": 2018,
+  "title": "Distribution-Free Predictive Inference for Regression"
+ },
+ {
+  "key": "barber2021jackknife",
+  "author": "Barber",
+  "year": 2021,
+  "title": "Predictive inference with the jackknife+"
+ },
+ {
+  "key": "romano2019",
+  "author": "Romano",
+  "year": 2019,
+  "title": "Conformalized Quantile Regression"
+ },
+ {
+  "key": "vovk2013",
+  "author": "Vovk",
+  "year": 2013,
+  "title": "Conditional validity of inductive conformal predictors"
+ },
+ {
+  "key": "tibshirani2019",
+  "author": "Tibshirani",
+  "year": 2019,
+  "title": "Conformal Prediction Under Covariate Shift"
+ },
+ {
+  "key": "barber2023",
+  "author": "Barber",
+  "year": 2023,
+  "title": "Conformal prediction beyond exchangeability"
+ },
+ {
+  "key": "angelopoulos2023",
+  "author": "Angelopoulos",
+  "year": 2023,
+  "title": "Conformal Prediction: A Gentle Introduction"
+ },
+ {
+  "key": "barber2021limits",
+  "author": "Barber",
+  "year": 2021,
+  "title": "The limits of distribution-free conditional predictive inference"
+ },
+ {
+  "key": "vovk2015cross",
+  "author": "Vovk",
+  "year": 2015,
+  "title": "Cross-conformal predictors"
+ },
+ {
+  "key": "papadopoulos2011",
+  "author": "Papadopoulos",
+  "year": 2011,
+  "title": "Reliable prediction intervals with regression neural networks"
+ },
+ {
+  "key": "johansson2014",
+  "author": "Johansson",
+  "year": 2014,
+  "title": "Regression conformal prediction with random forests"
+ },
+ {
+  "key": "bostrom2020",
+  "author": "Bostrom",
+  "year": 2020,
+  "title": "Mondrian conformal regressors"
+ },
+ {
+  "key": "gibbs2025",
+  "author": "Gibbs",
+  "year": 2025,
+  "title": "Conformal prediction with conditional guarantees"
+ },
+ {
+  "key": "dunn2023",
+  "author": "Dunn",
+  "year": 2023,
+  "title": "Distribution-Free Prediction Sets for Two-Layer Hierarchical Models"
+ },
+ {
+  "key": "gibbs2021",
+  "author": "Gibbs",
+  "year": 2021,
+  "title": "Adaptive Conformal Inference Under Distribution Shift"
+ },
+ {
+  "key": "mao2024",
+  "author": "Mao",
+  "year": 2024,
+  "title": "Valid Model-Free Spatial Prediction"
+ },
+ {
+  "key": "guan2023",
+  "author": "Guan",
+  "year": 2023,
+  "title": "Localized conformal prediction: a generalized inference framework for conformal prediction"
+ },
+ {
+  "key": "hore2023",
+  "author": "Hore",
+  "year": 2023,
+  "title": "Conformal prediction with local weights: randomization enables local guarantees"
+ },
+ {
+  "key": "romano2020equalized",
+  "author": "Romano",
+  "year": 2020,
+  "title": "With Malice Toward None: Assessing Uncertainty via Equalized Coverage"
+ },
+ {
+  "key": "lin2021",
+  "author": "Lin",
+  "year": 2021,
+  "title": "Locally Valid and Discriminative Prediction Intervals for Deep Learning Models"
+ },
+ {
+  "key": "meuwissen2001",
+  "author": "Meuwissen",
+  "year": 2001,
+  "title": "Prediction of total genetic value using genome-wide dense marker maps"
+ },
+ {
+  "key": "vanraden2008",
+  "author": "VanRaden",
+  "year": 2008,
+  "title": "Efficient Methods to Compute Genomic Predictions"
+ },
+ {
+  "key": "habier2007",
+  "author": "Habier",
+  "year": 2007,
+  "title": "The Impact of Genetic Relationship Information on Genome-Assisted Breeding Values"
+ },
+ {
+  "key": "habier2013",
+  "author": "Habier",
+  "year": 2013,
+  "title": "Genomic BLUP Decoded: A Look into the Black Box of Genomic Prediction"
+ },
+ {
+  "key": "clark2012",
+  "author": "Clark",
+  "year": 2012,
+  "title": "The importance of information on relatives for the prediction of genomic breeding values and the implications for the makeup of reference data sets in livestock breeding schemes"
+ },
+ {
+  "key": "pszczola2012",
+  "author": "Pszczola",
+  "year": 2012,
+  "title": "Reliability of direct genomic values for animals with different relationships within and to the reference population"
+ },
+ {
+  "key": "wientjes2013",
+  "author": "Wientjes",
+  "year": 2013,
+  "title": "The Effect of Linkage Disequilibrium and Family Relationships on the Reliability of Genomic Prediction"
+ },
+ {
+  "key": "gianola2008",
+  "author": "Gianola",
+  "year": 2008,
+  "title": "Reproducing Kernel Hilbert Spaces Regression Methods for Genomic Assisted Prediction of Quantitative Traits"
+ },
+ {
+  "key": "perez2014",
+  "author": "Perez",
+  "year": 2014,
+  "title": "Genome-Wide Regression and Prediction with the BGLR Statistical Package"
+ },
+ {
+  "key": "crossa2017",
+  "author": "Crossa",
+  "year": 2017,
+  "title": "Genomic Selection in Plant Breeding: Methods, Models, and Perspectives"
+ },
+ {
+  "key": "heslot2012",
+  "author": "Heslot",
+  "year": 2012,
+  "title": "Genomic Selection in Plant Breeding: A Comparison of Models"
+ },
+ {
+  "key": "montesinos2021",
+  "author": "Montesinos-Lopez",
+  "year": 2021,
+  "title": "A review of deep learning applications for genomic selection"
+ },
+ {
+  "key": "bellot2018",
+  "author": "Bellot",
+  "year": 2018,
+  "title": "Can Deep Learning Improve Genomic Prediction of Complex Human Traits?"
+ },
+ {
+  "key": "rincent2012",
+  "author": "Rincent",
+  "year": 2012,
+  "title": "Maximizing the Reliability of Genomic Selection by Optimizing the Calibration Set of Reference Individuals: Comparison of Methods in Two Diverse Groups of Maize Inbreds (Zea mays L.)"
+ },
+ {
+  "key": "isidro2015",
+  "author": "Isidro",
+  "year": 2015,
+  "title": "Training set optimization under population structure in genomic selection"
+ },
+ {
+  "key": "endelman2011",
+  "author": "Endelman",
+  "year": 2011,
+  "title": "Ridge Regression and Other Kernels for Genomic Selection with R Package rrBLUP"
+ },
+ {
+  "key": "kang2008",
+  "author": "Kang",
+  "year": 2008,
+  "title": "Efficient Control of Population Structure in Model Organism Association Mapping"
+ },
+ {
+  "key": "roberts2017",
+  "author": "Roberts",
+  "year": 2017,
+  "title": "Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure"
+ },
+ {
+  "key": "crossa2014",
+  "author": "Crossa",
+  "year": 2014,
+  "title": "Genomic prediction in CIMMYT maize and wheat breeding programs"
+ },
+ {
+  "key": "song2017",
+  "author": "Song",
+  "year": 2017,
+  "title": "Genetic Characterization of the Soybean Nested Association Mapping Population"
+ },
+ {
+  "key": "diers2018",
+  "author": "Diers",
+  "year": 2018,
+  "title": "Genetic Architecture of Soybean Yield and Agronomic Traits"
+ },
+ {
+  "key": "valdar2006",
+  "author": "Valdar",
+  "year": 2006,
+  "title": "Genome-wide genetic association of complex traits in heterogeneous stock mice"
+ },
+ {
+  "key": "jannink2010",
+  "author": "Jannink",
+  "year": 2010,
+  "title": "Genomic selection in plant breeding: from theory to practice"
+ },
+ {
+  "key": "ding2023",
+  "author": "Ding",
+  "year": 2023,
+  "title": "Polygenic scoring accuracy varies across the genetic ancestry continuum"
+ },
+ {
+  "key": "kumar2026",
+  "author": "Kumar",
+  "year": 2026,
+  "title": "Calibrated genomic selection: split-conformal prediction intervals for deep and linear genomic prediction in simulated sesame breeding panels"
+ },
+ {
+  "key": "strande2009",
+  "author": "Stranden",
+  "year": 2009,
+  "title": "Derivation of equivalent computing algorithms for genomic predictions and reliabilities of animal merit"
+ },
+ {
+  "key": "ke2017",
+  "author": "Ke",
+  "year": 2017,
+  "title": "LightGBM: A Highly Efficient Gradient Boosting Decision Tree"
+ },
+ {
+  "key": "paszke2019",
+  "author": "Paszke",
+  "year": 2019,
+  "title": "PyTorch: An Imperative Style, High-Performance Deep Learning Library"
+ },
+ {
+  "key": "wilcoxon1945",
+  "author": "Wilcoxon",
+  "year": 1945,
+  "title": "Individual Comparisons by Ranking Methods"
+ },
+ {
+  "key": "holm1979",
+  "author": "Holm",
+  "year": 1979,
+  "title": "A simple sequentially rejective multiple test procedure"
+ },
+ {
+  "key": "efron1979",
+  "author": "Efron",
+  "year": 1979,
+  "title": "Bootstrap Methods: Another Look at the Jackknife"
+ },
+ {
+  "key": "gneiting2007",
+  "author": "Gneiting",
+  "year": 2007,
+  "title": "Strictly Proper Scoring Rules, Prediction, and Estimation"
+ },
+ {
+  "key": "winkler1972",
+  "author": "Winkler",
+  "year": 1972,
+  "title": "A Decision-Theoretic Approach to Interval Estimation"
+ },
+ {
+  "key": "demsar2006",
+  "author": "Demsar",
+  "year": 2006,
+  "title": "Statistical Comparisons of Classifiers over Multiple Data Sets"
+ },
+ {
+  "key": "ward1963",
+  "author": "Ward",
+  "year": 1963,
+  "title": "Hierarchical Grouping to Optimize an Objective Function"
+ },
+ {
+  "key": "kerby2014",
+  "author": "Kerby",
+  "year": 2014,
+  "title": "The Simple Difference Formula: An Approach to Teaching Nonparametric Correlation"
+ },
+ {
+  "key": "patterson1971",
+  "author": "Patterson",
+  "year": 1971,
+  "title": "Recovery of inter-block information when block sizes are unequal"
+ },
+ {
+  "key": "wang2025prs",
+  "author": "Wang",
+  "year": 2025,
+  "title": "Individualized Uncertainty Quantification in Polygenic Risk Scores Using Conformalized Quantile Regression"
+ },
+ {
+  "key": "yun2026",
+  "author": "Yun",
+  "year": 2026,
+  "title": "Locally adaptive conformal prediction intervals for polygenic score-based phenotype prediction via residual normalization and data-driven stratification"
+ },
+ {
+  "key": "shi2026",
+  "author": "Shi",
+  "year": 2026,
+  "title": "CalPred yields calibrated intervals for polygenic risk prediction"
+ },
+ {
+  "key": "xu2026",
+  "author": "Xu",
+  "year": 2026,
+  "title": "Calibrated Prediction Intervals for Polygenic Scores: Updated Comparisons, Contextual Calibration, and Data Normalization"
+ },
+ {
+  "key": "hou2025",
+  "author": "Hou",
+  "year": 2025,
+  "title": "Calibrated prediction intervals for polygenic scores across diverse contexts"
+ },
+ {
+  "key": "scutari2016",
+  "author": "Scutari",
+  "year": 2016,
+  "title": "Using Genetic Distance to Infer the Accuracy of Genomic Prediction"
+ },
+ {
+  "key": "eklund2012",
+  "author": "Eklund",
+  "year": 2012,
+  "title": "Application of Conformal Prediction in QSAR"
+ },
+ {
+  "key": "klingspohn2017",
+  "author": "Klingspohn",
+  "year": 2017,
+  "title": "Efficiency of different measures for defining the applicability domain of classification models"
+ },
+ {
+  "key": "spindel2015",
+  "author": "Spindel",
+  "year": 2015,
+  "title": "Genomic Selection and Association Mapping in Rice (Oryza sativa): Effect of Trait Genetic Architecture, Training Population Composition, Marker Number and Statistical Model on Accuracy of Rice Genomic Selection in Elite, Tropical Rice Breeding Lines"
+ },
+ {
+  "key": "legarra2008",
+  "author": "Legarra",
+  "year": 2008,
+  "title": "Performance of Genomic Selection in Mice"
+ },
+ {
+  "key": "xavier2016",
+  "author": "Xavier",
+  "year": 2016,
+  "title": "Assessing Predictive Properties of Genome-Wide Selection in Soybeans"
+ },
+ {
+  "key": "crossa2010",
+  "author": "Crossa",
+  "year": 2010,
+  "title": "Prediction of Genetic Values of Quantitative Traits in Plant Breeding Using Pedigree and Molecular Markers"
+ }
+]

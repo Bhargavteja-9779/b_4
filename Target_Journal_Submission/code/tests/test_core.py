@@ -1,0 +1,156 @@
+"""Unit tests: correctness of the statistical building blocks and absence of leakage."""
+import sys
+from pathlib import Path
+
+import numpy as np
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+from relcp.models import conformal as cp  # noqa: E402
+from relcp.models.kernel_mixed import KernelMixedModel, reml_delta  # noqa: E402
+from relcp.preprocessing.genotype import build_fold_context, relatedness, standardise_fold  # noqa: E402
+from relcp.training.crossfit import group_folds, random_folds  # noqa: E402
+from relcp.utils.config import load_config  # noqa: E402
+from relcp.utils.seed import rng_for  # noqa: E402
+
+
+def simulate(n=200, p=400, h2=0.5, seed=0):
+    r = np.random.default_rng(seed)
+    X = r.integers(0, 3, (n, p)).astype(np.float32)
+    b = r.normal(0, 1, p)
+    g = (X - X.mean(0)) @ b
+    g = g / g.std() * np.sqrt(h2)
+    y = g + r.normal(0, np.sqrt(1 - h2), n)
+    return X, y
+
+
+def test_conformal_quantile_is_order_statistic():
+    s = np.arange(1, 101, dtype=float)
+    assert cp.conformal_quantile(s, 0.1) == 91.0  # ceil(101*0.9)=91
+
+
+def test_split_conformal_marginal_coverage_exchangeable():
+    r = np.random.default_rng(1)
+    covs = []
+    for _ in range(200):
+        e_cal = r.normal(size=99)
+        e_te = r.normal(size=400)
+        lo, hi = cp.symmetric_interval(np.zeros(400), e_cal, 0.1)
+        covs.append(np.mean((e_te >= lo) & (e_te <= hi)))
+    assert 0.89 <= np.mean(covs) <= 0.93  # >= 1-alpha with slight conservatism
+
+
+@pytest.mark.parametrize("kind", ["isotonic", "linear", "binned"])
+def test_relatedness_scale_positive_finite(kind):
+    r = np.random.default_rng(2)
+    rho = r.uniform(0, 1, 300)
+    e = np.abs(r.normal(size=300)) * (2 - rho)
+    s = cp.RelatednessScale(rho, e, 0.05, kind)
+    v = s(np.array([-5.0, 0.2, 0.9, 7.0]))
+    assert np.all(np.isfinite(v)) and np.all(v > 0)
+
+
+def test_normalized_interval_restores_conditional_coverage_when_noise_depends_on_rho():
+    r = np.random.default_rng(3)
+    n, m = 4000, 4000
+    rho_c, rho_t = r.uniform(0, 1, n), r.uniform(0, 1, m)
+    sc = lambda rho: 3.0 - 2.5 * rho  # noise scale depends on relatedness
+    e_c, e_t = r.normal(size=n) * sc(rho_c), r.normal(size=m) * sc(rho_t)
+    fold = r.integers(0, 5, n)
+    lo, hi = cp.normalized_interval(np.zeros(m), rho_t, rho_c, e_c, 0.1, 0.05, fold, "binned")
+    cov = (e_t >= lo) & (e_t <= hi)
+    low, high = cov[rho_t < 0.25].mean(), cov[rho_t > 0.75].mean()
+    lo2, hi2 = cp.symmetric_interval(np.zeros(m), e_c, 0.1)
+    cov2 = (e_t >= lo2) & (e_t <= hi2)
+    assert abs(low - 0.9) < 0.04 and abs(high - 0.9) < 0.04
+    assert abs(cov2[rho_t < 0.25].mean() - 0.9) > 0.05  # the unnormalised interval is conditionally invalid
+
+
+def test_mondrian_small_bin_fallback():
+    rho_c = np.r_[np.zeros(5), np.ones(500)]
+    e_c = np.r_[np.full(5, 100.0), np.random.default_rng(0).normal(size=500)]
+    lo, hi = cp.mondrian_interval(np.zeros(2), np.array([0.0, 1.0]), rho_c, e_c, 0.1, n_bins=5, min_bin=20)
+    assert np.all(np.isfinite(hi))
+
+
+def test_reml_recovers_variance_ratio():
+    X, y = simulate(n=500, p=800, h2=0.6, seed=4)
+    ctx = build_fold_context(X, np.arange(500))
+    d, U = np.linalg.eigh(ctx.K.astype(np.float64))
+    d = np.maximum(d, 0)
+    delta, s2g = reml_delta(d, U.T @ y, U.T @ np.ones(500))
+    h2_hat = 1 / (1 + delta)
+    assert 0.3 < h2_hat < 0.9
+
+
+def test_kernel_ridge_matches_closed_form_and_pev_grows_with_distance():
+    X, y = simulate(n=150, p=300, h2=0.5, seed=5)
+    tr, te = np.arange(100), np.arange(100, 150)
+    ctx = build_fold_context(X, tr)
+    m = KernelMixedModel("linear")
+    f = m.fit(ctx, tr, y[tr])
+    H = ctx.K[np.ix_(tr, tr)].astype(np.float64) + f.state.delta * np.eye(100)
+    one = np.ones(100)
+    mu = (one @ np.linalg.solve(H, y[tr])) / (one @ np.linalg.solve(H, one))
+    pred = mu + ctx.K[np.ix_(te, tr)].astype(np.float64) @ np.linalg.solve(H, y[tr] - mu)
+    assert np.allclose(pred, f.predict(te), atol=1e-4)
+    var = f.pev_variance(te)
+    rho = relatedness(ctx.K, te, tr, 10)
+    assert np.all(var > 0) and np.corrcoef(var, rho)[0, 1] < 0  # less related -> larger predictive variance
+
+
+def test_group_folds_partition_and_never_split_groups():
+    groups = np.array(list("AAAABBBCCDDDDEEF") * 5)
+    idx = np.arange(len(groups))
+    folds = group_folds(idx, groups, 3, rng_for("t"))
+    allv = np.concatenate(folds)
+    assert sorted(allv) == list(idx)
+    sets = [set(groups[f]) for f in folds]
+    for i in range(3):
+        for j in range(i + 1, 3):
+            assert sets[i].isdisjoint(sets[j])
+
+
+def test_random_folds_partition():
+    folds = random_folds(np.arange(103), 5, rng_for("x"))
+    assert sorted(np.concatenate(folds)) == list(range(103))
+
+
+def test_standardisation_uses_only_training_statistics():
+    X, _ = simulate(n=120, p=200, seed=6)
+    tr = np.arange(80)
+    Z1 = standardise_fold(X, tr)
+    X2 = X.copy()
+    X2[100:] = 0  # alter the held-out lines
+    Z2 = standardise_fold(X2, tr)
+    assert np.allclose(Z1[tr], Z2[tr])
+
+
+def test_relatedness_excludes_self():
+    X, _ = simulate(n=60, p=100, seed=7)
+    ctx = build_fold_context(X, np.arange(60))
+    r = relatedness(ctx.K, np.arange(60), np.arange(60), 5)
+    assert np.all(r < np.diag(ctx.K).min() + 1e-6) or np.all(np.isfinite(r))
+    off = ctx.K.copy()
+    np.fill_diagonal(off, -np.inf)
+    assert np.allclose(r, np.sort(off, axis=1)[:, -5:].mean(1), atol=1e-5)
+
+
+def test_run_fold_is_deterministic_and_leak_free():
+    from relcp.training.uq_fold import run_fold
+
+    cfg = load_config("quick")
+    X, y = simulate(n=160, p=300, seed=8)
+    groups = np.array([f"G{i % 8}" for i in range(160)])
+    tr = np.where(~np.isin(groups, ["G0", "G1"]))[0]
+    te = np.where(np.isin(groups, ["G0", "G1"]))[0]
+    assert set(groups[tr]).isdisjoint(groups[te])
+    ctx = build_fold_context(X, tr)
+    m = KernelMixedModel("linear")
+    meths = ["gauss", "pev", "split", "cv_rand", "grp", "grp_norm", "grp_mond", "rand_norm"]
+    a, _ = run_fold(m, ctx, tr, te, y, groups, cfg, 0, ("t",), meths, 0.1)
+    b, _ = run_fold(m, ctx, tr, te, y, groups, cfg, 0, ("t",), meths, 0.1)
+    for k in a:
+        assert np.array_equal(a[k], b[k]), k
+    assert all(f"lo_{k}" in a for k in meths)
+    assert np.all(a["hi_grp"] >= a["lo_grp"])

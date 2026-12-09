@@ -1,0 +1,4 @@
+Frontiers in Plant Science {'issn': '1664-462X', 'n': 641, 'median': 65, 'mean': 78.7, 'p25': 45, 'p75': 97, 'p90': 144, 'share_le72': 0.569}
+Frontiers in Bioengineering and Biotechnology {'issn': '2296-4185', 'n': 562, 'median': 74.0, 'mean': 85.6, 'p25': 51, 'p75': 109, 'p90': 148, 'share_le72': 0.488}
+Frontiers in Artificial Intelligence {'issn': '2624-8212', 'n': 710, 'median': 85.0, 'mean': 100.6, 'p25': 59, 'p75': 123, 'p90': 179, 'share_le72': 0.373}
+Frontiers in Digital Health {'issn': '2673-253X', 'n': 675, 'median': 96, 'mean': 114.7, 'p25': 59, 'p75': 142, 'p90': 215, 'share_le72': 0.336}

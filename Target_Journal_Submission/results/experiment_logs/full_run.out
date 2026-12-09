@@ -1,0 +1,45 @@
+2026-12-09 20:14:48,339 hardware: {'device': 'cpu', 'cpu_count': 4, 'platform': 'Linux-6.18.44-fc-v1422-x86_64-with-glibc2.39', 'python': '3.13.18', 'torch': '2.15.0+cpu'}
+2026-12-09 20:14:49,476 dataset wheat: 599 lines x 1183 markers, 10 groups
+2026-12-09 20:15:18,894 main wheat group s0 trait=GY_env1 done
+2026-12-09 20:15:44,914 main wheat group s0 trait=GY_env2 done
+2026-12-09 20:16:45,469 main wheat group s0 trait=GY_env4 done
+2026-12-09 20:17:11,749 main wheat group s0 trait=GY_env5 done
+2026-12-09 20:17:40,176 main wheat group s1 trait=GY_env1 done
+2026-12-09 20:18:09,890 main wheat group s1 trait=GY_env2 done
+2026-12-09 20:18:35,936 main wheat group s1 trait=GY_env4 done
+2026-12-09 20:19:01,549 main wheat group s1 trait=GY_env5 done
+2026-12-09 20:19:30,005 main wheat group s2 trait=GY_env1 done
+2026-12-09 20:19:57,548 main wheat group s2 trait=GY_env2 done
+2026-12-09 20:20:59,870 main wheat group s2 trait=GY_env4 done
+2026-12-09 20:21:26,669 main wheat group s2 trait=GY_env5 done
+2026-12-09 20:21:30,348 main wheat group s3 trait=GY_env1 done
+2026-12-09 20:22:16,961 main wheat group s3 trait=GY_env2 done
+2026-12-09 20:22:18,962 main wheat group s3 trait=GY_env4 done
+2026-12-09 20:22:20,754 main wheat group s3 trait=GY_env5 done
+2026-12-09 20:22:42,470 main wheat group s4 trait=GY_env1 done
+2026-12-09 20:23:04,290 main wheat group s4 trait=GY_env2 done
+2026-12-09 20:23:05,965 main wheat group s4 trait=GY_env4 done
+2026-12-09 20:23:07,499 main wheat group s4 trait=GY_env5 done
+2026-12-09 20:23:34,161 main wheat random s0 trait=GY_env1 done
+2026-12-09 20:24:00,753 main wheat random s0 trait=GY_env2 done
+2026-12-09 20:24:28,925 main wheat random s0 trait=GY_env4 done
+2026-12-09 20:24:56,420 main wheat random s0 trait=GY_env5 done
+2026-12-09 20:25:25,205 main wheat random s1 trait=GY_env1 done
+2026-12-09 20:25:52,251 main wheat random s1 trait=GY_env2 done
+2026-12-09 20:26:18,085 main wheat random s1 trait=GY_env4 done
+2026-12-09 20:26:45,535 main wheat random s1 trait=GY_env5 done
+2026-12-09 20:27:12,249 main wheat random s2 trait=GY_env1 done
+2026-12-09 20:27:40,978 main wheat random s2 trait=GY_env2 done
+2026-12-09 20:28:06,552 main wheat random s2 trait=GY_env4 done
+2026-12-09 20:28:31,606 main wheat random s2 trait=GY_env5 done
+2026-12-09 20:28:33,880 main wheat random s3 trait=GY_env1 done
+2026-12-09 20:28:35,352 main wheat random s3 trait=GY_env2 done
+2026-12-09 20:28:36,989 main wheat random s3 trait=GY_env4 done
+2026-12-09 20:28:38,400 main wheat random s3 trait=GY_env5 done
+2026-12-09 20:28:40,485 main wheat random s4 trait=GY_env1 done
+2026-12-09 20:28:42,153 main wheat random s4 trait=GY_env2 done
+2026-12-09 20:28:43,806 main wheat random s4 trait=GY_env4 done
+2026-12-09 20:28:45,649 main wheat random s4 trait=GY_env5 done
+2026-12-09 20:28:51,982 dataset rice: 315 lines x 10000 markers, 8 groups
+2026-12-09 20:30:29,374 main rice group s0 trait=YLD_DS done
+2026-12-09 20:32:10,018 main rice group s0 trait=PH_DS done
