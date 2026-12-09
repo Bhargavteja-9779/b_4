@@ -112,3 +112,11 @@
 2026-12-09 22:07:25,294 main soynam group s1 trait=protein done
 2026-12-09 22:12:33,879 main soynam group s1 trait=oil done
 2026-12-09 22:17:54,330 main soynam group s1 trait=R8 done
+2026-12-09 22:23:00,189 main soynam group s2 trait=yield done
+=== 2026-12-09 22:39:57 container restarted; resuming full run (units already on disk are skipped) ===
+2026-12-09 22:39:59,739 hardware: {'device': 'cpu', 'cpu_count': 4, 'platform': 'Linux-6.18.44-fc-v1422-x86_64-with-glibc2.39', 'python': '3.13.18', 'torch': '2.15.0+cpu'}
+2026-12-09 22:40:01,089 dataset wheat: 599 lines x 1183 markers, 10 groups
+2026-12-09 22:40:06,369 dataset rice: 315 lines x 10000 markers, 8 groups
+/home/user/b_4/Target_Journal_Submission/code/src/relcp/data/loaders.py:131: RuntimeWarning: invalid value encountered in cast
+  X = G.values.astype(np.float32)
+2026-12-09 22:40:12,318 dataset soynam: 5478 lines x 4315 markers, 40 groups
