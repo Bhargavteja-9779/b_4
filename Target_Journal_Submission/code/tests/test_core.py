@@ -154,3 +154,71 @@ def test_run_fold_is_deterministic_and_leak_free():
         assert np.array_equal(a[k], b[k]), k
     assert all(f"lo_{k}" in a for k in meths)
     assert np.all(a["hi_grp"] >= a["lo_grp"])
+
+
+def test_test_phenotypes_cannot_influence_intervals():
+    """Changing the held-out phenotypes must not change any interval (only the scoring may use them)."""
+    from relcp.training.uq_fold import run_fold
+
+    cfg = load_config("quick")
+    X, y = simulate(n=160, p=300, seed=9)
+    groups = np.array([f"G{i % 8}" for i in range(160)])
+    tr = np.where(~np.isin(groups, ["G0", "G1"]))[0]
+    te = np.where(np.isin(groups, ["G0", "G1"]))[0]
+    ctx = build_fold_context(X, tr)
+    m = KernelMixedModel("rbf")
+    meths = ["gauss", "pev", "split", "cv_rand", "grp", "grp_norm", "grp_mond", "rand_norm"]
+    y2 = y.copy()
+    y2[te] = np.random.default_rng(1).normal(size=len(te)) * 50
+    a, _ = run_fold(m, ctx, tr, te, y, groups, cfg, 0, ("t",), meths, 0.1)
+    b, _ = run_fold(m, ctx, tr, te, y2, groups, cfg, 0, ("t",), meths, 0.1)
+    for k in a:
+        assert np.array_equal(a[k], b[k]), k
+
+
+def test_group_crossfit_calibration_models_never_saw_the_calibration_group():
+    from relcp.training.crossfit import crossfit
+
+    X, y = simulate(n=120, p=200, seed=10)
+    groups = np.array([f"G{i % 6}" for i in range(120)])
+    tr = np.arange(120)
+    ctx = build_fold_context(X, tr)
+    folds = group_folds(tr, groups, 3, rng_for("t", 1))
+    seen = []
+
+    class Spy:
+        kind = "kernel"
+
+        def __init__(self):
+            self.inner = KernelMixedModel("linear")
+
+        def fit(self, ctx_, sub, yy, **kw):
+            seen.append(set(groups[sub]))
+            return self.inner.fit(ctx_, sub, yy, **kw)
+
+    idx, pred, rho, fid = crossfit(Spy(), ctx, tr, y, folds, 0, None, ctx.K, 5)
+    assert len(seen) == 3
+    for j, hold in enumerate(folds):
+        assert set(groups[hold]).isdisjoint(seen[j])         # model j never saw the groups it predicted
+    assert sorted(idx.tolist()) == tr.tolist() and np.all(np.isfinite(pred)) and np.all(np.isfinite(rho))
+
+
+def test_near_duplicate_hygiene_flags_only_cross_group_twins():
+    from relcp.preprocessing.genotype import cross_group_near_duplicates
+
+    r = np.random.default_rng(3)
+    X = r.integers(0, 3, (60, 500)).astype(np.float32)
+    groups = np.array([f"G{i % 3}" for i in range(60)])
+    X[1] = X[0]            # twin in a different group (G1 vs G0) -> flagged
+    X[6] = X[3]            # twin inside the same group (G0 vs G0) -> NOT flagged
+    flag = cross_group_near_duplicates(X, groups, 0.98)
+    assert flag[0] and flag[1]
+    assert not flag[3] and not flag[6]
+
+
+def test_quick_and_full_outputs_are_separated():
+    from relcp.utils.paths import get_paths
+
+    q, f = get_paths("quick"), get_paths("full")
+    assert "quick" in str(q["results"]) and "quick" not in str(f["results"])
+    assert q["raw"] != f["raw"] and q["figures"] != f["figures"]

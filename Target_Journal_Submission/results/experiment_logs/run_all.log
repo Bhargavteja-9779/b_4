@@ -46,3 +46,7 @@
 2026-12-09 20:28:51,982 dataset rice: 315 lines x 10000 markers, 8 groups
 2026-12-09 20:30:29,374 main rice group s0 trait=YLD_DS done
 2026-12-09 20:32:10,018 main rice group s0 trait=PH_DS done
+2026-12-09 20:33:50,201 main rice group s0 trait=FLW_DS done
+2026-12-09 20:35:37,844 main rice group s0 trait=YLD_WS done
+2026-12-09 20:37:39,640 main rice group s0 trait=PH_WS done
+2026-12-09 20:39:42,368 main rice group s0 trait=FLW_WS done

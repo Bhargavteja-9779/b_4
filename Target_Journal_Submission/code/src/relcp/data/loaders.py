@@ -134,7 +134,7 @@ def load_soynam(cfg: dict) -> Dataset:
     X = X[:, keep]
     ids = np.array(common)
     groups = np.array([f"F{int(float(fam[i])):02d}" for i in common])
-    meta = {"source": "SoyNAM::soynam (Song et al. 2017; 40 NAM families, 18 environments 2012-2013)", "qc": qc,
+    meta = {"source": "SoyNAM::soynam (Song et al. 2017; 40 NAM families, 18 environments 2011-2013)", "qc": qc,
             "trait_note": "line effects from additive line+environment backfitting model over all environments",
             "group_definition": "40 NAM families (real biparental families sharing the common parent IA3023)",
             "n_lines_without_genotype_or_phenotype_dropped": int(d["strain"].nunique() - len(common))}
