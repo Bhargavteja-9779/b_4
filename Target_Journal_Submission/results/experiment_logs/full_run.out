@@ -104,3 +104,5 @@
 /home/user/b_4/Target_Journal_Submission/code/src/relcp/data/loaders.py:131: RuntimeWarning: invalid value encountered in cast
   X = G.values.astype(np.float32)
 2026-12-09 21:34:49,443 dataset soynam: 5478 lines x 4315 markers, 40 groups
+2026-12-09 21:40:20,025 main soynam group s0 trait=yield done
+2026-12-09 21:45:30,723 main soynam group s0 trait=protein done

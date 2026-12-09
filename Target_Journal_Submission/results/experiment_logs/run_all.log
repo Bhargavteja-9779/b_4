@@ -105,3 +105,5 @@
 2026-12-09 21:34:37,642 main rice random s4 trait=PH_WS done
 2026-12-09 21:34:38,337 main rice random s4 trait=FLW_WS done
 2026-12-09 21:34:49,443 dataset soynam: 5478 lines x 4315 markers, 40 groups
+2026-12-09 21:40:20,025 main soynam group s0 trait=yield done
+2026-12-09 21:45:30,723 main soynam group s0 trait=protein done
