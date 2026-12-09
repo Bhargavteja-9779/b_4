@@ -106,3 +106,9 @@
 2026-12-09 21:34:49,443 dataset soynam: 5478 lines x 4315 markers, 40 groups
 2026-12-09 21:40:20,025 main soynam group s0 trait=yield done
 2026-12-09 21:45:30,723 main soynam group s0 trait=protein done
+2026-12-09 21:51:11,027 main soynam group s0 trait=oil done
+2026-12-09 21:56:50,636 main soynam group s0 trait=R8 done
+2026-12-09 22:02:02,631 main soynam group s1 trait=yield done
+2026-12-09 22:07:25,294 main soynam group s1 trait=protein done
+2026-12-09 22:12:33,879 main soynam group s1 trait=oil done
+2026-12-09 22:17:54,330 main soynam group s1 trait=R8 done
