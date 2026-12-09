@@ -80,3 +80,27 @@
 2026-12-09 21:14:17,755 main rice random s1 trait=YLD_DS done
 2026-12-09 21:16:06,262 main rice random s1 trait=PH_DS done
 2026-12-09 21:17:54,009 main rice random s1 trait=FLW_DS done
+2026-12-09 21:19:49,431 main rice random s1 trait=YLD_WS done
+2026-12-09 21:21:36,427 main rice random s1 trait=PH_WS done
+2026-12-09 21:23:25,205 main rice random s1 trait=FLW_WS done
+2026-12-09 21:25:04,609 main rice random s2 trait=YLD_DS done
+2026-12-09 21:26:47,280 main rice random s2 trait=PH_DS done
+2026-12-09 21:28:31,555 main rice random s2 trait=FLW_DS done
+2026-12-09 21:30:25,494 main rice random s2 trait=YLD_WS done
+2026-12-09 21:32:23,902 main rice random s2 trait=PH_WS done
+2026-12-09 21:34:23,020 main rice random s2 trait=FLW_WS done
+2026-12-09 21:34:24,482 main rice random s3 trait=YLD_DS done
+2026-12-09 21:34:25,006 main rice random s3 trait=PH_DS done
+2026-12-09 21:34:25,702 main rice random s3 trait=FLW_DS done
+2026-12-09 21:34:27,952 main rice random s3 trait=YLD_WS done
+2026-12-09 21:34:29,459 main rice random s3 trait=PH_WS done
+2026-12-09 21:34:30,450 main rice random s3 trait=FLW_WS done
+2026-12-09 21:34:32,306 main rice random s4 trait=YLD_DS done
+2026-12-09 21:34:33,331 main rice random s4 trait=PH_DS done
+2026-12-09 21:34:34,309 main rice random s4 trait=FLW_DS done
+2026-12-09 21:34:35,798 main rice random s4 trait=YLD_WS done
+2026-12-09 21:34:37,642 main rice random s4 trait=PH_WS done
+2026-12-09 21:34:38,337 main rice random s4 trait=FLW_WS done
+/home/user/b_4/Target_Journal_Submission/code/src/relcp/data/loaders.py:131: RuntimeWarning: invalid value encountered in cast
+  X = G.values.astype(np.float32)
+2026-12-09 21:34:49,443 dataset soynam: 5478 lines x 4315 markers, 40 groups
