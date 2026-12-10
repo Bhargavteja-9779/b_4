@@ -49,7 +49,8 @@ extension:
     soynam_traits: [yield, protein]
     models: [gblup]
     seeds: [0, 1]
-    settings: [{wcp_n_pc: 5, wcp_C: 1.0}, {wcp_n_pc: 20, wcp_C: 1.0}, {wcp_n_pc: 10, wcp_C: 0.1}, {wcp_n_pc: 10, wcp_C: 10.0}]
+    settings: [{wcp_n_pc: 5, wcp_C: 1.0}, {wcp_n_pc: 20, wcp_C: 1.0}, {wcp_n_pc: 10, wcp_C: 0.1}, {wcp_n_pc: 10, wcp_C: 10.0},
+               {wcp_n_pc: 10, wcp_C: 0.01}, {wcp_n_pc: 10, wcp_C: 1.0, wcp_clip: 0.1}]   # last two: Amendment A3
     methods: [cv_rand, grp, wcp_rand, wcp_grp, wcp_rho]
 
 simulation:
@@ -62,3 +63,4 @@ simulation:
   n_rep: 40
   seed0: 1000
   methods: [gauss, cv_rand, grp, grp_norm, wcp_rand, wcp_grp, wcp_rho]
+  wcp_variants: [{name: C0.01, wcp_C: 0.01}, {name: clip0.1, wcp_clip: 0.1}]   # Amendment A3 (extra runs of the weighted procedures)

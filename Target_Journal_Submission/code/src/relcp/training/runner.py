@@ -39,7 +39,7 @@ def run_unit(ds: Dataset, protocol: str, seed: int, model_names: list[str], cfg:
         cfg["uq"]["relatedness_k"] = sc["relatedness_k"]
     if "inner_folds" in sc:
         cfg["uq"]["inner_folds"] = sc["inner_folds"]
-    for k in ("wcp_n_pc", "wcp_C"):
+    for k in ("wcp_n_pc", "wcp_C", "wcp_clip"):
         if k in sc:
             cfg["uq"][k] = sc[k]
     alpha = sc.get("alpha", cfg["study"]["alpha"])

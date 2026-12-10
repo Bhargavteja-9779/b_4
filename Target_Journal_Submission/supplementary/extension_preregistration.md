@@ -120,3 +120,14 @@ phenotype table). This was noticed after the design above was frozen. The primar
 E3. The published groups are added as a **sensitivity analysis** (`maize_gg`: same lines, markers, traits, predictors, seeds and
 procedures; groups = the four genetic groups). It is reported separately, is not part of the 13 new cells, and enters none of the
 confirmatory families N, W, S.
+
+## Amendment A3 (before the weighted-conformal sensitivity runs; after the frozen weighted procedures had been seen to over-cover)
+
+By this time the following had been seen: the one-seed smoke test on two panels and the full simulation (frozen weighted settings).
+In them the covariate-shift weights are extreme under group shift (the test groups are almost perfectly separable from the training
+lines), the weighted quantile reaches the +inf mass, the half-width is capped at the largest calibration score, and coverage is
+0.96-1.00 with intervals roughly twice as wide as group cross-conformal. To give the weighted baseline its best chance and so
+avoid a straw man, two more weight settings are added to the sensitivity analysis: **C = 0.01** (strongly shrunk classifier) and
+**probabilities clipped to [0.1, 0.9]** (bounded weights). The frozen setting (10 coordinates, C = 1, clip 0.01) remains the
+pre-specified result of family W; the alternatives are reported next to it and are never substituted for it. The simulation is also
+re-run with the two new settings for the weighted procedures (file `simulation_wcp_variants.csv`).

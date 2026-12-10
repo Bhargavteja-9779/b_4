@@ -23,8 +23,10 @@ EXT = Path(__file__).resolve().parents[1] / "config" / "extension.yaml"
 OUT = SUBMISSION_ROOT / "results" / "extension" / "simulation_results.csv"
 
 
-def one(si: int, rep: int, cfgpath=EXT) -> list[dict]:
+def one(si: int, rep: int, cfgpath=EXT, variant: dict | None = None) -> list[dict]:
     cfg = load_config("full", cfgpath)
+    v_name = (variant or {}).get("name", "frozen")
+    cfg["uq"].update({k: v for k, v in (variant or {}).items() if k != "name"})
     sim = cfg["simulation"]
     sc = SCENARIOS[si]
     seed = sim["seed0"] + rep
@@ -34,20 +36,34 @@ def one(si: int, rep: int, cfgpath=EXT) -> list[dict]:
     tr = np.setdiff1d(np.arange(len(y)), te)
     ctx = build_fold_context(X, tr)
     out, tm = run_fold(KernelMixedModel("linear"), ctx, tr, te, y, groups, cfg, seed, ("sim", sc.name, rep),
-                       sim["methods"], cfg["study"]["alpha"])
+                       (sim["methods"] if variant is None else ["cv_rand", "grp", "wcp_rand", "wcp_grp", "wcp_rho"]),
+                       cfg["study"]["alpha"])
     sd = float(np.std(y))
     rows = []
     r_pt = float(np.corrcoef(y[te], out["yhat"])[0, 1])
     R = tm.get("diag_q_group", np.nan) / tm.get("diag_q_rand", np.nan)
-    for m in sim["methods"]:
+    for m in (sim["methods"] if variant is None else ["cv_rand", "grp", "wcp_rand", "wcp_grp", "wcp_rho"]):
         lo, hi = out[f"lo_{m}"], out[f"hi_{m}"]
         cov = (y[te] >= lo) & (y[te] <= hi)
         gcov = pd.Series(cov).groupby(groups[te]).mean()
-        rows.append({"scenario": sc.name, "rep": rep, "method": m, "coverage": float(cov.mean()),
+        rows.append({"scenario": sc.name, "variant": v_name, "rep": rep, "method": m, "coverage": float(cov.mean()),
                      "width_rel": float(np.mean(hi - lo) / sd), "group_cov_min": float(gcov.min()),
                      "group_cov_sd": float(gcov.std(ddof=0)), "pearson_r": r_pt, "shift_index": float(R),
                      "n_test": len(te)})
     return rows
+
+
+def run_variants(n_rep: int | None = None, n_jobs: int = 4) -> pd.DataFrame:
+    """Weighted procedures under the alternative weight settings of Amendment A3."""
+    from joblib import Parallel, delayed
+
+    cfg = load_config("full", EXT)
+    n_rep = n_rep or cfg["simulation"]["n_rep"]
+    jobs = [(si, r, v) for si in range(len(SCENARIOS)) for r in range(n_rep) for v in cfg["simulation"]["wcp_variants"]]
+    res = Parallel(n_jobs=n_jobs, verbose=5)(delayed(one)(si, r, EXT, v) for si, r, v in jobs)
+    df = pd.DataFrame([row for rows in res for row in rows])
+    df.to_csv(OUT.with_name("simulation_wcp_variants.csv"), index=False)
+    return df
 
 
 def run(n_rep: int | None = None, n_jobs: int = 4) -> pd.DataFrame:
@@ -66,5 +82,9 @@ def run(n_rep: int | None = None, n_jobs: int = 4) -> pd.DataFrame:
 if __name__ == "__main__":
     n = int(sys.argv[1]) if len(sys.argv) > 1 else None
     nj = int(sys.argv[2]) if len(sys.argv) > 2 else 4
+    if len(sys.argv) > 3 and sys.argv[3] == "variants":
+        d = run_variants(n, nj)
+        print(d.groupby(["variant", "scenario", "method"])[["coverage", "width_rel"]].mean().round(3).to_string())
+        sys.exit(0)
     d = run(n, nj)
     print(d.groupby(["scenario", "method"])[["coverage", "width_rel"]].mean().round(3).to_string())

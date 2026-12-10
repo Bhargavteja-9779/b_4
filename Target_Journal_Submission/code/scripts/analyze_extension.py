@@ -203,7 +203,7 @@ def main() -> None:
         base = base.merge(keep)
         base = base.assign(tag="wcps_frozen")
         labels = {"wcps0": "5 coordinates, C=1", "wcps1": "20 coordinates, C=1", "wcps2": "10 coordinates, C=0.1",
-                  "wcps3": "10 coordinates, C=10", "wcps_frozen": "10 coordinates, C=1 (frozen)"}
+                  "wcps3": "10 coordinates, C=10", "wcps4": "10 coordinates, C=0.01", "wcps5": "probabilities clipped to [0.1, 0.9]", "wcps_frozen": "10 coordinates, C=1 (frozen)"}
         A = pd.concat([sens, base])
         A = A[A.method.isin(["cv_rand", "grp", "wcp_rand", "wcp_grp", "wcp_rho"])]
         g = A.groupby(["tag", "method"], as_index=False).agg(coverage=("coverage", "mean"), width_rel=("width_rel", "mean"),
