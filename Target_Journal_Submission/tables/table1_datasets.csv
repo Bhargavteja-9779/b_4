@@ -1,0 +1,4 @@
+dataset,lines,markers,groups,group_kind,group_size_min_med_max,traits,rel_within,rel_between,excluded_by_hygiene
+wheat,599,1183,10,genotype_cluster,12/49.5/116,4,0.21624466121232597,-0.034749790305850695,0
+rice,315,10000,8,genotype_cluster,9/38/70,6,0.09601372735072605,-0.022703201549999545,0
+soynam,5478,4315,40,family,113/140/140,4,0.1805290979210529,-0.004792583501682035,66

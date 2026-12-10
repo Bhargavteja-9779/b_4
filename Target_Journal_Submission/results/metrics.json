@@ -235,7 +235,7 @@
   },
   {
    "scenario": "gen_cluster",
-   "method": "RM-CP (proposed)",
+   "method": "RM-CP (relatedness-scaled)",
    "key": "grp_norm",
    "n_cells": 4,
    "coverage": 0.8963,
@@ -300,7 +300,7 @@
   },
   {
    "scenario": "gen_half",
-   "method": "RM-CP (proposed)",
+   "method": "RM-CP (relatedness-scaled)",
    "key": "grp_norm",
    "n_cells": 4,
    "coverage": 0.9136,
@@ -365,7 +365,7 @@
   },
   {
    "scenario": "rob_alpha0.05",
-   "method": "RM-CP (proposed)",
+   "method": "RM-CP (relatedness-scaled)",
    "key": "grp_norm",
    "n_cells": 24,
    "coverage": 0.9529,
@@ -430,7 +430,7 @@
   },
   {
    "scenario": "rob_alpha0.2",
-   "method": "RM-CP (proposed)",
+   "method": "RM-CP (relatedness-scaled)",
    "key": "grp_norm",
    "n_cells": 24,
    "coverage": 0.8086,
@@ -495,7 +495,7 @@
   },
   {
    "scenario": "rob_clusters20",
-   "method": "RM-CP (proposed)",
+   "method": "RM-CP (relatedness-scaled)",
    "key": "grp_norm",
    "n_cells": 20,
    "coverage": 0.9034,
@@ -560,7 +560,7 @@
   },
   {
    "scenario": "rob_clusters5",
-   "method": "RM-CP (proposed)",
+   "method": "RM-CP (relatedness-scaled)",
    "key": "grp_norm",
    "n_cells": 20,
    "coverage": 0.9109,
@@ -625,7 +625,7 @@
   },
   {
    "scenario": "rob_inner10",
-   "method": "RM-CP (proposed)",
+   "method": "RM-CP (relatedness-scaled)",
    "key": "grp_norm",
    "n_cells": 24,
    "coverage": 0.9025,
@@ -690,7 +690,7 @@
   },
   {
    "scenario": "rob_inner3",
-   "method": "RM-CP (proposed)",
+   "method": "RM-CP (relatedness-scaled)",
    "key": "grp_norm",
    "n_cells": 24,
    "coverage": 0.914,
@@ -755,7 +755,7 @@
   },
   {
    "scenario": "rob_k1",
-   "method": "RM-CP (proposed)",
+   "method": "RM-CP (relatedness-scaled)",
    "key": "grp_norm",
    "n_cells": 24,
    "coverage": 0.9064,
@@ -820,7 +820,7 @@
   },
   {
    "scenario": "rob_k100",
-   "method": "RM-CP (proposed)",
+   "method": "RM-CP (relatedness-scaled)",
    "key": "grp_norm",
    "n_cells": 24,
    "coverage": 0.9099,
@@ -885,7 +885,7 @@
   },
   {
    "scenario": "rob_k25",
-   "method": "RM-CP (proposed)",
+   "method": "RM-CP (relatedness-scaled)",
    "key": "grp_norm",
    "n_cells": 24,
    "coverage": 0.9047,
@@ -950,7 +950,7 @@
   },
   {
    "scenario": "rob_k5",
-   "method": "RM-CP (proposed)",
+   "method": "RM-CP (relatedness-scaled)",
    "key": "grp_norm",
    "n_cells": 24,
    "coverage": 0.9059,
@@ -1015,7 +1015,7 @@
   },
   {
    "scenario": "rob_markers0.01",
-   "method": "RM-CP (proposed)",
+   "method": "RM-CP (relatedness-scaled)",
    "key": "grp_norm",
    "n_cells": 24,
    "coverage": 0.9057,
@@ -1080,7 +1080,7 @@
   },
   {
    "scenario": "rob_markers0.1",
-   "method": "RM-CP (proposed)",
+   "method": "RM-CP (relatedness-scaled)",
    "key": "grp_norm",
    "n_cells": 24,
    "coverage": 0.9062,
@@ -1145,7 +1145,7 @@
   },
   {
    "scenario": "rob_noise0.5",
-   "method": "RM-CP (proposed)",
+   "method": "RM-CP (relatedness-scaled)",
    "key": "grp_norm",
    "n_cells": 24,
    "coverage": 0.9347,
@@ -1210,7 +1210,7 @@
   },
   {
    "scenario": "rob_noise1.0",
-   "method": "RM-CP (proposed)",
+   "method": "RM-CP (relatedness-scaled)",
    "key": "grp_norm",
    "n_cells": 24,
    "coverage": 0.9774,
@@ -1275,7 +1275,7 @@
   },
   {
    "scenario": "rob_outer10",
-   "method": "RM-CP (proposed)",
+   "method": "RM-CP (relatedness-scaled)",
    "key": "grp_norm",
    "n_cells": 24,
    "coverage": 0.9003,
@@ -1340,7 +1340,7 @@
   },
   {
    "scenario": "rob_outer3",
-   "method": "RM-CP (proposed)",
+   "method": "RM-CP (relatedness-scaled)",
    "key": "grp_norm",
    "n_cells": 24,
    "coverage": 0.9097,
@@ -1405,7 +1405,7 @@
   },
   {
    "scenario": "rob_reestimate",
-   "method": "RM-CP (proposed)",
+   "method": "RM-CP (relatedness-scaled)",
    "key": "grp_norm",
    "n_cells": 20,
    "coverage": 0.9038,
@@ -1470,7 +1470,7 @@
   },
   {
    "scenario": "rob_train0.25",
-   "method": "RM-CP (proposed)",
+   "method": "RM-CP (relatedness-scaled)",
    "key": "grp_norm",
    "n_cells": 24,
    "coverage": 0.9023,
@@ -1535,7 +1535,7 @@
   },
   {
    "scenario": "rob_train0.5",
-   "method": "RM-CP (proposed)",
+   "method": "RM-CP (relatedness-scaled)",
    "key": "grp_norm",
    "n_cells": 24,
    "coverage": 0.903,
@@ -1687,27 +1687,185 @@
  "error_analysis": {
   "cv_rand": {
    "spearman_rho_vs_group_coverage": -0.03382718491403277,
-   "share_groups_below_0.80": 0.26326530612244897,
-   "share_groups_below_0.70": 0.12653061224489795,
+   "share_groups_below_80": 0.26326530612244897,
+   "share_groups_below_70": 0.12653061224489795,
    "min_group_coverage": 0.21857142857142856
+  },
+  "grp": {
+   "spearman_rho_vs_group_coverage": 0.0975452644147648,
+   "share_groups_below_80": 0.11938775510204082,
+   "share_groups_below_70": 0.03877551020408163,
+   "min_group_coverage": 0.34714285714285714
   },
   "grp_mond": {
    "spearman_rho_vs_group_coverage": 0.08506287698158549,
-   "share_groups_below_0.80": 0.11428571428571428,
-   "share_groups_below_0.70": 0.03571428571428571,
+   "share_groups_below_80": 0.11428571428571428,
+   "share_groups_below_70": 0.03571428571428571,
    "min_group_coverage": 0.34285714285714286
   },
   "grp_norm": {
    "spearman_rho_vs_group_coverage": 0.09867045802701341,
-   "share_groups_below_0.80": 0.12040816326530612,
-   "share_groups_below_0.70": 0.0336734693877551,
+   "share_groups_below_80": 0.12040816326530612,
+   "share_groups_below_70": 0.0336734693877551,
    "min_group_coverage": 0.3514285714285714
   },
   "pev": {
    "spearman_rho_vs_group_coverage": 0.010561051557857644,
-   "share_groups_below_0.80": 0.19795918367346937,
-   "share_groups_below_0.70": 0.10204081632653061,
+   "share_groups_below_80": 0.19795918367346937,
+   "share_groups_below_70": 0.10204081632653061,
    "min_group_coverage": 0.24
+  }
+ },
+ "exploratory_relatedness": {
+  "note": "post hoc, exploratory; cell-model units are not independent",
+  "median_spearman_rho_vs_abs_error_all_cells": 0.006067124906454528,
+  "share_cells_with_abs_spearman_below_01": 0.9285714285714286,
+  "abs_err_low_over_high_rho_all": 0.9989943009316085,
+  "strength_vs_rmcp_minus_group_cc": {
+   "d_cond_gap": {
+    "spearman": 0.015584415584415586,
+    "p_unadjusted": 0.9092381148980817,
+    "n_cell_models": 56
+   },
+   "d_iscore": {
+    "spearman": 0.08503075871496925,
+    "p_unadjusted": 0.5332251360792067,
+    "n_cell_models": 56
+   },
+   "d_width": {
+    "spearman": 0.7645933014354067,
+    "p_unadjusted": 6.9736977212705495e-12,
+    "n_cell_models": 56
+   }
+  }
+ },
+ "exploratory_severity": {
+  "note": "post hoc, exploratory; 14 trait cells, not independent",
+  "cv_rand": {
+   "spearman_delta_r_vs_coverage_minus_nominal": -0.9208791208791209,
+   "p_unadjusted": 2.9815431614565473e-06,
+   "n_cells": 14
+  },
+  "gauss": {
+   "spearman_delta_r_vs_coverage_minus_nominal": -0.8901098901098902,
+   "p_unadjusted": 1.9985404224781275e-05,
+   "n_cells": 14
+  },
+  "grp": {
+   "spearman_delta_r_vs_coverage_minus_nominal": -0.8008805726386151,
+   "p_unadjusted": 0.0005771389515662825,
+   "n_cells": 14
+  },
+  "grp_norm": {
+   "spearman_delta_r_vs_coverage_minus_nominal": -0.5076923076923077,
+   "p_unadjusted": 0.06383915813376863,
+   "n_cells": 14
+  },
+  "pev": {
+   "spearman_delta_r_vs_coverage_minus_nominal": -0.8857142857142857,
+   "p_unadjusted": 2.5040044989174716e-05,
+   "n_cells": 14
+  },
+  "split": {
+   "spearman_delta_r_vs_coverage_minus_nominal": -0.8725274725274725,
+   "p_unadjusted": 4.680621207250763e-05,
+   "n_cells": 14
+  }
+ },
+ "exploratory_soynam_cluster_alignment": {
+  "n_families": 40,
+  "n_clusters": 8,
+  "median_share_of_family_in_modal_cluster": 0.2662008281573499,
+  "max_share_of_family_in_modal_cluster": 0.35,
+  "families_with_90pct_in_one_cluster": 0,
+  "mean_clusters_per_family_ge5pct": 6.325
+ },
+ "derived": {
+  "accuracy_drop_mean_r": 0.15185008225394153,
+  "cov_gain_grp_minus_cv_rand": 0.0464420100738443,
+  "width_increase_pct_grp_vs_cv_rand": 14.425998562391996,
+  "cov_gain_grp_minus_gauss": 0.04654513933187976,
+  "width_increase_pct_grp_vs_gauss": 14.790752013362773,
+  "cov_gain_grp_minus_split": 0.04117102676173379,
+  "width_increase_pct_grp_vs_split": 9.472763201634393,
+  "cov_gain_grp_minus_pev": 0.026344372183913056,
+  "width_increase_pct_grp_vs_pev": 9.855461869931315,
+  "width_increase_pct_rmcp_vs_grp": 2.112752056618006,
+  "cond_gap_ratio_rmcp_over_grp": 1.2020604954528893,
+  "cov_shift_minus_random_cv_rand": -0.04328181841834777,
+  "cov_shift_minus_random_grp": -0.02583976070816507,
+  "robustness_coverage_deviation": {
+   "cv_rand": {
+    "n_scenarios": 19,
+    "min_dev": -0.034959628147939736,
+    "max_dev": 0.07332113717065902,
+    "min_dev_excl_noise": -0.034959628147939736,
+    "max_dev_excl_noise": -0.017984574090782468,
+    "n_below_m02": 14,
+    "n_above_p02": 1,
+    "median_dev": -0.026145575866098114
+   },
+   "grp": {
+    "n_scenarios": 19,
+    "min_dev": -0.0009631719635099234,
+    "max_dev": 0.0778914186240045,
+    "min_dev_excl_noise": -0.0009631719635099234,
+    "max_dev_excl_noise": 0.007774411358595357,
+    "n_below_m02": 0,
+    "n_above_p02": 2,
+    "median_dev": 0.00419026706661485
+   },
+   "grp_norm": {
+    "n_scenarios": 19,
+    "min_dev": 0.00026457866435314337,
+    "max_dev": 0.07742813609130328,
+    "min_dev_excl_noise": 0.00026457866435314337,
+    "max_dev_excl_noise": 0.01403084460508408,
+    "n_below_m02": 0,
+    "n_above_p02": 2,
+    "median_dev": 0.005859987673322631
+   },
+   "grp_mond": {
+    "n_scenarios": 19,
+    "min_dev": 0.003922430365564278,
+    "max_dev": 0.07867196995217707,
+    "min_dev_excl_noise": 0.003922430365564278,
+    "max_dev_excl_noise": 0.021820236792664982,
+    "n_below_m02": 0,
+    "n_above_p02": 3,
+    "median_dev": 0.010279389851983511
+   }
+  },
+  "soynam_pearson_r": {
+   "random_cv": 0.7535987308185561,
+   "families": 0.597014280655316,
+   "genotype_clusters": 0.7481175031386514,
+   "half_split": 0.552377269699388
+  },
+  "efficiency": {
+   "median_rmcp_over_cvrand": 1.02775813505338,
+   "min_rmcp_over_cvrand": 0.948011918456575,
+   "max_rmcp_over_cvrand": 1.2968727211610893,
+   "median_rmcp_over_point": 3.215896824905276,
+   "min_rmcp_over_point": 1.4458002320950125,
+   "max_rmcp_over_point": 5.63575441709895
+  },
+  "rho_median_group_protocol": {
+   "rice": {
+    "test": 0.257959146797657,
+    "cal_group_folds": 0.16103926301002502,
+    "cal_random_folds": 0.24736483056719105
+   },
+   "soynam": {
+    "test": 0.36114108711481097,
+    "cal_group_folds": 0.3446557939052582,
+    "cal_random_folds": 0.41728756641969084
+   },
+   "wheat": {
+    "test": 0.348797944188118,
+    "cal_group_folds": 0.22931620068848133,
+    "cal_random_folds": 0.41931750643998383
+   }
   }
  }
 }

@@ -28,6 +28,7 @@ import subprocess
 import sys
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 from docx import Document
 from docx.enum.section import WD_ORIENT
@@ -85,6 +86,24 @@ def resolve_number(spec: str) -> str:
         if len(hits) != 1:
             raise ValueError(f"stat lookup not unique: {spec} -> {len(hits)} hits")
         v = hits[0][field]
+        out = _fmt(v, f)
+    elif kind == "s":   # aggregate over a family of tests: s:family;agg;field[;name substring]
+        fam, agg, field, *sub = rest.split(";")
+        hits = [h for h in STATS["tests"] if h["family"] == fam and (not sub or sub[0] in h["name"])]
+        vals = np.array([h[field] for h in hits if h.get(field) is not None], dtype=float)
+        vals = vals[~np.isnan(vals)]
+        if len(vals) == 0:
+            raise ValueError(f"aggregate over empty set: {spec}")
+        if agg in ("min", "max", "median", "mean"):
+            v = float(getattr(np, agg)(vals))
+        elif agg == "count":
+            v = int(len(vals))
+        elif agg.startswith("count_lt="):
+            v = int((vals < float(agg.split("=")[1])).sum())
+        elif agg.startswith("count_gt="):
+            v = int((vals > float(agg.split("=")[1])).sum())
+        else:
+            raise ValueError(spec)
         out = _fmt(v, f)
     else:
         raise ValueError(spec)

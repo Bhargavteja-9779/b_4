@@ -137,7 +137,7 @@ def fig_accuracy(PMc, P):
         ax.scatter([], [], c=c, s=16, label=DS_LABEL[ds])
     for mo, mk in MODEL_MRK.items():
         ax.scatter([], [], c="#9c9c9c", marker=mk, s=16, label=MODEL_LABEL[mo])
-    ax.legend(fontsize=8, ncol=2, loc="lower right")
+    ax.legend(fontsize=8, ncol=3, loc="upper center", bbox_to_anchor=(0.5, -0.17), columnspacing=0.8, handletextpad=0.3)
     ax.set_title("Predictive ability falls under group shift")
     _save(fig, P, "fig3_accuracy_shift")
 
@@ -259,8 +259,8 @@ def fig_robustness(SC, proposed, P, LABEL):
     for ax, (col, ttl) in zip(axes, (("cov_dev", "Coverage - nominal"), ("bin_gap_mean", "Conditional gap"), ("width_rel", "Relative width"))):
         for m in keys:
             s = r[r.method == m].set_index("tag").reindex(tags)
-            ax.scatter(s[col].values, range(len(tags)), c=COL[m], marker=MRK[m], s=40 if m == proposed else 26, label=LABEL[m],
-                       edgecolors="white", linewidths=0.3, zorder=5 if m == proposed else 3)
+            ax.scatter(s[col].values, range(len(tags)), c=COL[m], marker=MRK[m], s=40 if m == "grp" else 26, label=LABEL[m],
+                       edgecolors="white", linewidths=0.3, zorder=5 if m == "grp" else 3)
         if col == "cov_dev":
             ax.axvline(0.0, color=INK, lw=1.0, ls="--")
         ax.set_yticks(range(len(tags)))
@@ -268,7 +268,7 @@ def fig_robustness(SC, proposed, P, LABEL):
         ax.invert_yaxis()
         ax.set_title(ttl, fontsize=8)
     h, l = axes[0].get_legend_handles_labels()
-    fig.legend(h, l, loc="lower center", ncol=2, fontsize=8, bbox_to_anchor=(0.5, -0.12), markerscale=1.2)
+    fig.legend(h, l, loc="lower center", ncol=2, fontsize=8, bbox_to_anchor=(0.5, -0.015), markerscale=1.2)
     _save(fig, P, "fig7_robustness")
 
 
@@ -281,7 +281,7 @@ def fig_efficiency(eff, P):
     y = np.arange(len(e))
     fig, ax = plt.subplots(figsize=(7.0, 0.32 * len(e) + 1.2))
     ax.barh(y - 0.2, e.cost_cvrand, height=0.38, color=COL["cv_rand"], label="Cross-conformal (random folds)")
-    ax.barh(y + 0.2, e.cost_rmcp, height=0.38, color=COL["grp_norm"], label="RM-CP (proposed)")
+    ax.barh(y + 0.2, e.cost_rmcp, height=0.38, color=COL["grp_norm"], label="Group cross-conformal / RM-CP (one group cross-fit)")
     ax.set_yticks(y)
     ax.set_yticklabels(e.label, fontsize=8)
     ax.set_xscale("log")
@@ -294,7 +294,7 @@ def fig_efficiency(eff, P):
 
 
 def fig_error(pg, proposed, P, LABEL):
-    meths = [m for m in ("cv_rand", proposed) if m in set(pg.method)]
+    meths = [m for m in ("cv_rand", "grp") if m in set(pg.method)]
     fig, axes = plt.subplots(1, len(meths), figsize=(7.0, 3.0), sharey=True, sharex=True)
     axes = np.atleast_1d(axes)
     for ax, m in zip(axes, meths):
@@ -320,14 +320,15 @@ def fig_selection(sel, P):
     col = {"point": "#8c8c8c", "rmcp_lower": COL["grp_norm"], "mondrian_lower": COL["grp_mond"], "pev_lower": COL["pev"]}
     models = [m for m in ("gblup", "rkhs", "lgbm", "mlp") if m in set(t.model)]
     fig, axes = plt.subplots(1, 2, figsize=(7.0, 2.7))
-    for ax, (v, ttl) in zip(axes, (("mean_z", "Mean standardised phenotype of selected lines"), ("bad_rate", "Share of selected lines below the trait median"))):
+    for ax, (v, ttl) in zip(axes, (("mean_z", "Mean standardised phenotype"), ("bad_rate", "Share below the trait median"))):
         for k, sc in enumerate([s for s in names if s in set(t.scorer)]):
             vals = [t[(t.model == m) & (t.scorer == sc)][v].mean() for m in models]
             ax.bar(np.arange(len(models)) + (k - 1.5) * 0.2, vals, width=0.18, color=col[sc], label=names[sc])
         ax.set_xticks(range(len(models)))
         ax.set_xticklabels([MODEL_LABEL[m] for m in models])
         ax.set_title(ttl, fontsize=8)
-    axes[0].legend(fontsize=8)
+    h, l = axes[0].get_legend_handles_labels()
+    fig.legend(h, l, loc="lower center", ncol=4, fontsize=8, bbox_to_anchor=(0.5, -0.06), columnspacing=1.0, handletextpad=0.4)
     _save(fig, P, "fig10_selection")
 
 
@@ -352,7 +353,8 @@ def fig_rho_matching(tm_like, P):
         ax.invert_yaxis()
         ax.set_xlabel("Relatedness $\\rho$ (median, 10-90% range)")
         ax.set_title("Leave-groups-out" if proto == "group" else "Random CV", fontsize=8)
-    axes[0].legend(fontsize=8, loc="lower right")
+    h, l = axes[0].get_legend_handles_labels()
+    fig.legend(h, l, loc="lower center", ncol=3, fontsize=8, bbox_to_anchor=(0.5, -0.07), columnspacing=1.0, handletextpad=0.4)
     _save(fig, P, "fig11_relatedness_matching")
 
 
@@ -369,7 +371,64 @@ def fig_distributions(df, P):
     _save(fig, P, "figS1_trait_distributions")
 
 
-def make_all(df, SC, PMc, sel, eff, pg, cfg, P, LABEL):
+def fig_relatedness_error(cells, P):
+    """Exploratory: absolute prediction error by relatedness quintile and per-cell rank correlation (group protocol)."""
+    pt = cells.groupby(["dataset", "trait"], as_index=False).mean(numeric_only=True)
+    fig, (a, b) = plt.subplots(1, 2, figsize=(6.9, 2.9), gridspec_kw={"width_ratios": [1.15, 1]})
+    qcols = [f"abs_err_q{j}" for j in range(1, 6)]
+    x = np.arange(1, 6)
+    for k, ds in enumerate(("wheat", "rice", "soynam")):
+        g = pt[pt.dataset == ds]
+        rel = g[qcols].div(g[qcols].mean(axis=1), axis=0).values
+        mu = rel.mean(0)
+        lo, hi = zip(*[_ci(rel[:, j], seed=j) for j in range(5)])
+        off = (k - 1) * 0.12
+        a.errorbar(x + off, mu, yerr=[mu - np.array(lo), np.array(hi) - mu], color=DS_COL[ds], marker="o", ms=4, lw=2, capsize=2,
+                   label=f"{DS_LABEL[ds]} (n={len(g)})")
+    a.axhline(1.0, color=MUTED, lw=0.8, ls="--")
+    a.set_xticks(x)
+    a.set_xticklabels(["1\nleast", "2", "3", "4", "5\nmost"])
+    a.set_xlabel("Relatedness quintile of the candidate")
+    a.set_ylabel("Mean absolute error / cell mean")
+    a.set_title("(a) Error size is flat in relatedness")
+    a.legend(loc="upper center", bbox_to_anchor=(0.5, -0.30), ncol=3, columnspacing=1.0, handletextpad=0.4)
+    rng = np.random.default_rng(0)
+    for k, ds in enumerate(("wheat", "rice", "soynam")):
+        v = pt[pt.dataset == ds]["spearman_rho_abs_err"].values
+        b.scatter(k + rng.uniform(-0.12, 0.12, len(v)), v, s=18, color=DS_COL[ds], edgecolors="white", linewidths=0.4, zorder=3)
+        b.hlines(np.median(v), k - 0.25, k + 0.25, color=INK, lw=2, zorder=4)
+    b.axhline(0, color=MUTED, lw=0.8, ls="--")
+    b.set_xticks(range(3))
+    b.set_xticklabels([DS_LABEL[d] for d in ("wheat", "rice", "soynam")])
+    b.set_ylabel("Spearman r (relatedness, |error|)")
+    b.set_ylim(-0.3, 0.3)
+    b.set_title("(b) Rank correlation per trait cell")
+    fig.tight_layout()
+    _save(fig, P, "fig12_error_vs_relatedness")
+
+
+def fig_severity(sev, P):
+    """Exploratory: coverage deficit of random-fold vs group-fold cross-conformal against the accuracy lost under shift."""
+    fig, ax = plt.subplots(figsize=(3.4, 3.2))
+    for m, lab in (("cv_rand", "Cross-conformal (random)"), ("grp", "Group cross-conformal")):
+        if m not in sev:
+            continue
+        for ds in ("wheat", "rice", "soynam"):
+            s = sev[sev.dataset == ds]
+            ax.scatter(s.delta_r, s[m], s=26, marker=MRK[m], color=COL[m], edgecolors=DS_COL[ds], linewidths=1.0, zorder=3)
+    ax.axhline(0.0, color=INK, lw=0.8, ls="--")
+    ax.set_xlabel("Accuracy lost under shift (Pearson r, random - group)")
+    ax.set_ylabel("Coverage - 0.90")
+    for m, lab in (("cv_rand", "Cross-conformal (random)"), ("grp", "Group cross-conformal")):
+        ax.scatter([], [], s=26, marker=MRK[m], color=COL[m], label=lab)
+    for ds in ("wheat", "rice", "soynam"):
+        ax.scatter([], [], s=26, marker="o", facecolor="white", edgecolors=DS_COL[ds], linewidths=1.2, label=DS_LABEL[ds] + " (outline)")
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.2), ncol=2, columnspacing=0.8, handletextpad=0.3)
+    ax.set_title("Under-coverage tracks the accuracy loss")
+    _save(fig, P, "fig13_severity_vs_undercoverage")
+
+
+def make_all(df, SC, PMc, sel, eff, pg, cfg, P, LABEL, expl=None, sev=None):
     _style()
     proposed = cfg["uq"]["proposed"]
     fig_workflow(P)
@@ -386,6 +445,10 @@ def make_all(df, SC, PMc, sel, eff, pg, cfg, P, LABEL):
     fig_error(pg, proposed, P, LABEL)
     fig_selection(sel, P)
     fig_distributions(df, P)
+    if expl is not None:
+        fig_relatedness_error(expl, P)
+    if sev is not None:
+        fig_severity(sev, P)
     from relcp.utils.paths import get_paths  # noqa: F401
     import glob
     tfiles = sorted(glob.glob(str(P["raw"] / "*__timing.parquet")))

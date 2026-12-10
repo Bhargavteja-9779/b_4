@@ -23,7 +23,7 @@ from relcp.utils.paths import get_paths  # noqa: E402
 LABEL = {
     "gauss": "Gaussian plug-in", "pev": "Model-based PEV", "split": "Split conformal (random)",
     "cv_rand": "Cross-conformal (random)", "rand_norm": "Random cross-fit + scale",
-    "grp": "Group cross-conformal", "grp_norm": "RM-CP (proposed)", "grp_norm_naive": "RM-CP, in-sample scale",
+    "grp": "Group cross-conformal", "grp_norm": "RM-CP (relatedness-scaled)", "grp_norm_naive": "RM-CP, in-sample scale",
     "grp_mond": "Group + Mondrian bins",
 }
 BASELINES = ["gauss", "pev", "split", "cv_rand"]
@@ -312,7 +312,7 @@ def main(mode: str = "full") -> None:
     # ---------------- error analysis ---------------------------------------------------------------------
     main_df = df[(df.tag == "main") & (df.protocol == "group")]
     pf = []
-    for m in ("cv_rand", proposed, "grp_mond", "pev"):
+    for m in ("cv_rand", "grp", proposed, "grp_mond", "pev"):
         if f"lo_{m}" in main_df and main_df[f"lo_{m}"].notna().any():
             d = per_fold_coverage(main_df.dropna(subset=[f"lo_{m}"]), m)
             d["method"] = m
@@ -326,13 +326,13 @@ def main(mode: str = "full") -> None:
     for m in pg.method.unique():
         s = pg[pg.method == m]
         corr[m] = {"spearman_rho_vs_group_coverage": float(spearmanr(s.rho, s.coverage).statistic),
-                   "share_groups_below_0.80": float((s.coverage < 0.80).mean()), "share_groups_below_0.70": float((s.coverage < 0.70).mean()),
+                   "share_groups_below_80": float((s.coverage < 0.80).mean()), "share_groups_below_70": float((s.coverage < 0.70).mean()),
                    "min_group_coverage": float(s.coverage.min())}
     metrics["error_analysis"] = corr
     worst = pg[pg.method == "cv_rand"].sort_values("coverage").head(12)
     md(worst.round(3), P["tables"] / "tableS3_worst_groups_cvrand")
-    worst_p = pg[pg.method == proposed].sort_values("coverage").head(12)
-    md(worst_p.round(3), P["tables"] / "tableS4_worst_groups_proposed")
+    worst_p = pg[pg.method == "grp"].sort_values("coverage").head(12)
+    md(worst_p.round(3), P["tables"] / "tableS4_worst_groups_group_cc")
 
     # group-bootstrap CI of pooled coverage for headline methods (per dataset)
     boot = []
@@ -346,6 +346,22 @@ def main(mode: str = "full") -> None:
             boot.append({"dataset": ds, "method": LABEL[m], "coverage": c, "ci_lo": lo, "ci_hi": hi})
     md(pd.DataFrame(boot), P["tables"] / "tableS5_coverage_group_bootstrap")
 
+    # ---------------- exploratory (post hoc): does error size depend on relatedness? ----------------------------
+    from relcp.evaluation.exploratory import error_vs_relatedness, summarise
+    expl_cells = error_vs_relatedness(df)
+    expl_cells.to_csv(P["results"] / "exploratory_error_vs_relatedness.csv", index=False)
+    expl_tab, expl_json = summarise(expl_cells, SC)
+    md(expl_tab.round(4), P["tables"] / "tableS6_relatedness_error_dependence")
+    metrics["exploratory_relatedness"] = expl_json
+    from relcp.evaluation.exploratory import cluster_alignment, severity_vs_coverage
+    sev_tab, sev_json = severity_vs_coverage(PMc, SC)
+    sev_tab.to_csv(P["results"] / "exploratory_severity_vs_coverage.csv", index=False)
+    metrics["exploratory_severity"] = sev_json
+    try:
+        metrics["exploratory_soynam_cluster_alignment"] = cluster_alignment(cfg)
+    except Exception as e:  # never hide the main results
+        print("cluster alignment skipped:", e)
+
     # ---------------- dataset table + save ------------------------------------------------------------------
     audit_p = P["audit"] / "leakage_audit.json"
     if audit_p.exists():
@@ -357,12 +373,64 @@ def main(mode: str = "full") -> None:
                             "excluded_by_hygiene": (v.get("hygiene") or {}).get("n_excluded", 0)} for k, v in a.items()])
         md(t1, P["tables"] / "table1_datasets")
 
+    # ---------------- derived quantities quoted in the manuscript (so that every number comes from a result file) ----
+    ig = metrics["intervals_group"]
+    ir = metrics["intervals_random_control"]
+    drv = {"accuracy_drop_mean_r": metrics["accuracy"]["mean_r_random"] - metrics["accuracy"]["mean_r_group"]}
+    for ref in ("cv_rand", "gauss", "split", "pev"):
+        if ref in ig and "grp" in ig:
+            drv[f"cov_gain_grp_minus_{ref}"] = ig["grp"]["coverage"] - ig[ref]["coverage"]
+            drv[f"width_increase_pct_grp_vs_{ref}"] = 100 * (ig["grp"]["width_rel"] / ig[ref]["width_rel"] - 1)
+    if "grp" in ig and proposed in ig:
+        drv["width_increase_pct_rmcp_vs_grp"] = 100 * (ig[proposed]["width_rel"] / ig["grp"]["width_rel"] - 1)
+        drv["cond_gap_ratio_rmcp_over_grp"] = ig[proposed]["cond_gap_mean"] / ig["grp"]["cond_gap_mean"]
+    for ref in ("cv_rand", "grp"):
+        if ref in ir and ref in ig:
+            drv[f"cov_shift_minus_random_{ref}"] = ig[ref]["coverage"] - ir[ref]["coverage"]
+    # robustness summaries (coverage minus the scenario's own nominal level)
+    if rob_tags:
+        nominal = lambda tag: 0.95 if tag == "rob_alpha0.05" else (0.80 if tag == "rob_alpha0.2" else 0.90)
+        rs = {}
+        for m in ("cv_rand", "grp", proposed, "grp_mond"):
+            x = rob[(rob.key == m) & rob.scenario.str.startswith("rob_")].copy()
+            if x.empty:
+                continue
+            x["dev"] = x.coverage - x.scenario.map(nominal)
+            xs = x.groupby("scenario").dev.mean()
+            xn = xs[~xs.index.str.contains("noise")]
+            rs[m] = {"n_scenarios": int(len(xs)), "min_dev": float(xs.min()), "max_dev": float(xs.max()),
+                     "min_dev_excl_noise": float(xn.min()), "max_dev_excl_noise": float(xn.max()),
+                     "n_below_m02": int((xs < -0.02).sum()), "n_above_p02": int((xs > 0.02).sum()),
+                     "median_dev": float(xs.median())}
+        drv["robustness_coverage_deviation"] = rs
+    gsub = PMc[(PMc.dataset == "soynam") & PMc.model.isin(cfg["generalization"]["models"]) & PMc.trait.isin(cfg["robustness"]["soynam_traits"])]
+    drv["soynam_pearson_r"] = {"random_cv": float(gsub[(gsub.tag == "main") & (gsub.protocol == "random")].pearson_r.mean()),
+                               "families": float(gsub[(gsub.tag == "main") & (gsub.protocol == "group")].pearson_r.mean()),
+                               "genotype_clusters": float(gsub[gsub.tag == "gen_cluster"].pearson_r.mean()),
+                               "half_split": float(gsub[gsub.tag == "gen_half"].pearson_r.mean())}
+    e = eff[eff.protocol == "group"]
+    drv["efficiency"] = {"median_rmcp_over_cvrand": float(e.rmcp_over_cvrand_x.median()), "min_rmcp_over_cvrand": float(e.rmcp_over_cvrand_x.min()),
+                         "max_rmcp_over_cvrand": float(e.rmcp_over_cvrand_x.max()),
+                         "median_rmcp_over_point": float(e.rmcp_over_point_x.median()), "min_rmcp_over_point": float(e.rmcp_over_point_x.min()),
+                         "max_rmcp_over_point": float(e.rmcp_over_point_x.max())}
+    tmg = tm[(tm.protocol == "group") & (tm.tag == "main")]
+    if "rho_test_q50" in tmg:
+        drv["rho_median_group_protocol"] = {ds: {"test": float(g.rho_test_q50.mean()), "cal_group_folds": float(g.rho_cal_grp_q50.mean()),
+                                                  "cal_random_folds": float(g.rho_cal_rand_q50.mean())}
+                                            for ds, g in tmg.groupby("dataset")}
+    metrics["derived"] = drv
+
     (P["results"] / "metrics.json").write_text(json.dumps(metrics, indent=1, default=float))
     (P["results"] / "statistics.json").write_text(json.dumps(stats_out, indent=1, default=float))
+    allt = pd.DataFrame(stats_out["tests"])
+    allt["ci_lo"] = allt["ci"].apply(lambda c: c[0] if isinstance(c, (list, tuple)) else np.nan)
+    allt["ci_hi"] = allt["ci"].apply(lambda c: c[1] if isinstance(c, (list, tuple)) else np.nan)
+    keep = [c for c in ("family", "name", "alternative", "n_pairs", "n", "median_diff", "median", "ci_lo", "ci_hi", "rank_biserial", "p", "p_holm") if c in allt]
+    md(allt[keep].round(5), P["tables"] / "tableS7_all_tests", floatfmt=".4f")
 
     try:
         from relcp.visualization import figures
-        figures.make_all(df, SC, PMc, sel if not sel.empty else None, eff, pg, cfg, P, LABEL)
+        figures.make_all(df, SC, PMc, sel if not sel.empty else None, eff, pg, cfg, P, LABEL, expl_cells, sev_tab)
     except Exception as e:  # figures must never hide the numeric results
         import traceback
         traceback.print_exc()

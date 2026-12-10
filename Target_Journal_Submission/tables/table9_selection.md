@@ -1,0 +1,20 @@
+| model   | scorer         |   mean_z |   bad_rate |
+|:--------|:---------------|---------:|-----------:|
+| gblup   | cvrand_lower   |    0.592 |      0.242 |
+| gblup   | mondrian_lower |    0.553 |      0.249 |
+| gblup   | pev_lower      |    0.593 |      0.238 |
+| gblup   | point          |    0.592 |      0.242 |
+| gblup   | rmcp_lower     |    0.617 |      0.231 |
+| lgbm    | cvrand_lower   |    0.567 |      0.248 |
+| lgbm    | mondrian_lower |    0.538 |      0.261 |
+| lgbm    | point          |    0.567 |      0.248 |
+| lgbm    | rmcp_lower     |    0.570 |      0.249 |
+| mlp     | cvrand_lower   |    0.539 |      0.267 |
+| mlp     | mondrian_lower |    0.523 |      0.279 |
+| mlp     | point          |    0.539 |      0.267 |
+| mlp     | rmcp_lower     |    0.520 |      0.276 |
+| rkhs    | cvrand_lower   |    0.614 |      0.219 |
+| rkhs    | mondrian_lower |    0.555 |      0.240 |
+| rkhs    | pev_lower      |    0.591 |      0.233 |
+| rkhs    | point          |    0.614 |      0.219 |
+| rkhs    | rmcp_lower     |    0.601 |      0.224 |

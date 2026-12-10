@@ -1,4 +1,6 @@
 /home/user/b_4/Target_Journal_Submission/code/src/relcp/data/loaders.py:131: RuntimeWarning: invalid value encountered in cast
   X = G.values.astype(np.float32)
+/home/user/b_4/Target_Journal_Submission/code/src/relcp/data/loaders.py:131: RuntimeWarning: invalid value encountered in cast
+  X = G.values.astype(np.float32)
 loaded 1,978,260 per-line records from 324 units
 analysis finished -> /home/user/b_4/Target_Journal_Submission/results
