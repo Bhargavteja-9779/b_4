@@ -152,3 +152,33 @@
 2026-12-10 01:02:53,019 main soynam random s2 trait=yield done
 2026-12-10 01:07:31,828 main soynam random s2 trait=protein done
 2026-12-10 01:12:47,094 main soynam random s2 trait=oil done
+2026-12-10 01:17:54,973 main soynam random s2 trait=R8 done
+2026-12-10 01:19:14,020 main soynam random s3 trait=yield done
+2026-12-10 01:20:03,568 main soynam random s3 trait=protein done
+2026-12-10 01:20:54,302 main soynam random s3 trait=oil done
+2026-12-10 01:21:44,507 main soynam random s3 trait=R8 done
+2026-12-10 01:23:02,404 main soynam random s4 trait=yield done
+2026-12-10 01:23:51,175 main soynam random s4 trait=protein done
+2026-12-10 01:24:39,649 main soynam random s4 trait=oil done
+2026-12-10 01:25:28,962 main soynam random s4 trait=R8 done
+2026-12-10 01:25:29,087 stage main finished in 45.7 min
+2026-12-10 01:25:30,496 rob_train0.5 wheat group s0 trait=GY_env1 done
+2026-12-10 01:25:31,207 rob_train0.5 wheat group s0 trait=GY_env2 done
+2026-12-10 01:25:32,062 rob_train0.5 wheat group s0 trait=GY_env4 done
+2026-12-10 01:25:33,123 rob_train0.5 wheat group s0 trait=GY_env5 done
+2026-12-10 01:25:34,956 rob_train0.5 wheat group s1 trait=GY_env1 done
+2026-12-10 01:25:35,951 rob_train0.5 wheat group s1 trait=GY_env2 done
+2026-12-10 01:25:36,554 rob_train0.5 wheat group s1 trait=GY_env4 done
+2026-12-10 01:25:37,411 rob_train0.5 wheat group s1 trait=GY_env5 done
+2026-12-10 01:25:37,461 robustness wheat rob_train0.5 done
+2026-12-10 01:25:38,713 rob_train0.25 wheat group s0 trait=GY_env1 done
+2026-12-10 01:25:38,910 rob_train0.25 wheat group s0 trait=GY_env2 done
+2026-12-10 01:25:39,028 rob_train0.25 wheat group s0 trait=GY_env4 done
+2026-12-10 01:25:39,163 rob_train0.25 wheat group s0 trait=GY_env5 done
+2026-12-10 01:25:40,269 rob_train0.25 wheat group s1 trait=GY_env1 done
+2026-12-10 01:25:40,462 rob_train0.25 wheat group s1 trait=GY_env2 done
+2026-12-10 01:25:40,601 rob_train0.25 wheat group s1 trait=GY_env4 done
+2026-12-10 01:25:40,773 rob_train0.25 wheat group s1 trait=GY_env5 done
+2026-12-10 01:25:40,804 robustness wheat rob_train0.25 done
+2026-12-10 01:25:43,116 rob_markers0.1 wheat group s0 trait=GY_env1 done
+2026-12-10 01:25:44,847 rob_markers0.1 wheat group s0 trait=GY_env2 done
