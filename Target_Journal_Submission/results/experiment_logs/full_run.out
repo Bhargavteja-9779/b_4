@@ -630,3 +630,33 @@
 2026-12-10 02:05:25,509 rob_outer10 soynam group s1 trait=yield done
 2026-12-10 02:09:01,630 rob_outer10 soynam group s1 trait=protein done
 2026-12-10 02:09:01,740 robustness soynam rob_outer10 done
+2026-12-10 02:10:32,508 rob_k1 soynam group s0 trait=yield done
+2026-12-10 02:11:27,241 rob_k1 soynam group s0 trait=protein done
+2026-12-10 02:12:53,822 rob_k1 soynam group s1 trait=yield done
+2026-12-10 02:13:50,887 rob_k1 soynam group s1 trait=protein done
+2026-12-10 02:13:51,009 robustness soynam rob_k1 done
+2026-12-10 02:15:16,935 rob_k5 soynam group s0 trait=yield done
+2026-12-10 02:16:12,102 rob_k5 soynam group s0 trait=protein done
+2026-12-10 02:17:38,609 rob_k5 soynam group s1 trait=yield done
+2026-12-10 02:18:33,565 rob_k5 soynam group s1 trait=protein done
+2026-12-10 02:18:33,678 robustness soynam rob_k5 done
+2026-12-10 02:19:55,407 rob_k25 soynam group s0 trait=yield done
+2026-12-10 02:20:49,356 rob_k25 soynam group s0 trait=protein done
+2026-12-10 02:22:13,772 rob_k25 soynam group s1 trait=yield done
+2026-12-10 02:23:07,880 rob_k25 soynam group s1 trait=protein done
+2026-12-10 02:23:07,996 robustness soynam rob_k25 done
+2026-12-10 02:24:34,787 rob_k100 soynam group s0 trait=yield done
+2026-12-10 02:25:29,635 rob_k100 soynam group s0 trait=protein done
+2026-12-10 02:26:56,029 rob_k100 soynam group s1 trait=yield done
+2026-12-10 02:27:51,712 rob_k100 soynam group s1 trait=protein done
+2026-12-10 02:27:51,848 robustness soynam rob_k100 done
+2026-12-10 02:28:52,812 rob_inner3 soynam group s0 trait=yield done
+2026-12-10 02:29:24,138 rob_inner3 soynam group s0 trait=protein done
+2026-12-10 02:30:26,368 rob_inner3 soynam group s1 trait=yield done
+2026-12-10 02:30:59,168 rob_inner3 soynam group s1 trait=protein done
+2026-12-10 02:30:59,270 robustness soynam rob_inner3 done
+2026-12-10 02:33:31,302 rob_inner10 soynam group s0 trait=yield done
+2026-12-10 02:35:31,699 rob_inner10 soynam group s0 trait=protein done
+2026-12-10 02:38:04,547 rob_inner10 soynam group s1 trait=yield done
+2026-12-10 02:40:03,104 rob_inner10 soynam group s1 trait=protein done
+2026-12-10 02:40:03,230 robustness soynam rob_inner10 done
