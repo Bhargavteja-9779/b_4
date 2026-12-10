@@ -26,6 +26,13 @@ datasets:
     n_clusters: 8
     traits: [grain.yield, grain.number, seed.size, anthesis]
 
+  maize_gg:                          # sensitivity analysis (Amendment A2): same panel, the four published genetic groups
+    maf_min: 0.05
+    miss_max: 0.20
+    n_markers: 10000
+    marker_seed: 0
+    traits: [grain.yield, grain.number, seed.size, anthesis]
+
 uq:
   wcp_n_pc: 10
   wcp_C: 1.0
@@ -34,6 +41,7 @@ uq:
 extension:
   models: [gblup, rkhs]
   seeds: [0, 1, 2, 3, 4]
+  extra_datasets: [maize_gg]
   datasets: [apple, pine, rdp1, maize, wheat, rice, soynam]
   methods: [gauss, pev, split, cv_rand, grp, grp_norm, grp_norm_naive, grp_mond, rand_norm, wcp_rand, wcp_grp, wcp_rho]
   sensitivity:                       # frozen setting is wcp_n_pc 10, wcp_C 1; these are reported next to it, never in its place

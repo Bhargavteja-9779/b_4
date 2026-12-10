@@ -112,3 +112,11 @@ displayed (single replicate, not analysed). Before the full simulation was run t
 replicate of each scenario were then in the range 0.15-0.45, similar to the real panels. No other parameter, scenario, method
 or analysis plan was changed. Everything in E4 above that says 25 lines per group / n = 600 / 300 causal SNPs is superseded by
 this amendment.
+
+## Amendment A2 (before any maize result existed)
+
+The maize panel carries a published classification of its 246 lines into four genetic groups (column `geneticGroup` of the
+phenotype table). This was noticed after the design above was frozen. The primary analysis keeps the Ward clusters (k = 8) of
+E3. The published groups are added as a **sensitivity analysis** (`maize_gg`: same lines, markers, traits, predictors, seeds and
+procedures; groups = the four genetic groups). It is reported separately, is not part of the 13 new cells, and enters none of the
+confirmatory families N, W, S.

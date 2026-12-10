@@ -20,8 +20,8 @@ OUT = SUBMISSION_ROOT / "results" / "extension" / "raw"
 def run(which: str = "main") -> None:
     cfg = load_config("full", EXT)
     e = cfg["extension"]
-    if which == "main":
-        for name in e["datasets"]:
+    if which in ("main", "extra"):
+        for name in (e["datasets"] if which == "main" else e["extra_datasets"]):
             ds = load_dataset(name, cfg)
             log.info("dataset %s: %d lines x %d markers, %d groups", name, ds.n, ds.X.shape[1], len(set(ds.groups)))
             for protocol in ("group", "random"):

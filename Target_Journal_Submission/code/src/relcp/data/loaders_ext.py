@@ -41,8 +41,8 @@ def load_apple(cfg: dict) -> Dataset:
     ids = np.array(ids)[has]
     X = ge.loc[ids].values.astype(np.float32)
     keep, qc = marker_qc(X, cfg["maf_min"], cfg["miss_max"])
-    meta = {"source": "ASRgenomics::apple (apple breeding families, 17 full-sib families, SNP array)", "qc": qc,
-            "trait_note": "phenotypes as provided (site HB, harvest-time fruit traits)",
+    meta = {"source": "ASRgenomics::apple, from Kumar et al. 2015 (247 apple clones from full-sib families, 2,828 SNP)", "qc": qc,
+            "trait_note": "fruit-quality phenotypes as provided, Hawkes Bay site (suffix HB); trait names as in the source file",
             "group_definition": "17 real full-sib families (column Family)"}
     return Dataset("apple", ids, X[:, keep], traits.loc[ids].reset_index(drop=True), np.array([str(f) for f in ph.loc[ids, "Family"]]),
                    "family", meta)
@@ -62,8 +62,8 @@ def load_pine(cfg: dict) -> Dataset:
     keep, qc = marker_qc(X, cfg["maf_min"], cfg["miss_max"])
     traits = ph.loc[ids, cfg["traits"]].astype(float).reset_index(drop=True)
     groups = np.array([f"{m}x{f}" for m, f in zip(ph.loc[ids, "Mother"].astype(str), ph.loc[ids, "Father"].astype(str))])
-    meta = {"source": "ASRgenomics::pine (loblolly pine, Resende et al. 2012 design, 4,853 SNP)", "qc": qc,
-            "trait_note": "DBH_Adj: adjusted diameter at breast height, as provided",
+    meta = {"source": "ASRgenomics::pine, from Resende et al. 2012 (loblolly pine, 4,853 SNP)", "qc": qc,
+            "trait_note": "DBH_Adj: deregressed estimated breeding value for diameter at breast height at age 6 (site Nassau), as provided",
             "group_definition": "71 full-sib families (Mother x Father)"}
     return Dataset("pine", ids, X[:, keep], traits, groups, "family", meta)
 
@@ -115,7 +115,7 @@ def load_rdp1(cfg: dict) -> Dataset:
     return Dataset("rdp1", nsftv.astype(str), X, traits, groups, "subpopulation", meta)
 
 
-def load_maize(cfg: dict) -> Dataset:
+def load_maize(cfg: dict, real_groups: bool = False) -> Dataset:
     import pyreadr
 
     mk = pyreadr.read_r(RAW / "maize" / "dropsMarkers.rda")["dropsMarkers"]
@@ -129,11 +129,21 @@ def load_maize(cfg: dict) -> Dataset:
     traits = pd.DataFrame({t: _two_way_effects(d, t).reindex(ids) for t in cfg["traits"]})
     keep, qc = marker_qc(X, cfg["maf_min"], cfg["miss_max"])
     X = _subsample_markers(X[:, keep], qc, cfg, "maize-markers")
-    groups = cluster_groups(X, cfg["n_clusters"], seed=0)
-    meta = {"source": "statgenGWAS::drops (DROPS maize panel, Millet et al. 2016; 246 lines, 10 field experiments)",
+    if real_groups:   # sensitivity analysis (Amendment A2): the four published genetic groups of the panel
+        gg = ph.drop_duplicates("Variety_ID").set_index("Variety_ID").loc[ids, "geneticGroup"]
+        groups = np.array([str(g) for g in gg])
+    else:
+        groups = cluster_groups(X, cfg["n_clusters"], seed=0)
+    meta = {"source": "statgenGWAS::drops (DROPS maize panel; 246 lines, 10 field experiments, 41,722 SNP)",
             "qc": qc, "trait_note": "line effects from an additive line + experiment backfitting model",
-            "group_definition": f"Ward clusters (k={cfg['n_clusters']}) on top-10 marker PCs"}
-    return Dataset("maize", np.array(ids), X, traits.reset_index(drop=True), groups, "genotype_cluster", meta)
+            "group_definition": ("4 published genetic groups (column geneticGroup)" if real_groups
+                                 else f"Ward clusters (k={cfg['n_clusters']}) on top-10 marker PCs")}
+    return Dataset("maize_gg" if real_groups else "maize", np.array(ids), X, traits.reset_index(drop=True), groups,
+                   "genetic_group" if real_groups else "genotype_cluster", meta)
 
 
-EXT_LOADERS = {"apple": load_apple, "pine": load_pine, "rdp1": load_rdp1, "maize": load_maize}
+def load_maize_gg(cfg: dict) -> Dataset:
+    return load_maize(cfg, real_groups=True)
+
+
+EXT_LOADERS = {"apple": load_apple, "pine": load_pine, "rdp1": load_rdp1, "maize": load_maize, "maize_gg": load_maize_gg}
