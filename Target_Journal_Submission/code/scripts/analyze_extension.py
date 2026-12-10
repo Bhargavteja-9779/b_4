@@ -117,6 +117,17 @@ def main() -> None:
                             "rel_between": v["mean_relationship_between_groups"],
                             "excluded_by_hygiene": (v.get("hygiene") or {}).get("n_excluded", 0)} for k, v in a.items()])
         md(t1, TABLES / "ext_table_datasets")
+    # ---- point accuracy of the new panels (Pearson r within outer folds, averaged) -----------------------------------
+    d0 = df[(df.tag == "ext") & (df.dataset != "maize_gg")]
+    rr = (d0.groupby(["dataset", "trait", "model", "seed", "protocol", "fold"])
+          .apply(lambda g: np.corrcoef(g["y"], g["yhat"])[0, 1] if g["y"].std() > 0 and g["yhat"].std() > 0 else np.nan, include_groups=False)
+          .rename("r").reset_index())
+    rc = rr.groupby(["dataset", "trait", "protocol"], as_index=False).r.mean()
+    acc = rc.groupby(["dataset", "protocol"]).r.mean().unstack()
+    acc["loss"] = acc["random"] - acc["group"]
+    acc = acc.reset_index()
+    md(acc, TABLES / "ext_table_accuracy")
+    metrics["accuracy_by_panel"] = acc.to_dict(orient="records")
     # ---- descriptive table: per panel, group protocol and random protocol --------------------------------------
     rows = []
     for proto in ("group", "random"):
@@ -144,6 +155,21 @@ def main() -> None:
     OVR = pd.DataFrame(rows)
     md(OVR, TABLES / "ext_table_overall")
     metrics["overall"] = OVR.to_dict(orient="records")
+    # compact tables for the manuscript (group protocol)
+    PLAB = {"wheat": "Wheat", "rice": "Rice", "soynam": "SoyNAM", "apple": "Apple", "pine": "Loblolly pine",
+            "rdp1": "Rice diversity panel", "maize": "Maize"}
+    pc = PAN[PAN.protocol == "group"].pivot_table(index="dataset", columns="method", values="coverage")[KEY]
+    pc.insert(0, "n_cells", PAN[(PAN.protocol == "group") & (PAN.method == "grp")].set_index("dataset")["n_cells"])
+    allc = CELL[(CELL.protocol == "group") & CELL.dataset.isin(NEW + OLD)].groupby("method").coverage.mean()
+    pc = pc.reindex(OLD + NEW)
+    pc.insert(0, "panel", [PLAB[d] for d in pc.index])
+    pc.loc["all"] = ["All panels", int(pc["n_cells"].sum())] + [float(allc[m]) for m in KEY]
+    md(pc.reset_index(drop=True), TABLES / "ext_table_panel_coverage")
+    mm = OVR[(OVR.protocol == "group") & (OVR.cells == "all") & OVR.method.isin(KEY)].copy()
+    mm["key"] = mm["method"]
+    mm["method"] = mm["method"].map(LABEL)
+    mm = mm.set_index("key").loc[KEY].reset_index()
+    md(mm, TABLES / "ext_table_ext_main")
 
     # ---- weighted-conformal diagnostics ---------------------------------------------------------------------------
     T = tm[(tm.tag == "ext") & (tm.dataset != "maize_gg")].copy()
@@ -206,13 +232,20 @@ def main() -> None:
         "spearman_all": float(stats.spearmanr(SI["log_R"], SI["deficit_cv_rand"]).statistic),
         "n_cells": int(len(SI)), "slope_original_fit": float(b1), "intercept_original_fit": float(b0),
         "spearman_group_cc_gap_vs_logR_all": float(stats.spearmanr(SI["log_R"], SI["gap_grp"]).statistic),
+        "R_min_new": float(new_si["R"].min()), "R_max_new": float(new_si["R"].max()),
+        "R_min_original": float(old_si["R"].min()), "R_max_original": float(old_si["R"].max()),
+        "deficit_min_new": float(new_si["deficit_cv_rand"].min()), "deficit_max_new": float(new_si["deficit_cv_rand"].max()),
+        "n_R_le_105": int((SI["R"] <= 1.05).sum()), "mean_cov_cv_rand_R_le_105": float(SI.loc[SI["R"] <= 1.05, "cov_cv_rand"].mean()),
+        "n_R_gt_120": int((SI["R"] > 1.20).sum()), "mean_cov_cv_rand_R_gt_120": float(SI.loc[SI["R"] > 1.20, "cov_cv_rand"].mean()),
+        "max_gap_grp_R_gt_120": float(SI.loc[SI["R"] > 1.20, "gap_grp"].abs().max()),
+        "max_cov_cv_rand_R_gt_120": float(SI.loc[SI["R"] > 1.20, "cov_cv_rand"].max()),
         "threshold_rule": None}
     # decision rule (descriptive): use cv_rand when R is small, group CC otherwise
     rule = {}
     for thr in (1.05, 1.10, 1.20):
         use_g = SI["R"] > thr
         cov = np.where(use_g, SI["cov_grp"], SI["cov_cv_rand"])
-        rule[str(thr)] = {"share_group_cc": float(use_g.mean()), "mean_abs_gap": float(np.abs(cov - NOM).mean()),
+        rule[f"thr_{round(thr*100):d}"] = {"share_group_cc": float(use_g.mean()), "mean_abs_gap": float(np.abs(cov - NOM).mean()),
                           "mean_abs_gap_always_group_cc": float(np.abs(SI["cov_grp"] - NOM).mean()),
                           "mean_abs_gap_always_cv_rand": float(np.abs(SI["cov_cv_rand"] - NOM).mean())}
     metrics["shift_index"]["decision_rule"] = rule
@@ -284,6 +317,37 @@ def main() -> None:
                                                     r=("pearson_r", "mean"), R=("shift_index", "mean"), n_rep=("rep", "nunique")).reset_index()
         md(g, TABLES / "ext_table_simulation")
         metrics["simulation"] = g.to_dict(orient="records")
+        SLAB = [("pop_F002", "Subpopulations, F = 0.02"), ("pop_F010", "Subpopulations, F = 0.10"), ("pop_F025", "Subpopulations, F = 0.25"),
+                ("fam_F010", "F2 families"), ("het_corr07", "Group-specific effects, correlation 0.7"),
+                ("het_corr04", "Group-specific effects, correlation 0.4"), ("few_groups", "Only eight groups"),
+                ("novel_F025", "Test groups more diverged"), ("control_random", "Random lines (control)")]
+        pv = g.pivot_table(index="scenario", columns="method", values="coverage")
+        pw = g.pivot_table(index="scenario", columns="method", values="width_rel")
+        ex = g[g.method == "grp"].set_index("scenario")
+        cs = pd.DataFrame({"scenario": [lab for _, lab in SLAB], "r": [ex.loc[k, "r"] for k, _ in SLAB], "R": [ex.loc[k, "R"] for k, _ in SLAB]})
+        for m in KEY:
+            cs[m] = [pv.loc[k, m] for k, _ in SLAB]
+        cs["width_grp"] = [pw.loc[k, "grp"] for k, _ in SLAB]
+        cs["width_wcp_rand"] = [pw.loc[k, "wcp_rand"] for k, _ in SLAB]
+        md(cs, TABLES / "ext_table_sim_compact")
+        exch = [k for k, _ in SLAB if k not in ("novel_F025", "control_random")]
+        gg = g[g.method == "grp"].set_index("scenario")
+        cc = g[g.method == "cv_rand"].set_index("scenario")
+        metrics["simulation_summary"] = {
+            "n_exchangeable_scenarios": len(exch),
+            "grp_cov_min_exch": float(gg.loc[exch, "coverage"].min()), "grp_cov_max_exch": float(gg.loc[exch, "coverage"].max()),
+            "grp_cov_mean_exch": float(gg.loc[exch, "coverage"].mean()),
+            "grp_se_max": float(gg["se"].max()), "cv_rand_cov_min": float(cc["coverage"].min()),
+            "grp_cov_novel": float(gg.loc["novel_F025", "coverage"]), "cv_rand_cov_novel": float(cc.loc["novel_F025", "coverage"]),
+            "grp_cov_control": float(gg.loc["control_random", "coverage"]),
+            "n_rep": int(g["n_rep"].max()),
+            "rmcp_vs_grp_max_abs_diff": float((g[g.method == "grp_norm"].set_index("scenario")["coverage"] - gg["coverage"]).abs().max()),
+            "wcp_rand_cov_min_distinct": float(g[(g.method == "wcp_rand") & ~g.scenario.isin(["pop_F002", "control_random"])]["coverage"].min()),
+            "wcp_rand_cov_max_distinct": float(g[(g.method == "wcp_rand") & ~g.scenario.isin(["pop_F002", "control_random"])]["coverage"].max()),
+            "spearman_R_vs_cv_rand_deficit_scenarios": float(stats.spearmanr(
+                [gg.loc[k, "R"] for k in cc.index], [cc.loc[k, "coverage"] for k in cc.index]).statistic),
+            "spearman_R_vs_cv_rand_coverage_replicates": float(stats.spearmanr(sim[sim.method == "cv_rand"]["shift_index"], sim[sim.method == "cv_rand"]["coverage"]).statistic),
+            "n_replicates": int(len(sim[sim.method == "cv_rand"]))}
         vp = EXT / "simulation_wcp_variants.csv"
         if vp.exists():
             v = pd.read_csv(vp)

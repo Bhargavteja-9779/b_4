@@ -1,0 +1,8 @@
+| key      | protocol   | cells   | method                      |   n_cells |   coverage |   cov_minus_nominal_ci_lo |   cov_minus_nominal_ci_hi |   abs_gap |   width_rel |   iscore_rel |   n_within_0.03 |
+|:---------|:-----------|:--------|:----------------------------|----------:|-----------:|--------------------------:|--------------------------:|----------:|------------:|-------------:|----------------:|
+| cv_rand  | group      | all     | Cross-conformal (random)    |        27 |      0.855 |                    -0.061 |                    -0.029 |     0.049 |       2.673 |        4.046 |              12 |
+| grp      | group      | all     | Group cross-conformal       |        27 |      0.904 |                     0.001 |                     0.007 |     0.006 |       3.049 |        3.931 |              27 |
+| grp_norm | group      | all     | RM-CP (relatedness-scaled)  |        27 |      0.897 |                    -0.011 |                     0.004 |     0.014 |       3.055 |        3.980 |              26 |
+| wcp_rand | group      | all     | Weighted CP (random scores) |        27 |      0.934 |                     0.012 |                     0.053 |     0.058 |       4.632 |        5.290 |               5 |
+| wcp_grp  | group      | all     | Weighted CP (group scores)  |        27 |      0.953 |                     0.040 |                     0.065 |     0.053 |       4.880 |        5.343 |               9 |
+| wcp_rho  | group      | all     | Weighted CP (relatedness)   |        27 |      0.889 |                    -0.023 |                     0.001 |     0.025 |       3.121 |        4.148 |              20 |
