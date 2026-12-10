@@ -27,7 +27,7 @@ paras = [
     "We submit a study of whether prediction intervals for genomic prediction keep their stated coverage when the candidates belong to families or groups "
     "that were not in the training population, which is the usual situation when a programme predicts new crosses. The study uses three public crop panels "
     f"(wheat, rice and the SoyNAM soybean population; {M['n_trait_cells']} trait cells), four predictors (GBLUP, a kernel mixed model, gradient boosting and a neural network), "
-    "nine interval procedures, five predefined seeds, hypotheses and an analysis plan written before the full evaluation, and Holm-adjusted tests.",
+    "nine interval procedures, predefined seeds (five for the kernel models, three for the two slower models), hypotheses and an analysis plan written before the full evaluation, and Holm-adjusted tests.",
     f"The main findings are as follows. Leave-groups-out validation lowered the correlation between predictions and phenotypes by {D['accuracy_drop_mean_r']:.2f} on average, and intervals calibrated with "
     f"random folds under-covered the nominal 90% (random-fold cross-conformal {T3.loc['cv_rand','coverage']:.3f}, split conformal {T3.loc['split','coverage']:.3f}, Gaussian plug-in {T3.loc['gauss','coverage']:.3f}), most clearly "
     "in SoyNAM, which has real families. Calibrating on residuals from cross-fitting over whole groups restored coverage "
