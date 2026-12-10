@@ -220,3 +220,8 @@ def load_dataset(name: str, cfg: dict) -> Dataset:
     cache.parent.mkdir(parents=True, exist_ok=True)
     np.savez_compressed(cache, ids=ds.ids, groups=ds.groups, traits=ds.traits.values, X_shape=np.array(ds.X.shape))
     return ds
+
+
+from relcp.data.loaders_ext import EXT_LOADERS  # noqa: E402  (extension panels; imported last because it needs Dataset)
+
+LOADERS.update(EXT_LOADERS)

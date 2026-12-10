@@ -1,0 +1,56 @@
+# ---------------------------------------------------------------------------------------------------------------
+# Extension study (merged over default.yaml).  Design frozen in supplementary/extension_preregistration.md before any
+# extension result was computed.
+# ---------------------------------------------------------------------------------------------------------------
+datasets:
+  apple:
+    maf_min: 0.05
+    miss_max: 0.20
+    traits: [WT_HB, GRE_HB, FF_HB, CRI_HB]          # first four trait columns in file order
+  pine:
+    maf_min: 0.05
+    miss_max: 0.20
+    traits: [DBH_Adj]
+  rdp1:
+    maf_min: 0.05
+    miss_max: 0.20
+    n_markers: 10000
+    marker_seed: 0
+    min_group: 20
+    traits: [FT_AR, PH, SL, SNP_PAN]                # flowering time (Arkansas), plant height, seed length, seeds per panicle
+  maize:
+    maf_min: 0.05
+    miss_max: 0.20
+    n_markers: 10000
+    marker_seed: 0
+    n_clusters: 8
+    traits: [grain.yield, grain.number, seed.size, anthesis]
+
+uq:
+  wcp_n_pc: 10
+  wcp_C: 1.0
+  wcp_clip: 0.01
+
+extension:
+  models: [gblup, rkhs]
+  seeds: [0, 1, 2, 3, 4]
+  datasets: [apple, pine, rdp1, maize, wheat, rice, soynam]
+  methods: [gauss, pev, split, cv_rand, grp, grp_norm, grp_norm_naive, grp_mond, rand_norm, wcp_rand, wcp_grp, wcp_rho]
+  sensitivity:                       # frozen setting is wcp_n_pc 10, wcp_C 1; these are reported next to it, never in its place
+    datasets: [wheat, rice, soynam]
+    soynam_traits: [yield, protein]
+    models: [gblup]
+    seeds: [0, 1]
+    settings: [{wcp_n_pc: 5, wcp_C: 1.0}, {wcp_n_pc: 20, wcp_C: 1.0}, {wcp_n_pc: 10, wcp_C: 0.1}, {wcp_n_pc: 10, wcp_C: 10.0}]
+    methods: [cv_rand, grp, wcp_rand, wcp_grp, wcp_rho]
+
+simulation:
+  n_snp: 3000
+  n_qtl: 100
+  n_groups: 24
+  group_size: 50
+  n_test_groups: 5
+  h2: 0.5
+  n_rep: 40
+  seed0: 1000
+  methods: [gauss, cv_rand, grp, grp_norm, wcp_rand, wcp_grp, wcp_rho]

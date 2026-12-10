@@ -7,6 +7,7 @@ import numpy as np
 from scipy.stats import norm
 
 from relcp.models import conformal as cp
+from relcp.models import weights as wt
 from relcp.preprocessing.genotype import FoldContext, relatedness
 from relcp.training.crossfit import crossfit, group_folds, random_folds
 from relcp.utils.seed import rng_for
@@ -28,8 +29,8 @@ def run_fold(model, ctx: FoldContext, tr: np.ndarray, te: np.ndarray, y_all: np.
     state = getattr(fitted, "state", None)
     out = {"yhat": yhat, "rho": rho_te}
 
-    need_rand = any(m in methods for m in ("gauss", "cv_rand", "rand_norm"))
-    need_grp = any(m in methods for m in ("grp", "grp_norm", "grp_norm_naive", "grp_mond"))
+    need_rand = any(m in methods for m in ("gauss", "cv_rand", "rand_norm", "wcp_rand", "wcp_rho"))
+    need_grp = any(m in methods for m in ("grp", "grp_norm", "grp_norm_naive", "grp_mond", "wcp_grp"))
     if need_rand:
         t0 = time.perf_counter()
         fr = random_folds(tr, J, rng_for(*key, "rand-inner"))
@@ -50,6 +51,10 @@ def run_fold(model, ctx: FoldContext, tr: np.ndarray, te: np.ndarray, y_all: np.
         if arr is not None:
             for qq, v in zip(q, np.quantile(arr, q)):
                 timing[f"{name}_q{int(qq * 100)}"] = float(v)
+    # shift index (label-free of the candidates): ratio of the group-fold to the random-fold conformal quantile
+    if need_rand and need_grp:
+        q_r, q_g = cp.conformal_quantile(np.abs(e_r), alpha), cp.conformal_quantile(np.abs(e_g), alpha)
+        timing["diag_q_rand"], timing["diag_q_group"] = q_r, q_g
     z = norm.ppf(1 - alpha / 2)
     iv = {}
     t0 = time.perf_counter()
@@ -71,6 +76,25 @@ def run_fold(model, ctx: FoldContext, tr: np.ndarray, te: np.ndarray, y_all: np.
         iv["grp_norm_naive"] = cp.normalized_interval(yhat, rho_te, rho_g, e_g, alpha, uq["min_sigma_frac"], None, uq["normalizer"])
     if "grp_mond" in methods:
         iv["grp_mond"] = cp.mondrian_interval(yhat, rho_te, rho_g, e_g, alpha, uq["mondrian_bins"])
+    if any(m in methods for m in ("wcp_rand", "wcp_grp", "wcp_rho")):
+        wk = ("wcp", hash(tr.tobytes()), hash(te.tobytes()), uq.get("wcp_n_pc", 10), uq.get("wcp_C", 1.0))
+        if wk not in ctx.cache:
+            ctx.cache[wk] = wt.pc_weights(K, tr, te, uq.get("wcp_n_pc", 10), uq.get("wcp_C", 1.0), uq.get("wcp_clip", 0.01))
+        w_full, ess = ctx.cache[wk]
+        timing["diag_ess_pc"] = ess
+        if "wcp_rand" in methods:
+            h, cap = wt.weighted_halfwidth(np.abs(e_r), w_full[idx_r], w_full[te], alpha)
+            iv["wcp_rand"] = (yhat - h, yhat + h)
+            timing["diag_cap_wcp_rand"] = float(cap.mean())
+        if "wcp_grp" in methods:
+            h, cap = wt.weighted_halfwidth(np.abs(e_g), w_full[idx_g], w_full[te], alpha)
+            iv["wcp_grp"] = (yhat - h, yhat + h)
+            timing["diag_cap_wcp_grp"] = float(cap.mean())
+        if "wcp_rho" in methods:
+            wc, wte, ess_r = wt.rho_weights(rho_r, rho_te, uq.get("wcp_C", 1.0), uq.get("wcp_clip", 0.01))
+            h, cap = wt.weighted_halfwidth(np.abs(e_r), wc, wte, alpha)
+            iv["wcp_rho"] = (yhat - h, yhat + h)
+            timing["diag_ess_rho"], timing["diag_cap_wcp_rho"] = ess_r, float(cap.mean())
     timing["intervals"] = time.perf_counter() - t0
     if "split" in methods:
         t0 = time.perf_counter()

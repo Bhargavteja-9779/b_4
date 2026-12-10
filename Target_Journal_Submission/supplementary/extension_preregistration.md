@@ -60,7 +60,7 @@ original results (unweighted procedures must reproduce the stored values).
 
 Purpose: show when group cross-conformal is valid and when it is not, with the truth known.
 
-* Genotypes: 3,000 unlinked biallelic SNPs, 24 groups of 25 lines (n = 600), test = the groups of one leave-groups-out fold
+* Genotypes: 3,000 unlinked biallelic SNPs, 24 groups of 25 lines (see Amendment A1) (n = 600; see Amendment A1: now n = 1,200), test = the groups of one leave-groups-out fold
   (5 randomly chosen groups, the other 19 are training; group labels known). Phenotype: 300 causal SNPs with N(0, 1) effects,
   heritability 0.5, N(0, noise) residuals. Predictor GBLUP; alpha = 0.10; 40 replicates per scenario (seeds 1000-1039).
 * Scenario families (all values fixed now):
@@ -101,3 +101,14 @@ the data; Holm within each family; alpha = 0.05.
 Negative or null results for N1-N3, W, S are reported as such. If a new panel breaks the pattern (for example under-coverage of
 group cross-conformal), it is reported in the main text and the recommendation is narrowed accordingly. Deviations from this
 document will be listed in the manuscript.
+
+## Amendment A1 (before the full simulation was run)
+
+A one-replicate smoke test of the simulation (four scenarios, replicate 0, seed 1000) showed that with 25 lines per group and
+300 causal SNPs the held-out Pearson correlation was about 0.02 in the structured scenarios, i.e. the predictor carried almost
+no signal and the scenario could not say anything about interval validity. The coverage values of that smoke test were also
+displayed (single replicate, not analysed). Before the full simulation was run the design was changed to **50 lines per group
+(n = 1,200) and 100 causal SNPs** (the `few_groups` scenario keeps its 8 groups of 75 lines); the held-out correlations of one
+replicate of each scenario were then in the range 0.15-0.45, similar to the real panels. No other parameter, scenario, method
+or analysis plan was changed. Everything in E4 above that says 25 lines per group / n = 600 / 300 causal SNPs is superseded by
+this amendment.

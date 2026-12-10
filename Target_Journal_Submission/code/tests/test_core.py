@@ -222,3 +222,49 @@ def test_quick_and_full_outputs_are_separated():
     q, f = get_paths("quick"), get_paths("full")
     assert "quick" in str(q["results"]) and "quick" not in str(f["results"])
     assert q["raw"] != f["raw"] and q["figures"] != f["figures"]
+
+
+def test_weighted_quantile_reduces_to_conformal_quantile_with_equal_weights():
+    from relcp.models.weights import weighted_halfwidth
+
+    s = np.random.default_rng(3).exponential(size=99)
+    h, cap = weighted_halfwidth(s, np.ones(99), np.ones(4), 0.1)
+    assert np.allclose(h, cp.conformal_quantile(s, 0.1)) and not cap.any()
+    h2, cap2 = weighted_halfwidth(np.arange(5.0), np.ones(5), np.ones(2), 0.1)  # too few scores -> capped at the max
+    assert cap2.all() and np.allclose(h2, 4.0)
+    h3, cap3 = weighted_halfwidth(s, np.ones(99), np.array([1.0, 80.0]), 0.1)  # huge test weight -> mass at +inf
+    assert (not cap3[0]) and cap3[1]
+
+
+def test_weights_are_label_free_and_near_one_without_shift():
+    from relcp.models.weights import pc_weights
+
+    X, _ = simulate(n=240, p=300, seed=12)
+    ctx = build_fold_context(X, np.arange(240))
+    idx = np.random.default_rng(0).permutation(240)
+    tr, te = np.sort(idx[:180]), np.sort(idx[180:])
+    w, ess = pc_weights(ctx.K, tr, te)
+    assert np.all(np.isfinite(w[tr])) and np.all(np.isfinite(w[te])) and np.isnan(w).sum() == 0
+    assert 0.5 < np.mean(w[tr]) < 2.0 and ess > 0.5 * len(tr)  # exchangeable split: weights close to one
+
+
+def test_weighted_procedures_are_deterministic_and_do_not_see_test_phenotypes():
+    from relcp.training.uq_fold import run_fold
+
+    cfg = load_config("quick")
+    X, y = simulate(n=160, p=300, seed=10)
+    groups = np.array([f"G{i % 8}" for i in range(160)])
+    tr = np.where(~np.isin(groups, ["G0", "G1"]))[0]
+    te = np.where(np.isin(groups, ["G0", "G1"]))[0]
+    ctx = build_fold_context(X, tr)
+    m = KernelMixedModel("linear")
+    meths = ["cv_rand", "grp", "wcp_rand", "wcp_grp", "wcp_rho"]
+    y2 = y.copy()
+    y2[te] = np.random.default_rng(2).normal(size=len(te)) * 40
+    a, ta = run_fold(m, ctx, tr, te, y, groups, cfg, 0, ("t",), meths, 0.1)
+    b, _ = run_fold(m, ctx, tr, te, y2, groups, cfg, 0, ("t",), meths, 0.1)
+    for k in a:
+        assert np.array_equal(a[k], b[k]), k
+    for k in ("wcp_rand", "wcp_grp", "wcp_rho"):
+        assert np.all(a[f"hi_{k}"] >= a[f"lo_{k}"])
+    assert "diag_q_rand" in ta and ta["diag_ess_pc"] > 1

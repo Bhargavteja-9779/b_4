@@ -39,6 +39,9 @@ def run_unit(ds: Dataset, protocol: str, seed: int, model_names: list[str], cfg:
         cfg["uq"]["relatedness_k"] = sc["relatedness_k"]
     if "inner_folds" in sc:
         cfg["uq"]["inner_folds"] = sc["inner_folds"]
+    for k in ("wcp_n_pc", "wcp_C"):
+        if k in sc:
+            cfg["uq"][k] = sc[k]
     alpha = sc.get("alpha", cfg["study"]["alpha"])
     methods = methods or cfg["run"]["methods"]
     traits = traits or list(cfg["datasets"][ds.name]["traits"])
