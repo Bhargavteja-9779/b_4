@@ -673,3 +673,20 @@
 2026-12-10 02:49:41,422 stage robustness finished in 84.2 min
 /home/user/b_4/Target_Journal_Submission/code/src/relcp/data/loaders.py:131: RuntimeWarning: invalid value encountered in cast
   X = G.values.astype(np.float32)
+2026-12-10 02:51:24,564 gen_cluster soynam group s0 trait=yield done
+2026-12-10 02:52:19,160 gen_cluster soynam group s0 trait=protein done
+2026-12-10 02:52:35,297 gen_half soynam group s0 trait=yield done
+2026-12-10 02:52:46,582 gen_half soynam group s0 trait=protein done
+2026-12-10 02:52:46,683 generalization seed 0 done
+2026-12-10 02:54:18,581 gen_cluster soynam group s1 trait=yield done
+2026-12-10 02:55:11,611 gen_cluster soynam group s1 trait=protein done
+2026-12-10 02:55:27,109 gen_half soynam group s1 trait=yield done
+2026-12-10 02:55:37,954 gen_half soynam group s1 trait=protein done
+2026-12-10 02:55:38,049 generalization seed 1 done
+2026-12-10 02:57:08,426 gen_cluster soynam group s2 trait=yield done
+2026-12-10 02:58:00,606 gen_cluster soynam group s2 trait=protein done
+2026-12-10 02:58:16,641 gen_half soynam group s2 trait=yield done
+2026-12-10 02:58:27,873 gen_half soynam group s2 trait=protein done
+2026-12-10 02:58:27,965 generalization seed 2 done
+2026-12-10 02:58:27,965 stage generalization finished in 8.8 min
+2026-12-10 02:58:27,965 all requested stages finished in 138.7 min

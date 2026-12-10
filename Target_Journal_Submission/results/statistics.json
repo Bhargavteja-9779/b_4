@@ -1,0 +1,1433 @@
+{
+ "tests": [
+  {
+   "family": "H1_accuracy_loss_under_shift",
+   "name": "gblup: Pearson r random-CV vs leave-group-out",
+   "rationale": "paired comparison of predictive ability on the same trait cells under the two protocols",
+   "assumptions": "paired differences symmetric about the median under H0; cells treated as exchangeable",
+   "unit": "dataset x trait",
+   "n_pairs": 14,
+   "median_diff": 0.12933309171928356,
+   "mean_diff": 0.1273849347776545,
+   "p": 0.00030517578125,
+   "rank_biserial": 0.9428571428571428,
+   "ci": [
+    0.05342082456357439,
+    0.19157578468479725
+   ],
+   "p_holm": 0.00054931640625,
+   "alternative": "random > group"
+  },
+  {
+   "family": "H1_accuracy_loss_under_shift",
+   "name": "rkhs: Pearson r random-CV vs leave-group-out",
+   "rationale": "paired comparison of predictive ability on the same trait cells under the two protocols",
+   "assumptions": "paired differences symmetric about the median under H0; cells treated as exchangeable",
+   "unit": "dataset x trait",
+   "n_pairs": 14,
+   "median_diff": 0.1469780198295919,
+   "mean_diff": 0.1516447234709309,
+   "p": 0.00018310546875,
+   "rank_biserial": 0.9619047619047619,
+   "ci": [
+    0.07108563428248454,
+    0.21019766871204373
+   ],
+   "p_holm": 0.00054931640625,
+   "alternative": "random > group"
+  },
+  {
+   "family": "H1_accuracy_loss_under_shift",
+   "name": "lgbm: Pearson r random-CV vs leave-group-out",
+   "rationale": "paired comparison of predictive ability on the same trait cells under the two protocols",
+   "assumptions": "paired differences symmetric about the median under H0; cells treated as exchangeable",
+   "unit": "dataset x trait",
+   "n_pairs": 14,
+   "median_diff": 0.14812516931909553,
+   "mean_diff": 0.15890993544995485,
+   "p": 0.00018310546875,
+   "rank_biserial": 0.9619047619047619,
+   "ci": [
+    0.09515583960459734,
+    0.23962217549614123
+   ],
+   "p_holm": 0.00054931640625,
+   "alternative": "random > group"
+  },
+  {
+   "family": "H1_accuracy_loss_under_shift",
+   "name": "mlp: Pearson r random-CV vs leave-group-out",
+   "rationale": "paired comparison of predictive ability on the same trait cells under the two protocols",
+   "assumptions": "paired differences symmetric about the median under H0; cells treated as exchangeable",
+   "unit": "dataset x trait",
+   "n_pairs": 14,
+   "median_diff": 0.1752310455827945,
+   "mean_diff": 0.16946073531722575,
+   "p": 0.0001220703125,
+   "rank_biserial": 0.9809523809523809,
+   "ci": [
+    0.11974275726009848,
+    0.21147472003891216
+   ],
+   "p_holm": 0.00048828125,
+   "alternative": "random > group"
+  },
+  {
+   "family": "H2_baseline_undercoverage_under_shift",
+   "name": "Gaussian plug-in / gblup: coverage < 0.90",
+   "rationale": "one-sided one-sample Wilcoxon on (coverage - 0.90) across trait cells",
+   "assumptions": "symmetric distribution of cell coverage about its median",
+   "unit": "dataset x trait",
+   "n": 14,
+   "p": 0.0006103515625,
+   "median": 0.8761882959894138,
+   "mean": 0.8637561475586192,
+   "p_holm": 0.006103515625,
+   "alternative": "coverage < 0.90"
+  },
+  {
+   "family": "H2_baseline_undercoverage_under_shift",
+   "name": "Gaussian plug-in / rkhs: coverage < 0.90",
+   "rationale": "one-sided one-sample Wilcoxon on (coverage - 0.90) across trait cells",
+   "assumptions": "symmetric distribution of cell coverage about its median",
+   "unit": "dataset x trait",
+   "n": 14,
+   "p": 6.103515625e-05,
+   "median": 0.8701168614357262,
+   "mean": 0.8582300180563334,
+   "p_holm": 0.0008544921875,
+   "alternative": "coverage < 0.90"
+  },
+  {
+   "family": "H2_baseline_undercoverage_under_shift",
+   "name": "Gaussian plug-in / lgbm: coverage < 0.90",
+   "rationale": "one-sided one-sample Wilcoxon on (coverage - 0.90) across trait cells",
+   "assumptions": "symmetric distribution of cell coverage about its median",
+   "unit": "dataset x trait",
+   "n": 14,
+   "p": 6.103515625e-05,
+   "median": 0.8734001112966054,
+   "mean": 0.8566739490389087,
+   "p_holm": 0.0008544921875,
+   "alternative": "coverage < 0.90"
+  },
+  {
+   "family": "H2_baseline_undercoverage_under_shift",
+   "name": "Gaussian plug-in / mlp: coverage < 0.90",
+   "rationale": "one-sided one-sample Wilcoxon on (coverage - 0.90) across trait cells",
+   "assumptions": "symmetric distribution of cell coverage about its median",
+   "unit": "dataset x trait",
+   "n": 14,
+   "p": 6.103515625e-05,
+   "median": 0.8724593013625459,
+   "mean": 0.861377335400923,
+   "p_holm": 0.0008544921875,
+   "alternative": "coverage < 0.90"
+  },
+  {
+   "family": "H2_baseline_undercoverage_under_shift",
+   "name": "Model-based PEV / gblup: coverage < 0.90",
+   "rationale": "one-sided one-sample Wilcoxon on (coverage - 0.90) across trait cells",
+   "assumptions": "symmetric distribution of cell coverage about its median",
+   "unit": "dataset x trait",
+   "n": 14,
+   "p": 0.01763916015625,
+   "median": 0.88755115828499,
+   "mean": 0.8755777013202289,
+   "p_holm": 0.0352783203125,
+   "alternative": "coverage < 0.90"
+  },
+  {
+   "family": "H2_baseline_undercoverage_under_shift",
+   "name": "Model-based PEV / rkhs: coverage < 0.90",
+   "rationale": "one-sided one-sample Wilcoxon on (coverage - 0.90) across trait cells",
+   "assumptions": "symmetric distribution of cell coverage about its median",
+   "unit": "dataset x trait",
+   "n": 14,
+   "p": 0.11039257366506416,
+   "median": 0.8980798543838392,
+   "mean": 0.8848425580030962,
+   "p_holm": 0.11039257366506416,
+   "alternative": "coverage < 0.90"
+  },
+  {
+   "family": "H2_baseline_undercoverage_under_shift",
+   "name": "Split conformal (random) / gblup: coverage < 0.90",
+   "rationale": "one-sided one-sample Wilcoxon on (coverage - 0.90) across trait cells",
+   "assumptions": "symmetric distribution of cell coverage about its median",
+   "unit": "dataset x trait",
+   "n": 14,
+   "p": 0.0101318359375,
+   "median": 0.8781961016409736,
+   "mean": 0.8680656115694545,
+   "p_holm": 0.0322265625,
+   "alternative": "coverage < 0.90"
+  },
+  {
+   "family": "H2_baseline_undercoverage_under_shift",
+   "name": "Split conformal (random) / rkhs: coverage < 0.90",
+   "rationale": "one-sided one-sample Wilcoxon on (coverage - 0.90) across trait cells",
+   "assumptions": "symmetric distribution of cell coverage about its median",
+   "unit": "dataset x trait",
+   "n": 14,
+   "p": 0.0067138671875,
+   "median": 0.8807025086403761,
+   "mean": 0.8653264727815788,
+   "p_holm": 0.0322265625,
+   "alternative": "coverage < 0.90"
+  },
+  {
+   "family": "H2_baseline_undercoverage_under_shift",
+   "name": "Split conformal (random) / lgbm: coverage < 0.90",
+   "rationale": "one-sided one-sample Wilcoxon on (coverage - 0.90) across trait cells",
+   "assumptions": "symmetric distribution of cell coverage about its median",
+   "unit": "dataset x trait",
+   "n": 14,
+   "p": 0.005484248282112365,
+   "median": 0.8746880251924891,
+   "mean": 0.8625878091799415,
+   "p_holm": 0.0322265625,
+   "alternative": "coverage < 0.90"
+  },
+  {
+   "family": "H2_baseline_undercoverage_under_shift",
+   "name": "Split conformal (random) / mlp: coverage < 0.90",
+   "rationale": "one-sided one-sample Wilcoxon on (coverage - 0.90) across trait cells",
+   "assumptions": "symmetric distribution of cell coverage about its median",
+   "unit": "dataset x trait",
+   "n": 14,
+   "p": 0.00152587890625,
+   "median": 0.8830417846168735,
+   "mean": 0.8655540068043932,
+   "p_holm": 0.01220703125,
+   "alternative": "coverage < 0.90"
+  },
+  {
+   "family": "H2_baseline_undercoverage_under_shift",
+   "name": "Cross-conformal (random) / gblup: coverage < 0.90",
+   "rationale": "one-sided one-sample Wilcoxon on (coverage - 0.90) across trait cells",
+   "assumptions": "symmetric distribution of cell coverage about its median",
+   "unit": "dataset x trait",
+   "n": 14,
+   "p": 0.00537109375,
+   "median": 0.8725127162885746,
+   "mean": 0.8655326556238366,
+   "p_holm": 0.0322265625,
+   "alternative": "coverage < 0.90"
+  },
+  {
+   "family": "H2_baseline_undercoverage_under_shift",
+   "name": "Cross-conformal (random) / rkhs: coverage < 0.90",
+   "rationale": "one-sided one-sample Wilcoxon on (coverage - 0.90) across trait cells",
+   "assumptions": "symmetric distribution of cell coverage about its median",
+   "unit": "dataset x trait",
+   "n": 14,
+   "p": 0.00201416015625,
+   "median": 0.8680079954885791,
+   "mean": 0.8595448133571144,
+   "p_holm": 0.01409912109375,
+   "alternative": "coverage < 0.90"
+  },
+  {
+   "family": "H2_baseline_undercoverage_under_shift",
+   "name": "Cross-conformal (random) / lgbm: coverage < 0.90",
+   "rationale": "one-sided one-sample Wilcoxon on (coverage - 0.90) across trait cells",
+   "assumptions": "symmetric distribution of cell coverage about its median",
+   "unit": "dataset x trait",
+   "n": 14,
+   "p": 0.000941148348803616,
+   "median": 0.866061607696216,
+   "mean": 0.8547877811309486,
+   "p_holm": 0.008470335139232545,
+   "alternative": "coverage < 0.90"
+  },
+  {
+   "family": "H2_baseline_undercoverage_under_shift",
+   "name": "Cross-conformal (random) / mlp: coverage < 0.90",
+   "rationale": "one-sided one-sample Wilcoxon on (coverage - 0.90) across trait cells",
+   "assumptions": "symmetric distribution of cell coverage about its median",
+   "unit": "dataset x trait",
+   "n": 14,
+   "p": 0.00030517578125,
+   "median": 0.8707889217071187,
+   "mean": 0.8605847169750264,
+   "p_holm": 0.00335693359375,
+   "alternative": "coverage < 0.90"
+  },
+  {
+   "family": "H3_marginal_validity",
+   "name": "RM-CP vs Gaussian plug-in / gblup: |coverage - 0.90|",
+   "rationale": "paired Wilcoxon signed-rank on |coverage - 0.90| across trait cells (proposed - comparator)",
+   "assumptions": "symmetric paired differences; cells exchangeable",
+   "unit": "dataset x trait",
+   "n_pairs": 14,
+   "median_diff": -0.006020066889632136,
+   "mean_diff": -0.018839380134596368,
+   "p": 0.1082763671875,
+   "rank_biserial": -0.3904761904761905,
+   "ci": [
+    -0.054140343434749716,
+    0.007299270072992692
+   ],
+   "p_holm": 0.608642578125,
+   "alternative": "less"
+  },
+  {
+   "family": "H3_marginal_validity",
+   "name": "RM-CP vs Gaussian plug-in / rkhs: |coverage - 0.90|",
+   "rationale": "paired Wilcoxon signed-rank on |coverage - 0.90| across trait cells (proposed - comparator)",
+   "assumptions": "symmetric paired differences; cells exchangeable",
+   "unit": "dataset x trait",
+   "n_pairs": 14,
+   "median_diff": -0.019699499165275525,
+   "mean_diff": -0.025794738993091038,
+   "p": 0.02093505859375,
+   "rank_biserial": -0.6190476190476191,
+   "ci": [
+    -0.05990152749410155,
+    -0.006688963210702448
+   ],
+   "p_holm": 0.2093505859375,
+   "alternative": "less"
+  },
+  {
+   "family": "H3_marginal_validity",
+   "name": "RM-CP vs Gaussian plug-in / lgbm: |coverage - 0.90|",
+   "rationale": "paired Wilcoxon signed-rank on |coverage - 0.90| across trait cells (proposed - comparator)",
+   "assumptions": "symmetric paired differences; cells exchangeable",
+   "unit": "dataset x trait",
+   "n_pairs": 14,
+   "median_diff": -0.020645520311630583,
+   "mean_diff": -0.03258318589102031,
+   "p": 0.00830078125,
+   "rank_biserial": -0.7142857142857143,
+   "ci": [
+    -0.06685529998783007,
+    -0.003163017031630355
+   ],
+   "p_holm": 0.10791015625,
+   "alternative": "less"
+  },
+  {
+   "family": "H3_marginal_validity",
+   "name": "RM-CP vs Gaussian plug-in / mlp: |coverage - 0.90|",
+   "rationale": "paired Wilcoxon signed-rank on |coverage - 0.90| across trait cells (proposed - comparator)",
+   "assumptions": "symmetric paired differences; cells exchangeable",
+   "unit": "dataset x trait",
+   "n_pairs": 14,
+   "median_diff": -0.019715877261061387,
+   "mean_diff": -0.020053514878809093,
+   "p": 0.067626953125,
+   "rank_biserial": -0.4666666666666667,
+   "ci": [
+    -0.054594134112206594,
+    0.007785888077858738
+   ],
+   "p_holm": 0.608642578125,
+   "alternative": "less"
+  },
+  {
+   "family": "H3_marginal_validity",
+   "name": "RM-CP vs Model-based PEV / gblup: |coverage - 0.90|",
+   "rationale": "paired Wilcoxon signed-rank on |coverage - 0.90| across trait cells (proposed - comparator)",
+   "assumptions": "symmetric paired differences; cells exchangeable",
+   "unit": "dataset x trait",
+   "n_pairs": 14,
+   "median_diff": 0.0009988777282091688,
+   "mean_diff": -0.012205085955676145,
+   "p": 0.27081298828125,
+   "rank_biserial": -0.2,
+   "ci": [
+    -0.0408925427007773,
+    0.013924964126386049
+   ],
+   "p_holm": 0.608642578125,
+   "alternative": "less"
+  },
+  {
+   "family": "H3_marginal_validity",
+   "name": "RM-CP vs Model-based PEV / rkhs: |coverage - 0.90|",
+   "rationale": "paired Wilcoxon signed-rank on |coverage - 0.90| across trait cells (proposed - comparator)",
+   "assumptions": "symmetric paired differences; cells exchangeable",
+   "unit": "dataset x trait",
+   "n_pairs": 14,
+   "median_diff": 0.0018248175182482562,
+   "mean_diff": -0.00913734002185697,
+   "p": 0.2762466680008031,
+   "rank_biserial": -0.18681318681318682,
+   "ci": [
+    -0.028696604600219056,
+    0.010033444816053727
+   ],
+   "p_holm": 0.608642578125,
+   "alternative": "less"
+  },
+  {
+   "family": "H3_marginal_validity",
+   "name": "RM-CP vs Split conformal (random) / gblup: |coverage - 0.90|",
+   "rationale": "paired Wilcoxon signed-rank on |coverage - 0.90| across trait cells (proposed - comparator)",
+   "assumptions": "symmetric paired differences; cells exchangeable",
+   "unit": "dataset x trait",
+   "n_pairs": 14,
+   "median_diff": -0.002001663865640102,
+   "mean_diff": -0.01837066439484866,
+   "p": 0.19549560546875,
+   "rank_biserial": -0.2761904761904762,
+   "ci": [
+    -0.05730193501277847,
+    0.01602671118530896
+   ],
+   "p_holm": 0.608642578125,
+   "alternative": "less"
+  },
+  {
+   "family": "H3_marginal_validity",
+   "name": "RM-CP vs Split conformal (random) / rkhs: |coverage - 0.90|",
+   "rationale": "paired Wilcoxon signed-rank on |coverage - 0.90| across trait cells (proposed - comparator)",
+   "assumptions": "symmetric paired differences; cells exchangeable",
+   "unit": "dataset x trait",
+   "n_pairs": 14,
+   "median_diff": -0.006345581543374945,
+   "mean_diff": -0.022595529517042672,
+   "p": 0.0863037109375,
+   "rank_biserial": -0.42857142857142855,
+   "ci": [
+    -0.06502373128879163,
+    0.004379562043795526
+   ],
+   "p_holm": 0.608642578125,
+   "alternative": "less"
+  },
+  {
+   "family": "H3_marginal_validity",
+   "name": "RM-CP vs Split conformal (random) / lgbm: |coverage - 0.90|",
+   "rationale": "paired Wilcoxon signed-rank on |coverage - 0.90| across trait cells (proposed - comparator)",
+   "assumptions": "symmetric paired differences; cells exchangeable",
+   "unit": "dataset x trait",
+   "n_pairs": 14,
+   "median_diff": -0.018976071229827585,
+   "mean_diff": -0.03317891686763948,
+   "p": 0.0147705078125,
+   "rank_biserial": -0.6571428571428571,
+   "ci": [
+    -0.07430935864670785,
+    0.002068126520681224
+   ],
+   "p_holm": 0.1624755859375,
+   "alternative": "less"
+  },
+  {
+   "family": "H3_marginal_validity",
+   "name": "RM-CP vs Split conformal (random) / mlp: |coverage - 0.90|",
+   "rationale": "paired Wilcoxon signed-rank on |coverage - 0.90| across trait cells (proposed - comparator)",
+   "assumptions": "symmetric paired differences; cells exchangeable",
+   "unit": "dataset x trait",
+   "n_pairs": 14,
+   "median_diff": -0.007126705043522974,
+   "mean_diff": -0.018310863491078935,
+   "p": 0.1337890625,
+   "rank_biserial": -0.3523809523809524,
+   "ci": [
+    -0.057119386637459024,
+    0.017274939172749415
+   ],
+   "p_holm": 0.608642578125,
+   "alternative": "less"
+  },
+  {
+   "family": "H3_marginal_validity",
+   "name": "RM-CP vs Cross-conformal (random) / gblup: |coverage - 0.90|",
+   "rationale": "paired Wilcoxon signed-rank on |coverage - 0.90| across trait cells (proposed - comparator)",
+   "assumptions": "symmetric paired differences; cells exchangeable",
+   "unit": "dataset x trait",
+   "n_pairs": 14,
+   "median_diff": -0.009691738181249687,
+   "mean_diff": -0.023371352544790287,
+   "p": 0.067626953125,
+   "rank_biserial": -0.4666666666666667,
+   "ci": [
+    -0.058724959025660994,
+    0.009283111755602369
+   ],
+   "p_holm": 0.608642578125,
+   "alternative": "less"
+  },
+  {
+   "family": "H3_marginal_validity",
+   "name": "RM-CP vs Cross-conformal (random) / rkhs: |coverage - 0.90|",
+   "rationale": "paired Wilcoxon signed-rank on |coverage - 0.90| across trait cells (proposed - comparator)",
+   "assumptions": "symmetric paired differences; cells exchangeable",
+   "unit": "dataset x trait",
+   "n_pairs": 14,
+   "median_diff": -0.020592715352838575,
+   "mean_diff": -0.029902258603676297,
+   "p": 0.0101318359375,
+   "rank_biserial": -0.6952380952380952,
+   "ci": [
+    -0.06573838227397383,
+    -0.007345575959933237
+   ],
+   "p_holm": 0.12158203125,
+   "alternative": "less"
+  },
+  {
+   "family": "H3_marginal_validity",
+   "name": "RM-CP vs Cross-conformal (random) / lgbm: |coverage - 0.90|",
+   "rationale": "paired Wilcoxon signed-rank on |coverage - 0.90| across trait cells (proposed - comparator)",
+   "assumptions": "symmetric paired differences; cells exchangeable",
+   "unit": "dataset x trait",
+   "n_pairs": 14,
+   "median_diff": -0.02760155815247639,
+   "mean_diff": -0.03592920781357894,
+   "p": 0.0067138671875,
+   "rank_biserial": -0.7333333333333333,
+   "ci": [
+    -0.07414855963541522,
+    -0.003163017031630355
+   ],
+   "p_holm": 0.093994140625,
+   "alternative": "less"
+  },
+  {
+   "family": "H3_marginal_validity",
+   "name": "RM-CP vs Cross-conformal (random) / mlp: |coverage - 0.90|",
+   "rationale": "paired Wilcoxon signed-rank on |coverage - 0.90| across trait cells (proposed - comparator)",
+   "assumptions": "symmetric paired differences; cells exchangeable",
+   "unit": "dataset x trait",
+   "n_pairs": 14,
+   "median_diff": -0.021108015402854563,
+   "mean_diff": -0.021958403030114076,
+   "p": 0.067626953125,
+   "rank_biserial": -0.4666666666666667,
+   "ci": [
+    -0.0599264463123908,
+    0.0048661800486619056
+   ],
+   "p_holm": 0.608642578125,
+   "alternative": "less"
+  },
+  {
+   "family": "H4_conditional_validity",
+   "name": "RM-CP vs Gaussian plug-in / gblup: mean |coverage - 0.90| over relatedness quintiles",
+   "rationale": "paired Wilcoxon signed-rank on mean |coverage - 0.90| over relatedness quintiles across trait cells (proposed - comparator)",
+   "assumptions": "symmetric paired differences; cells exchangeable",
+   "unit": "dataset x trait",
+   "n_pairs": 14,
+   "median_diff": -0.007703703703703707,
+   "mean_diff": -0.01877555558881,
+   "p": 0.0594482421875,
+   "rank_biserial": -0.4857142857142857,
+   "ci": [
+    -0.047239942672399456,
+    0.0043898305084745445
+   ],
+   "p_holm": 0.356689453125,
+   "alternative": "less"
+  },
+  {
+   "family": "H4_conditional_validity",
+   "name": "RM-CP vs Gaussian plug-in / rkhs: mean |coverage - 0.90| over relatedness quintiles",
+   "rationale": "paired Wilcoxon signed-rank on mean |coverage - 0.90| over relatedness quintiles across trait cells (proposed - comparator)",
+   "assumptions": "symmetric paired differences; cells exchangeable",
+   "unit": "dataset x trait",
+   "n_pairs": 14,
+   "median_diff": -0.013352941176470609,
+   "mean_diff": -0.02447543194071387,
+   "p": 0.0067138671875,
+   "rank_biserial": -0.7333333333333333,
+   "ci": [
+    -0.0514565826330532,
+    -0.010047619047619104
+   ],
+   "p_holm": 0.0738525390625,
+   "alternative": "less"
+  },
+  {
+   "family": "H4_conditional_validity",
+   "name": "RM-CP vs Gaussian plug-in / lgbm: mean |coverage - 0.90| over relatedness quintiles",
+   "rationale": "paired Wilcoxon signed-rank on mean |coverage - 0.90| over relatedness quintiles across trait cells (proposed - comparator)",
+   "assumptions": "symmetric paired differences; cells exchangeable",
+   "unit": "dataset x trait",
+   "n_pairs": 14,
+   "median_diff": -0.01144024276377221,
+   "mean_diff": -0.028905399454497823,
+   "p": 0.00115966796875,
+   "rank_biserial": -0.8666666666666667,
+   "ci": [
+    -0.05894010598940112,
+    -0.0014124293785310812
+   ],
+   "p_holm": 0.01507568359375,
+   "alternative": "less"
+  },
+  {
+   "family": "H4_conditional_validity",
+   "name": "RM-CP vs Gaussian plug-in / mlp: mean |coverage - 0.90| over relatedness quintiles",
+   "rationale": "paired Wilcoxon signed-rank on mean |coverage - 0.90| over relatedness quintiles across trait cells (proposed - comparator)",
+   "assumptions": "symmetric paired differences; cells exchangeable",
+   "unit": "dataset x trait",
+   "n_pairs": 14,
+   "median_diff": -0.006298111837327574,
+   "mean_diff": -0.018909453729322855,
+   "p": 0.0765380859375,
+   "rank_biserial": -0.44761904761904764,
+   "ci": [
+    -0.04638566698885671,
+    0.006105499438832783
+   ],
+   "p_holm": 0.356689453125,
+   "alternative": "less"
+  },
+  {
+   "family": "H4_conditional_validity",
+   "name": "RM-CP vs Model-based PEV / gblup: mean |coverage - 0.90| over relatedness quintiles",
+   "rationale": "paired Wilcoxon signed-rank on mean |coverage - 0.90| over relatedness quintiles across trait cells (proposed - comparator)",
+   "assumptions": "symmetric paired differences; cells exchangeable",
+   "unit": "dataset x trait",
+   "n_pairs": 14,
+   "median_diff": -0.0034565998972778574,
+   "mean_diff": -0.01207877863138875,
+   "p": 0.1082763671875,
+   "rank_biserial": -0.3904761904761905,
+   "ci": [
+    -0.03710364145658264,
+    0.0032768361581920966
+   ],
+   "p_holm": 0.356689453125,
+   "alternative": "less"
+  },
+  {
+   "family": "H4_conditional_validity",
+   "name": "RM-CP vs Model-based PEV / rkhs: mean |coverage - 0.90| over relatedness quintiles",
+   "rationale": "paired Wilcoxon signed-rank on mean |coverage - 0.90| over relatedness quintiles across trait cells (proposed - comparator)",
+   "assumptions": "symmetric paired differences; cells exchangeable",
+   "unit": "dataset x trait",
+   "n_pairs": 14,
+   "median_diff": -0.006846430405752401,
+   "mean_diff": -0.010995244869634333,
+   "p": 0.0594482421875,
+   "rank_biserial": -0.4857142857142857,
+   "ci": [
+    -0.028564276905642824,
+    0.0011582633053221266
+   ],
+   "p_holm": 0.356689453125,
+   "alternative": "less"
+  },
+  {
+   "family": "H4_conditional_validity",
+   "name": "RM-CP vs Split conformal (random) / gblup: mean |coverage - 0.90| over relatedness quintiles",
+   "rationale": "paired Wilcoxon signed-rank on mean |coverage - 0.90| over relatedness quintiles across trait cells (proposed - comparator)",
+   "assumptions": "symmetric paired differences; cells exchangeable",
+   "unit": "dataset x trait",
+   "n_pairs": 14,
+   "median_diff": -0.0038249158249158196,
+   "mean_diff": -0.020757956199352355,
+   "p": 0.03924560546875,
+   "rank_biserial": -0.5428571428571428,
+   "ci": [
+    -0.04554127920541282,
+    0.0013731733371313327
+   ],
+   "p_holm": 0.31396484375,
+   "alternative": "less"
+  },
+  {
+   "family": "H4_conditional_validity",
+   "name": "RM-CP vs Split conformal (random) / rkhs: mean |coverage - 0.90| over relatedness quintiles",
+   "rationale": "paired Wilcoxon signed-rank on mean |coverage - 0.90| over relatedness quintiles across trait cells (proposed - comparator)",
+   "assumptions": "symmetric paired differences; cells exchangeable",
+   "unit": "dataset x trait",
+   "n_pairs": 14,
+   "median_diff": -0.014381099126861863,
+   "mean_diff": -0.0241928781932207,
+   "p": 0.02093505859375,
+   "rank_biserial": -0.6190476190476191,
+   "ci": [
+    -0.05452334766523352,
+    0.001861629397521743
+   ],
+   "p_holm": 0.18841552734375,
+   "alternative": "less"
+  },
+  {
+   "family": "H4_conditional_validity",
+   "name": "RM-CP vs Split conformal (random) / lgbm: mean |coverage - 0.90| over relatedness quintiles",
+   "rationale": "paired Wilcoxon signed-rank on mean |coverage - 0.90| over relatedness quintiles across trait cells (proposed - comparator)",
+   "assumptions": "symmetric paired differences; cells exchangeable",
+   "unit": "dataset x trait",
+   "n_pairs": 14,
+   "median_diff": -0.013776136717313201,
+   "mean_diff": -0.03381149264445211,
+   "p": 0.00018310546875,
+   "rank_biserial": -0.9619047619047619,
+   "ci": [
+    -0.07372707173727075,
+    -0.010301318267419996
+   ],
+   "p_holm": 0.0025634765625,
+   "alternative": "less"
+  },
+  {
+   "family": "H4_conditional_validity",
+   "name": "RM-CP vs Split conformal (random) / mlp: mean |coverage - 0.90| over relatedness quintiles",
+   "rationale": "paired Wilcoxon signed-rank on mean |coverage - 0.90| over relatedness quintiles across trait cells (proposed - comparator)",
+   "assumptions": "symmetric paired differences; cells exchangeable",
+   "unit": "dataset x trait",
+   "n_pairs": 14,
+   "median_diff": 0.0014417282064340484,
+   "mean_diff": -0.018362974660667136,
+   "p": 0.25079345703125,
+   "rank_biserial": -0.21904761904761905,
+   "ci": [
+    -0.04887272383872728,
+    0.012345679012345664
+   ],
+   "p_holm": 0.356689453125,
+   "alternative": "less"
+  },
+  {
+   "family": "H4_conditional_validity",
+   "name": "RM-CP vs Cross-conformal (random) / gblup: mean |coverage - 0.90| over relatedness quintiles",
+   "rationale": "paired Wilcoxon signed-rank on mean |coverage - 0.90| over relatedness quintiles across trait cells (proposed - comparator)",
+   "assumptions": "symmetric paired differences; cells exchangeable",
+   "unit": "dataset x trait",
+   "n_pairs": 14,
+   "median_diff": -0.0053157564344005325,
+   "mean_diff": -0.020750622063656497,
+   "p": 0.0452880859375,
+   "rank_biserial": -0.5238095238095238,
+   "ci": [
+    -0.05344658867446592,
+    0.0013446327683615533
+   ],
+   "p_holm": 0.3170166015625,
+   "alternative": "less"
+  },
+  {
+   "family": "H4_conditional_validity",
+   "name": "RM-CP vs Cross-conformal (random) / rkhs: mean |coverage - 0.90| over relatedness quintiles",
+   "rationale": "paired Wilcoxon signed-rank on mean |coverage - 0.90| over relatedness quintiles across trait cells (proposed - comparator)",
+   "assumptions": "symmetric paired differences; cells exchangeable",
+   "unit": "dataset x trait",
+   "n_pairs": 14,
+   "median_diff": -0.017489185641728053,
+   "mean_diff": -0.025012007428060555,
+   "p": 0.01763916015625,
+   "rank_biserial": -0.638095238095238,
+   "ci": [
+    -0.05545658263305322,
+    -0.0010588235294117752
+   ],
+   "p_holm": 0.1763916015625,
+   "alternative": "less"
+  },
+  {
+   "family": "H4_conditional_validity",
+   "name": "RM-CP vs Cross-conformal (random) / lgbm: mean |coverage - 0.90| over relatedness quintiles",
+   "rationale": "paired Wilcoxon signed-rank on mean |coverage - 0.90| over relatedness quintiles across trait cells (proposed - comparator)",
+   "assumptions": "symmetric paired differences; cells exchangeable",
+   "unit": "dataset x trait",
+   "n_pairs": 14,
+   "median_diff": -0.013795518207282934,
+   "mean_diff": -0.031537603597916526,
+   "p": 0.00537109375,
+   "rank_biserial": -0.7523809523809524,
+   "ci": [
+    -0.06758063082580634,
+    -0.0012570145903479622
+   ],
+   "p_holm": 0.064453125,
+   "alternative": "less"
+  },
+  {
+   "family": "H4_conditional_validity",
+   "name": "RM-CP vs Cross-conformal (random) / mlp: mean |coverage - 0.90| over relatedness quintiles",
+   "rationale": "paired Wilcoxon signed-rank on mean |coverage - 0.90| over relatedness quintiles across trait cells (proposed - comparator)",
+   "assumptions": "symmetric paired differences; cells exchangeable",
+   "unit": "dataset x trait",
+   "n_pairs": 14,
+   "median_diff": -0.006230158730158765,
+   "mean_diff": -0.020296833458167164,
+   "p": 0.0863037109375,
+   "rank_biserial": -0.42857142857142855,
+   "ci": [
+    -0.052227471697274756,
+    0.0065725047080979065
+   ],
+   "p_holm": 0.356689453125,
+   "alternative": "less"
+  },
+  {
+   "family": "H5_width_cost",
+   "name": "RM-CP vs Cross-conformal (random) / gblup: mean interval width / SD(y)",
+   "rationale": "paired Wilcoxon signed-rank on mean interval width / SD(y) across trait cells (proposed - comparator)",
+   "assumptions": "symmetric paired differences; cells exchangeable",
+   "unit": "dataset x trait",
+   "n_pairs": 14,
+   "median_diff": 0.4497953204365839,
+   "mean_diff": 0.4064489493941605,
+   "p": 0.0030517578125,
+   "rank_biserial": 0.8476190476190476,
+   "ci": [
+    0.30551288080309114,
+    0.6013533820018004
+   ],
+   "p_holm": 0.0244140625,
+   "alternative": "two-sided"
+  },
+  {
+   "family": "H5_width_cost",
+   "name": "RM-CP vs Cross-conformal (random) / rkhs: mean interval width / SD(y)",
+   "rationale": "paired Wilcoxon signed-rank on mean interval width / SD(y) across trait cells (proposed - comparator)",
+   "assumptions": "symmetric paired differences; cells exchangeable",
+   "unit": "dataset x trait",
+   "n_pairs": 14,
+   "median_diff": 0.4778420143622928,
+   "mean_diff": 0.4193883502447996,
+   "p": 0.0023193359375,
+   "rank_biserial": 0.8666666666666667,
+   "ci": [
+    0.3518349164704011,
+    0.5939459688342685
+   ],
+   "p_holm": 0.0208740234375,
+   "alternative": "two-sided"
+  },
+  {
+   "family": "H5_width_cost",
+   "name": "RM-CP vs Cross-conformal (random) / lgbm: mean interval width / SD(y)",
+   "rationale": "paired Wilcoxon signed-rank on mean interval width / SD(y) across trait cells (proposed - comparator)",
+   "assumptions": "symmetric paired differences; cells exchangeable",
+   "unit": "dataset x trait",
+   "n_pairs": 14,
+   "median_diff": 0.45438887946481277,
+   "mean_diff": 0.4322773502668539,
+   "p": 0.0006103515625,
+   "rank_biserial": 0.9428571428571428,
+   "ci": [
+    0.3596266554576508,
+    0.622589107075366
+   ],
+   "p_holm": 0.006103515625,
+   "alternative": "two-sided"
+  },
+  {
+   "family": "H5_width_cost",
+   "name": "RM-CP vs Cross-conformal (random) / mlp: mean interval width / SD(y)",
+   "rationale": "paired Wilcoxon signed-rank on mean interval width / SD(y) across trait cells (proposed - comparator)",
+   "assumptions": "symmetric paired differences; cells exchangeable",
+   "unit": "dataset x trait",
+   "n_pairs": 14,
+   "median_diff": 0.5730245830772349,
+   "mean_diff": 0.6177867093378712,
+   "p": 0.0001220703125,
+   "rank_biserial": 1.0,
+   "ci": [
+    0.40066393420867263,
+    0.7877186039894748
+   ],
+   "p_holm": 0.00146484375,
+   "alternative": "two-sided"
+  },
+  {
+   "family": "H5_width_cost",
+   "name": "RM-CP vs Group cross-conformal / gblup: mean interval width / SD(y)",
+   "rationale": "paired Wilcoxon signed-rank on mean interval width / SD(y) across trait cells (proposed - comparator)",
+   "assumptions": "symmetric paired differences; cells exchangeable",
+   "unit": "dataset x trait",
+   "n_pairs": 14,
+   "median_diff": 0.04850497837144885,
+   "mean_diff": 0.08708114741821239,
+   "p": 0.0352783203125,
+   "rank_biserial": 0.638095238095238,
+   "ci": [
+    0.026448016748163106,
+    0.15666847409787144
+   ],
+   "p_holm": 0.14111328125,
+   "alternative": "two-sided"
+  },
+  {
+   "family": "H5_width_cost",
+   "name": "RM-CP vs Group cross-conformal / rkhs: mean interval width / SD(y)",
+   "rationale": "paired Wilcoxon signed-rank on mean interval width / SD(y) across trait cells (proposed - comparator)",
+   "assumptions": "symmetric paired differences; cells exchangeable",
+   "unit": "dataset x trait",
+   "n_pairs": 14,
+   "median_diff": 0.04215139088562503,
+   "mean_diff": 0.06342564094304318,
+   "p": 0.0494384765625,
+   "rank_biserial": 0.6,
+   "ci": [
+    0.016566715876859206,
+    0.14707695637051055
+   ],
+   "p_holm": 0.14111328125,
+   "alternative": "two-sided"
+  },
+  {
+   "family": "H5_width_cost",
+   "name": "RM-CP vs Group cross-conformal / lgbm: mean interval width / SD(y)",
+   "rationale": "paired Wilcoxon signed-rank on mean interval width / SD(y) across trait cells (proposed - comparator)",
+   "assumptions": "symmetric paired differences; cells exchangeable",
+   "unit": "dataset x trait",
+   "n_pairs": 14,
+   "median_diff": 0.039180806504938825,
+   "mean_diff": 0.054016247436067,
+   "p": 0.172607421875,
+   "rank_biserial": 0.42857142857142855,
+   "ci": [
+    -0.006422844397766081,
+    0.1038801967990639
+   ],
+   "p_holm": 0.172607421875,
+   "alternative": "two-sided"
+  },
+  {
+   "family": "H5_width_cost",
+   "name": "RM-CP vs Group cross-conformal / mlp: mean interval width / SD(y)",
+   "rationale": "paired Wilcoxon signed-rank on mean interval width / SD(y) across trait cells (proposed - comparator)",
+   "assumptions": "symmetric paired differences; cells exchangeable",
+   "unit": "dataset x trait",
+   "n_pairs": 14,
+   "median_diff": 0.04615202043437683,
+   "mean_diff": 0.06472340313829182,
+   "p": 0.0418701171875,
+   "rank_biserial": 0.6190476190476191,
+   "ci": [
+    0.013410032427110918,
+    0.11573249976939093
+   ],
+   "p_holm": 0.14111328125,
+   "alternative": "two-sided"
+  },
+  {
+   "family": "H5_width_cost",
+   "name": "RM-CP vs Split conformal (random) / gblup: mean interval width / SD(y)",
+   "rationale": "paired Wilcoxon signed-rank on mean interval width / SD(y) across trait cells (proposed - comparator)",
+   "assumptions": "symmetric paired differences; cells exchangeable",
+   "unit": "dataset x trait",
+   "n_pairs": 14,
+   "median_diff": 0.3629662758940333,
+   "mean_diff": 0.29337162598200944,
+   "p": 0.0107421875,
+   "rank_biserial": 0.7523809523809524,
+   "ci": [
+    0.10791650869066172,
+    0.5010033316518276
+   ],
+   "p_holm": 0.0751953125,
+   "alternative": "two-sided"
+  },
+  {
+   "family": "H5_width_cost",
+   "name": "RM-CP vs Split conformal (random) / rkhs: mean interval width / SD(y)",
+   "rationale": "paired Wilcoxon signed-rank on mean interval width / SD(y) across trait cells (proposed - comparator)",
+   "assumptions": "symmetric paired differences; cells exchangeable",
+   "unit": "dataset x trait",
+   "n_pairs": 14,
+   "median_diff": 0.3016633247096585,
+   "mean_diff": 0.30169521823292006,
+   "p": 0.013427734375,
+   "rank_biserial": 0.7333333333333333,
+   "ci": [
+    0.19526765387982614,
+    0.5343348506498269
+   ],
+   "p_holm": 0.08056640625,
+   "alternative": "two-sided"
+  },
+  {
+   "family": "H5_width_cost",
+   "name": "RM-CP vs Split conformal (random) / lgbm: mean interval width / SD(y)",
+   "rationale": "paired Wilcoxon signed-rank on mean interval width / SD(y) across trait cells (proposed - comparator)",
+   "assumptions": "symmetric paired differences; cells exchangeable",
+   "unit": "dataset x trait",
+   "n_pairs": 14,
+   "median_diff": 0.30502568563406696,
+   "mean_diff": 0.2914404962302406,
+   "p": 0.013427734375,
+   "rank_biserial": 0.7333333333333333,
+   "ci": [
+    0.1696465960082172,
+    0.6134070977414359
+   ],
+   "p_holm": 0.08056640625,
+   "alternative": "two-sided"
+  },
+  {
+   "family": "H5_width_cost",
+   "name": "RM-CP vs Split conformal (random) / mlp: mean interval width / SD(y)",
+   "rationale": "paired Wilcoxon signed-rank on mean interval width / SD(y) across trait cells (proposed - comparator)",
+   "assumptions": "symmetric paired differences; cells exchangeable",
+   "unit": "dataset x trait",
+   "n_pairs": 14,
+   "median_diff": 0.5183373708894632,
+   "mean_diff": 0.4854763244997482,
+   "p": 0.000244140625,
+   "rank_biserial": 0.9809523809523809,
+   "ci": [
+    0.2701117966081328,
+    0.6190218033423331
+   ],
+   "p_holm": 0.002685546875,
+   "alternative": "two-sided"
+  },
+  {
+   "family": "ablation",
+   "name": "RM-CP vs RM-CP, in-sample scale: gap",
+   "rationale": "paired Wilcoxon across trait cells (models averaged within cell)",
+   "assumptions": "symmetric paired differences",
+   "unit": "dataset x trait",
+   "n_pairs": 14,
+   "median_diff": 0.0018315686990385688,
+   "mean_diff": 0.0015922367532574691,
+   "p": 0.3258056640625,
+   "rank_biserial": 0.3142857142857143,
+   "ci": [
+    -0.0018795487190967491,
+    0.007158251489383094
+   ],
+   "p_holm": 1.0,
+   "alternative": "two-sided"
+  },
+  {
+   "family": "ablation",
+   "name": "RM-CP vs RM-CP, in-sample scale: bin_gap_mean",
+   "rationale": "paired Wilcoxon across trait cells (models averaged within cell)",
+   "assumptions": "symmetric paired differences",
+   "unit": "dataset x trait",
+   "n_pairs": 14,
+   "median_diff": 0.0014869316413434024,
+   "mean_diff": 0.00022546384529106324,
+   "p": 0.153076171875,
+   "rank_biserial": 0.44761904761904764,
+   "ci": [
+    0.00017951073706820586,
+    0.0018973634651600763
+   ],
+   "p_holm": 1.0,
+   "alternative": "two-sided"
+  },
+  {
+   "family": "ablation",
+   "name": "RM-CP vs RM-CP, in-sample scale: iscore_rel",
+   "rationale": "paired Wilcoxon across trait cells (models averaged within cell)",
+   "assumptions": "symmetric paired differences",
+   "unit": "dataset x trait",
+   "n_pairs": 14,
+   "median_diff": 0.005534541407045124,
+   "mean_diff": 0.009861253368095005,
+   "p": 0.118896484375,
+   "rank_biserial": 0.4857142857142857,
+   "ci": [
+    0.0008979416987349165,
+    0.03335735976577503
+   ],
+   "p_holm": 1.0,
+   "alternative": "two-sided"
+  },
+  {
+   "family": "ablation",
+   "name": "RM-CP vs Group cross-conformal: gap",
+   "rationale": "paired Wilcoxon across trait cells (models averaged within cell)",
+   "assumptions": "symmetric paired differences",
+   "unit": "dataset x trait",
+   "n_pairs": 14,
+   "median_diff": 0.0036513134732097663,
+   "mean_diff": 0.0069399300648950385,
+   "p": 0.000244140625,
+   "rank_biserial": 0.9809523809523809,
+   "ci": [
+    0.001892204828826155,
+    0.009428223844282213
+   ],
+   "p_holm": 0.003662109375,
+   "alternative": "two-sided"
+  },
+  {
+   "family": "ablation",
+   "name": "RM-CP vs Group cross-conformal: bin_gap_mean",
+   "rationale": "paired Wilcoxon across trait cells (models averaged within cell)",
+   "assumptions": "symmetric paired differences",
+   "unit": "dataset x trait",
+   "n_pairs": 14,
+   "median_diff": 0.0012766554433220976,
+   "mean_diff": 0.004811214314888331,
+   "p": 0.0166015625,
+   "rank_biserial": 0.7142857142857143,
+   "ci": [
+    0.0003146907531469019,
+    0.0063622782446311685
+   ],
+   "p_holm": 0.2158203125,
+   "alternative": "two-sided"
+  },
+  {
+   "family": "ablation",
+   "name": "RM-CP vs Group cross-conformal: iscore_rel",
+   "rationale": "paired Wilcoxon across trait cells (models averaged within cell)",
+   "assumptions": "symmetric paired differences",
+   "unit": "dataset x trait",
+   "n_pairs": 14,
+   "median_diff": 0.02618063399714199,
+   "mean_diff": 0.04251493675582463,
+   "p": 0.001220703125,
+   "rank_biserial": 0.9047619047619048,
+   "ci": [
+    0.007634533845357172,
+    0.06793839586029904
+   ],
+   "p_holm": 0.01708984375,
+   "alternative": "two-sided"
+  },
+  {
+   "family": "ablation",
+   "name": "RM-CP vs Group + Mondrian bins: gap",
+   "rationale": "paired Wilcoxon across trait cells (models averaged within cell)",
+   "assumptions": "symmetric paired differences",
+   "unit": "dataset x trait",
+   "n_pairs": 14,
+   "median_diff": 0.00037270293294387746,
+   "mean_diff": -0.0015114512587798775,
+   "p": 0.625732421875,
+   "rank_biserial": -0.1619047619047619,
+   "ci": [
+    -0.006386861313868619,
+    0.00301796044399176
+   ],
+   "p_holm": 1.0,
+   "alternative": "two-sided"
+  },
+  {
+   "family": "ablation",
+   "name": "RM-CP vs Group + Mondrian bins: bin_gap_mean",
+   "rationale": "paired Wilcoxon across trait cells (models averaged within cell)",
+   "assumptions": "symmetric paired differences",
+   "unit": "dataset x trait",
+   "n_pairs": 14,
+   "median_diff": -0.00029275405792753787,
+   "mean_diff": -0.00179857712942392,
+   "p": 0.5015869140625,
+   "rank_biserial": -0.21904761904761905,
+   "ci": [
+    -0.0042994864612511865,
+    0.0007126823793490444
+   ],
+   "p_holm": 1.0,
+   "alternative": "two-sided"
+  },
+  {
+   "family": "ablation",
+   "name": "RM-CP vs Group + Mondrian bins: iscore_rel",
+   "rationale": "paired Wilcoxon across trait cells (models averaged within cell)",
+   "assumptions": "symmetric paired differences",
+   "unit": "dataset x trait",
+   "n_pairs": 14,
+   "median_diff": -0.006750045428886686,
+   "mean_diff": -0.033277260745812276,
+   "p": 0.029541015625,
+   "rank_biserial": -0.6571428571428571,
+   "ci": [
+    -0.03924306467634597,
+    -0.003802468734727782
+   ],
+   "p_holm": 0.3544921875,
+   "alternative": "two-sided"
+  },
+  {
+   "family": "ablation",
+   "name": "RM-CP vs Random cross-fit + scale: gap",
+   "rationale": "paired Wilcoxon across trait cells (models averaged within cell)",
+   "assumptions": "symmetric paired differences",
+   "unit": "dataset x trait",
+   "n_pairs": 14,
+   "median_diff": -0.005707114979815908,
+   "mean_diff": -0.020715513772911785,
+   "p": 0.172607421875,
+   "rank_biserial": -0.42857142857142855,
+   "ci": [
+    -0.05919174243389304,
+    0.0013633834168057524
+   ],
+   "p_holm": 1.0,
+   "alternative": "two-sided"
+  },
+  {
+   "family": "ablation",
+   "name": "RM-CP vs Random cross-fit + scale: bin_gap_mean",
+   "rationale": "paired Wilcoxon across trait cells (models averaged within cell)",
+   "assumptions": "symmetric paired differences",
+   "unit": "dataset x trait",
+   "n_pairs": 14,
+   "median_diff": -0.0013851847136161187,
+   "mean_diff": -0.01881426365787891,
+   "p": 0.2957763671875,
+   "rank_biserial": -0.3333333333333333,
+   "ci": [
+    -0.04819368618693691,
+    0.006646464646464671
+   ],
+   "p_holm": 1.0,
+   "alternative": "two-sided"
+  },
+  {
+   "family": "ablation",
+   "name": "RM-CP vs Random cross-fit + scale: iscore_rel",
+   "rationale": "paired Wilcoxon across trait cells (models averaged within cell)",
+   "assumptions": "symmetric paired differences",
+   "unit": "dataset x trait",
+   "n_pairs": 14,
+   "median_diff": -0.05209827128168332,
+   "mean_diff": -0.03771872863320943,
+   "p": 0.3909912109375,
+   "rank_biserial": -0.2761904761904762,
+   "ci": [
+    -0.12376331676584051,
+    0.06353702684336326
+   ],
+   "p_holm": 1.0,
+   "alternative": "two-sided"
+  },
+  {
+   "family": "ablation",
+   "name": "RM-CP vs Cross-conformal (random): gap",
+   "rationale": "paired Wilcoxon across trait cells (models averaged within cell)",
+   "assumptions": "symmetric paired differences",
+   "unit": "dataset x trait",
+   "n_pairs": 14,
+   "median_diff": -0.01826241431743357,
+   "mean_diff": -0.027790305498039902,
+   "p": 0.067626953125,
+   "rank_biserial": -0.5619047619047619,
+   "ci": [
+    -0.06463458681186021,
+    0.0035674470457078555
+   ],
+   "p_holm": 0.743896484375,
+   "alternative": "two-sided"
+  },
+  {
+   "family": "ablation",
+   "name": "RM-CP vs Cross-conformal (random): bin_gap_mean",
+   "rationale": "paired Wilcoxon across trait cells (models averaged within cell)",
+   "assumptions": "symmetric paired differences",
+   "unit": "dataset x trait",
+   "n_pairs": 14,
+   "median_diff": -0.008556799319054254,
+   "mean_diff": -0.02439926663695019,
+   "p": 0.067626953125,
+   "rank_biserial": -0.5619047619047619,
+   "ci": [
+    -0.0540137721755369,
+    0.0007806026365348127
+   ],
+   "p_holm": 0.743896484375,
+   "alternative": "two-sided"
+  },
+  {
+   "family": "ablation",
+   "name": "RM-CP vs Cross-conformal (random): iscore_rel",
+   "rationale": "paired Wilcoxon across trait cells (models averaged within cell)",
+   "assumptions": "symmetric paired differences",
+   "unit": "dataset x trait",
+   "n_pairs": 14,
+   "median_diff": -0.0191286643559061,
+   "mean_diff": -0.038087981024410515,
+   "p": 0.463134765625,
+   "rank_biserial": -0.23809523809523808,
+   "ci": [
+    -0.16076621532986834,
+    0.08382932873601234
+   ],
+   "p_holm": 1.0,
+   "alternative": "two-sided"
+  },
+  {
+   "family": "selection",
+   "name": "top-10% mean z: rmcp_lower ranking vs point-prediction ranking / gblup",
+   "rationale": "paired Wilcoxon on realised standardised phenotype of selected lines across trait cells",
+   "assumptions": "symmetric paired differences",
+   "unit": "dataset x trait",
+   "n_pairs": 14,
+   "median_diff": 0.00039758061186823124,
+   "mean_diff": 0.024277616015022735,
+   "p": 0.42626953125,
+   "rank_biserial": 0.2571428571428571,
+   "ci": [
+    -0.02196876553252719,
+    0.0813222450093588
+   ],
+   "p_holm": 1.0,
+   "alternative": "two-sided"
+  },
+  {
+   "family": "selection",
+   "name": "top-10% mean z: rmcp_lower ranking vs point-prediction ranking / rkhs",
+   "rationale": "paired Wilcoxon on realised standardised phenotype of selected lines across trait cells",
+   "assumptions": "symmetric paired differences",
+   "unit": "dataset x trait",
+   "n_pairs": 14,
+   "median_diff": -0.0033769369969924856,
+   "mean_diff": -0.013143249533123489,
+   "p": 0.7608642578125,
+   "rank_biserial": -0.10476190476190476,
+   "ci": [
+    -0.03332816341626049,
+    0.04391852290410048
+   ],
+   "p_holm": 1.0,
+   "alternative": "two-sided"
+  },
+  {
+   "family": "selection",
+   "name": "top-10% mean z: rmcp_lower ranking vs point-prediction ranking / lgbm",
+   "rationale": "paired Wilcoxon on realised standardised phenotype of selected lines across trait cells",
+   "assumptions": "symmetric paired differences",
+   "unit": "dataset x trait",
+   "n_pairs": 14,
+   "median_diff": -0.005123125042199778,
+   "mean_diff": 0.003413672936066931,
+   "p": 0.7608642578125,
+   "rank_biserial": -0.10476190476190476,
+   "ci": [
+    -0.010550285173747342,
+    0.011688226721784378
+   ],
+   "p_holm": 1.0,
+   "alternative": "two-sided"
+  },
+  {
+   "family": "selection",
+   "name": "top-10% mean z: rmcp_lower ranking vs point-prediction ranking / mlp",
+   "rationale": "paired Wilcoxon on realised standardised phenotype of selected lines across trait cells",
+   "assumptions": "symmetric paired differences",
+   "unit": "dataset x trait",
+   "n_pairs": 14,
+   "median_diff": -0.007518716038173445,
+   "mean_diff": -0.018704619297100537,
+   "p": 0.2957763671875,
+   "rank_biserial": -0.3333333333333333,
+   "ci": [
+    -0.06194500149043182,
+    0.016642714326391403
+   ],
+   "p_holm": 1.0,
+   "alternative": "two-sided"
+  },
+  {
+   "family": "selection",
+   "name": "top-10% mean z: mondrian_lower ranking vs point-prediction ranking / gblup",
+   "rationale": "paired Wilcoxon on realised standardised phenotype of selected lines across trait cells",
+   "assumptions": "symmetric paired differences",
+   "unit": "dataset x trait",
+   "n_pairs": 14,
+   "median_diff": -0.010872964079057718,
+   "mean_diff": -0.03912171953580162,
+   "p": 0.172607421875,
+   "rank_biserial": -0.42857142857142855,
+   "ci": [
+    -0.09467589291062328,
+    0.006958216252377913
+   ],
+   "p_holm": 1.0,
+   "alternative": "two-sided"
+  },
+  {
+   "family": "selection",
+   "name": "top-10% mean z: mondrian_lower ranking vs point-prediction ranking / rkhs",
+   "rationale": "paired Wilcoxon on realised standardised phenotype of selected lines across trait cells",
+   "assumptions": "symmetric paired differences",
+   "unit": "dataset x trait",
+   "n_pairs": 14,
+   "median_diff": -0.005315788250379538,
+   "mean_diff": -0.05895381785059305,
+   "p": 0.267578125,
+   "rank_biserial": -0.3523809523809524,
+   "ci": [
+    -0.11596291353236987,
+    0.015984751105491357
+   ],
+   "p_holm": 1.0,
+   "alternative": "two-sided"
+  },
+  {
+   "family": "selection",
+   "name": "top-10% mean z: mondrian_lower ranking vs point-prediction ranking / lgbm",
+   "rationale": "paired Wilcoxon on realised standardised phenotype of selected lines across trait cells",
+   "assumptions": "symmetric paired differences",
+   "unit": "dataset x trait",
+   "n_pairs": 14,
+   "median_diff": -0.005914169593448537,
+   "mean_diff": -0.028682050310791764,
+   "p": 0.2957763671875,
+   "rank_biserial": -0.3333333333333333,
+   "ci": [
+    -0.05150784820287646,
+    0.004334705757106705
+   ],
+   "p_holm": 1.0,
+   "alternative": "two-sided"
+  },
+  {
+   "family": "selection",
+   "name": "top-10% mean z: mondrian_lower ranking vs point-prediction ranking / mlp",
+   "rationale": "paired Wilcoxon on realised standardised phenotype of selected lines across trait cells",
+   "assumptions": "symmetric paired differences",
+   "unit": "dataset x trait",
+   "n_pairs": 14,
+   "median_diff": -0.0021522715358480715,
+   "mean_diff": -0.01597925526761556,
+   "p": 0.463134765625,
+   "rank_biserial": -0.23809523809523808,
+   "ci": [
+    -0.07574625243722172,
+    0.027055671315591
+   ],
+   "p_holm": 1.0,
+   "alternative": "two-sided"
+  },
+  {
+   "family": "selection",
+   "name": "top-10% mean z: pev_lower ranking vs point-prediction ranking / gblup",
+   "rationale": "paired Wilcoxon on realised standardised phenotype of selected lines across trait cells",
+   "assumptions": "symmetric paired differences",
+   "unit": "dataset x trait",
+   "n_pairs": 14,
+   "median_diff": -0.0018157093075616415,
+   "mean_diff": 0.0010310740199712734,
+   "p": 0.9515380859375,
+   "rank_biserial": -0.02857142857142857,
+   "ci": [
+    -0.04030516911636271,
+    0.04249857765117171
+   ],
+   "p_holm": 1.0,
+   "alternative": "two-sided"
+  },
+  {
+   "family": "selection",
+   "name": "top-10% mean z: pev_lower ranking vs point-prediction ranking / rkhs",
+   "rationale": "paired Wilcoxon on realised standardised phenotype of selected lines across trait cells",
+   "assumptions": "symmetric paired differences",
+   "unit": "dataset x trait",
+   "n_pairs": 14,
+   "median_diff": -0.013239195466154097,
+   "mean_diff": -0.023051005064286447,
+   "p": 0.1937255859375,
+   "rank_biserial": -0.4095238095238095,
+   "ci": [
+    -0.06425579264679515,
+    0.0026712552835380654
+   ],
+   "p_holm": 1.0,
+   "alternative": "two-sided"
+  }
+ ],
+ "notes": {
+  "unit": "one (dataset, trait) cell per model, seeds averaged (seeds are repeated measurements, not independent)",
+  "multiplicity": "Holm-Bonferroni within each hypothesis family",
+  "caveat": "cells from the same dataset share lines and population structure; p-values describe consistency across traits/datasets studied here and do not support inference to arbitrary populations"
+ }
+}
