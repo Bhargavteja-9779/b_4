@@ -2,6 +2,8 @@
  "n_records": 40912,
  "proposed": "grp_norm",
  "alpha": 0.1,
+ "n_trait_cells": 4,
+ "n_datasets": 3,
  "accuracy": {
   "mean_r_random": 0.3466982306366941,
   "mean_r_group": 0.1258971207891529,
@@ -229,7 +231,7 @@
   },
   {
    "scenario": "gen_cluster",
-   "method": "RM-CP (proposed)",
+   "method": "RM-CP (relatedness-scaled)",
    "key": "grp_norm",
    "n_cells": 1,
    "coverage": 0.9141,
@@ -294,7 +296,7 @@
   },
   {
    "scenario": "gen_half",
-   "method": "RM-CP (proposed)",
+   "method": "RM-CP (relatedness-scaled)",
    "key": "grp_norm",
    "n_cells": 1,
    "coverage": 0.8578,
@@ -359,7 +361,7 @@
   },
   {
    "scenario": "rob_alpha0.05",
-   "method": "RM-CP (proposed)",
+   "method": "RM-CP (relatedness-scaled)",
    "key": "grp_norm",
    "n_cells": 4,
    "coverage": 0.9599,
@@ -424,7 +426,7 @@
   },
   {
    "scenario": "rob_alpha0.2",
-   "method": "RM-CP (proposed)",
+   "method": "RM-CP (relatedness-scaled)",
    "key": "grp_norm",
    "n_cells": 4,
    "coverage": 0.8117,
@@ -489,7 +491,7 @@
   },
   {
    "scenario": "rob_clusters5",
-   "method": "RM-CP (proposed)",
+   "method": "RM-CP (relatedness-scaled)",
    "key": "grp_norm",
    "n_cells": 3,
    "coverage": 0.9078,
@@ -554,7 +556,7 @@
   },
   {
    "scenario": "rob_inner3",
-   "method": "RM-CP (proposed)",
+   "method": "RM-CP (relatedness-scaled)",
    "key": "grp_norm",
    "n_cells": 4,
    "coverage": 0.9156,
@@ -619,7 +621,7 @@
   },
   {
    "scenario": "rob_k5",
-   "method": "RM-CP (proposed)",
+   "method": "RM-CP (relatedness-scaled)",
    "key": "grp_norm",
    "n_cells": 4,
    "coverage": 0.9125,
@@ -684,7 +686,7 @@
   },
   {
    "scenario": "rob_markers0.1",
-   "method": "RM-CP (proposed)",
+   "method": "RM-CP (relatedness-scaled)",
    "key": "grp_norm",
    "n_cells": 4,
    "coverage": 0.9038,
@@ -749,7 +751,7 @@
   },
   {
    "scenario": "rob_noise0.5",
-   "method": "RM-CP (proposed)",
+   "method": "RM-CP (relatedness-scaled)",
    "key": "grp_norm",
    "n_cells": 4,
    "coverage": 0.9476,
@@ -814,7 +816,7 @@
   },
   {
    "scenario": "rob_outer3",
-   "method": "RM-CP (proposed)",
+   "method": "RM-CP (relatedness-scaled)",
    "key": "grp_norm",
    "n_cells": 4,
    "coverage": 0.906,
@@ -879,7 +881,7 @@
   },
   {
    "scenario": "rob_reestimate",
-   "method": "RM-CP (proposed)",
+   "method": "RM-CP (relatedness-scaled)",
    "key": "grp_norm",
    "n_cells": 3,
    "coverage": 0.9126,
@@ -944,7 +946,7 @@
   },
   {
    "scenario": "rob_train0.5",
-   "method": "RM-CP (proposed)",
+   "method": "RM-CP (relatedness-scaled)",
    "key": "grp_norm",
    "n_cells": 4,
    "coverage": 0.8925,
@@ -1062,31 +1064,207 @@
    "bad_rate": 0.4245
   }
  ],
- "efficiency_peak_rss_mb": 1932.140625,
+ "efficiency_peak_rss_mb": 1964.42578125,
  "error_analysis": {
   "cv_rand": {
    "spearman_rho_vs_group_coverage": -0.3948136198712127,
-   "share_groups_below_0.80": 0.21904761904761905,
-   "share_groups_below_0.70": 0.047619047619047616,
+   "share_groups_below_80": 0.21904761904761905,
+   "share_groups_below_70": 0.047619047619047616,
    "min_group_coverage": 0.6142857142857143
+  },
+  "grp": {
+   "spearman_rho_vs_group_coverage": -0.17395972285054917,
+   "share_groups_below_80": 0.12380952380952381,
+   "share_groups_below_70": 0.009523809523809525,
+   "min_group_coverage": 0.68
   },
   "grp_mond": {
    "spearman_rho_vs_group_coverage": -0.1718331416977634,
-   "share_groups_below_0.80": 0.08571428571428572,
-   "share_groups_below_0.70": 0.0,
+   "share_groups_below_80": 0.08571428571428572,
+   "share_groups_below_70": 0.0,
    "min_group_coverage": 0.72
   },
   "grp_norm": {
    "spearman_rho_vs_group_coverage": -0.2677525190530274,
-   "share_groups_below_0.80": 0.08571428571428572,
-   "share_groups_below_0.70": 0.0,
+   "share_groups_below_80": 0.08571428571428572,
+   "share_groups_below_70": 0.0,
    "min_group_coverage": 0.72
   },
   "pev": {
    "spearman_rho_vs_group_coverage": -0.19391903072288855,
-   "share_groups_below_0.80": 0.14285714285714285,
-   "share_groups_below_0.70": 0.0,
+   "share_groups_below_80": 0.14285714285714285,
+   "share_groups_below_70": 0.0,
    "min_group_coverage": 0.76
+  }
+ },
+ "exploratory_relatedness": {
+  "note": "post hoc, exploratory; cell-model units are not independent",
+  "median_spearman_rho_vs_abs_error_all_cells": 0.05197346236174194,
+  "share_cells_with_abs_spearman_below_01": 0.75,
+  "abs_err_low_over_high_rho_all": 0.9178501295587018,
+  "strength_vs_rmcp_minus_group_cc": {
+   "d_cond_gap": {
+    "spearman": 0.0979020979020979,
+    "p_unadjusted": 0.7621216559962992,
+    "n_cell_models": 12
+   },
+   "d_iscore": {
+    "spearman": 0.4055944055944056,
+    "p_unadjusted": 0.19083587400450036,
+    "n_cell_models": 12
+   },
+   "d_width": {
+    "spearman": 0.8881118881118882,
+    "p_unadjusted": 0.00011413359814618021,
+    "n_cell_models": 12
+   }
+  }
+ },
+ "exploratory_severity": {
+  "note": "post hoc, exploratory; 14 trait cells, not independent",
+  "cv_rand": {
+   "spearman_delta_r_vs_coverage_minus_nominal": -1.0,
+   "p_unadjusted": 0.0,
+   "n_cells": 4,
+   "min_coverage_minus_nominal": -0.07974401780745688,
+   "max_coverage_minus_nominal": 0.0075425790754257704,
+   "median_coverage_minus_nominal": -0.040939916045865
+  },
+  "gauss": {
+   "spearman_delta_r_vs_coverage_minus_nominal": -1.0,
+   "p_unadjusted": 0.0,
+   "n_cells": 4,
+   "min_coverage_minus_nominal": -0.07306622148024489,
+   "max_coverage_minus_nominal": -0.003406326034063323,
+   "median_coverage_minus_nominal": -0.03302263058973154
+  },
+  "grp": {
+   "spearman_delta_r_vs_coverage_minus_nominal": -0.7999999999999999,
+   "p_unadjusted": 0.2000000000000001,
+   "n_cells": 4,
+   "min_coverage_minus_nominal": -0.003971119133574064,
+   "max_coverage_minus_nominal": 0.0075425790754257704,
+   "median_coverage_minus_nominal": -0.0030349728179445146
+  },
+  "grp_norm": {
+   "spearman_delta_r_vs_coverage_minus_nominal": -1.0,
+   "p_unadjusted": 0.0,
+   "n_cells": 4,
+   "min_coverage_minus_nominal": -0.007957707289927729,
+   "max_coverage_minus_nominal": 0.02700729927007295,
+   "median_coverage_minus_nominal": 0.015670767781896244
+  },
+  "pev": {
+   "spearman_delta_r_vs_coverage_minus_nominal": -0.7999999999999999,
+   "p_unadjusted": 0.2000000000000001,
+   "n_cells": 4,
+   "min_coverage_minus_nominal": -0.053589315525876535,
+   "max_coverage_minus_nominal": 0.006354515050167153,
+   "median_coverage_minus_nominal": -0.00488550422936046
+  },
+  "split": {
+   "spearman_delta_r_vs_coverage_minus_nominal": -1.0,
+   "p_unadjusted": 0.0,
+   "n_cells": 4,
+   "min_coverage_minus_nominal": -0.0630495269894269,
+   "max_coverage_minus_nominal": 0.01119221411192206,
+   "median_coverage_minus_nominal": -0.03501161110641571
+  }
+ },
+ "exploratory_soynam_cluster_alignment": {
+  "n_families": 10,
+  "n_clusters": 8,
+  "median_share_of_family_in_modal_cluster": 0.7214285714285714,
+  "max_share_of_family_in_modal_cluster": 0.9785714285714285,
+  "families_with_90pct_in_one_cluster": 5,
+  "mean_clusters_per_family_ge5pct": 2.4
+ },
+ "derived": {
+  "accuracy_drop_mean_r": 0.22080110984754117,
+  "cov_gain_grp_minus_cv_rand": 0.037895696282430835,
+  "width_increase_pct_grp_vs_cv_rand": 10.536441633526007,
+  "cov_gain_grp_minus_gauss": 0.035004830749933435,
+  "width_increase_pct_grp_vs_gauss": 11.261424213022098,
+  "cov_gain_grp_minus_split": 0.02984551234907462,
+  "width_increase_pct_grp_vs_split": 8.542642768520793,
+  "cov_gain_grp_minus_pev": 0.01362683081009819,
+  "width_increase_pct_grp_vs_pev": -21.84669684024797,
+  "width_increase_pct_rmcp_vs_grp": 4.811282844777343,
+  "cond_gap_ratio_rmcp_over_grp": 1.2848281913066242,
+  "cov_shift_minus_random_cv_rand": -0.03792029876922176,
+  "cov_shift_minus_random_grp": -0.024824433111032884,
+  "robustness_coverage_deviation": {
+   "cv_rand": {
+    "n_scenarios": 10,
+    "min_dev": -0.05085225894840961,
+    "max_dev": 0.008286211754435446,
+    "min_dev_excl_noise": -0.05085225894840961,
+    "max_dev_excl_noise": -0.017831711560866603,
+    "n_below_m02": 8,
+    "n_above_p02": 0,
+    "median_dev": -0.03204460585435759
+   },
+   "grp": {
+    "n_scenarios": 10,
+    "min_dev": -0.008681367613756152,
+    "max_dev": 0.03534562604347491,
+    "min_dev_excl_noise": -0.008681367613756152,
+    "max_dev_excl_noise": 0.009868379145998585,
+    "n_below_m02": 0,
+    "n_above_p02": 1,
+    "median_dev": 0.0026310349909728914
+   },
+   "grp_norm": {
+    "n_scenarios": 10,
+    "min_dev": -0.007517895462300861,
+    "max_dev": 0.04759398954062022,
+    "min_dev_excl_noise": -0.007517895462300861,
+    "max_dev_excl_noise": 0.015635225465301827,
+    "n_below_m02": 0,
+    "n_above_p02": 1,
+    "median_dev": 0.010816299609452074
+   },
+   "grp_mond": {
+    "n_scenarios": 10,
+    "min_dev": 0.002490856215177084,
+    "max_dev": 0.04684543504081706,
+    "min_dev_excl_noise": 0.002490856215177084,
+    "max_dev_excl_noise": 0.019339468979414076,
+    "n_below_m02": 0,
+    "n_above_p02": 1,
+    "median_dev": 0.01521279196952885
+   }
+  },
+  "soynam_pearson_r": {
+   "random_cv": 0.5011988690470786,
+   "families": 0.2772357128143835,
+   "genotype_clusters": 0.36695006074454267,
+   "half_split": 0.09417261028393839
+  },
+  "efficiency": {
+   "median_rmcp_over_cvrand": 1.0145987424871374,
+   "min_rmcp_over_cvrand": 0.8047586310868281,
+   "max_rmcp_over_cvrand": 1.9492651376373467,
+   "median_rmcp_over_point": 4.307742775197365,
+   "min_rmcp_over_point": 1.2126832633268223,
+   "max_rmcp_over_point": 10.205516361257526
+  },
+  "rho_median_group_protocol": {
+   "rice": {
+    "test": 0.2741014823317528,
+    "cal_group_folds": 0.16370849162340165,
+    "cal_random_folds": 0.2461670495569706
+   },
+   "soynam": {
+    "test": 0.32834331393241883,
+    "cal_group_folds": 0.2705372452735901,
+    "cal_random_folds": 0.3964720845222473
+   },
+   "wheat": {
+    "test": 0.3369692236185074,
+    "cal_group_folds": 0.23160853385925292,
+    "cal_random_folds": 0.4190989315509796
+   }
   }
  }
 }

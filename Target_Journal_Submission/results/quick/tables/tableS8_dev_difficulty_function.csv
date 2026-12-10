@@ -1,0 +1,9 @@
+variant,protocol,coverage,bin_gap_mean,width_rel,validity
+"RM-CP, binned difficulty function",group,0.9089,0.0139,3.3837,0.0114
+"RM-CP, binned difficulty function",random,0.9228,0.0235,3.3958,0.0232
+"RM-CP, isotonic difficulty function",group,0.8822,0.0239,3.1499,0.0208
+"RM-CP, isotonic difficulty function",random,0.7621,0.1403,2.4535,0.1391
+"RM-CP, linear difficulty function",group,0.909,0.0131,3.391,0.0111
+"RM-CP, linear difficulty function",random,0.9255,0.0284,3.4517,0.027
+"Group cross-conformal (no scaling), reference",group,0.902,0.0109,3.321,0.006450000000000001
+"Group cross-conformal (no scaling), reference",random,0.916,0.0179,3.302,0.016950000000000007

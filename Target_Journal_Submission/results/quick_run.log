@@ -128,3 +128,86 @@ soynam {'n_lines': 1385, 'n_markers_after_qc': 4315, 'n_groups': 10, 'exact_dupl
 2026-12-10 03:31:03,978 main soynam group s0 trait=yield done
 2026-12-10 03:32:32,745 main soynam random s0 trait=yield done
 2026-12-10 03:32:32,783 stage main finished in 5.8 min
+2026-12-10 03:32:33,951 rob_train0.5 wheat group s0 trait=GY_env1 done
+2026-12-10 03:32:33,963 robustness wheat rob_train0.5 done
+2026-12-10 03:32:35,687 rob_markers0.1 wheat group s0 trait=GY_env1 done
+2026-12-10 03:32:35,713 robustness wheat rob_markers0.1 done
+2026-12-10 03:32:37,265 rob_noise0.5 wheat group s0 trait=GY_env1 done
+2026-12-10 03:32:37,281 robustness wheat rob_noise0.5 done
+2026-12-10 03:32:38,081 rob_outer3 wheat group s0 trait=GY_env1 done
+2026-12-10 03:32:38,093 robustness wheat rob_outer3 done
+2026-12-10 03:32:39,422 rob_clusters5 wheat group s0 trait=GY_env1 done
+2026-12-10 03:32:39,433 robustness wheat rob_clusters5 done
+2026-12-10 03:32:42,098 rob_reestimate wheat group s0 trait=GY_env1 done
+2026-12-10 03:32:42,109 robustness wheat rob_reestimate done
+2026-12-10 03:32:43,357 rob_k5 wheat group s0 trait=GY_env1 done
+2026-12-10 03:32:43,371 robustness wheat rob_k5 done
+2026-12-10 03:32:44,366 rob_inner3 wheat group s0 trait=GY_env1 done
+2026-12-10 03:32:44,379 robustness wheat rob_inner3 done
+2026-12-10 03:32:45,522 rob_alpha0.2 wheat group s0 trait=GY_env1 done
+2026-12-10 03:32:45,533 robustness wheat rob_alpha0.2 done
+2026-12-10 03:32:47,030 rob_alpha0.05 wheat group s0 trait=GY_env1 done
+2026-12-10 03:32:47,041 robustness wheat rob_alpha0.05 done
+2026-12-10 03:32:53,370 rob_train0.5 rice group s0 trait=YLD_DS done
+2026-12-10 03:32:54,326 rob_train0.5 rice group s0 trait=YLD_WS done
+2026-12-10 03:32:54,348 robustness rice rob_train0.5 done
+2026-12-10 03:32:54,950 rob_markers0.1 rice group s0 trait=YLD_DS done
+2026-12-10 03:32:56,048 rob_markers0.1 rice group s0 trait=YLD_WS done
+2026-12-10 03:32:56,060 robustness rice rob_markers0.1 done
+2026-12-10 03:32:56,875 rob_noise0.5 rice group s0 trait=YLD_DS done
+2026-12-10 03:32:58,015 rob_noise0.5 rice group s0 trait=YLD_WS done
+2026-12-10 03:32:58,042 robustness rice rob_noise0.5 done
+2026-12-10 03:32:58,565 rob_outer3 rice group s0 trait=YLD_DS done
+2026-12-10 03:32:59,070 rob_outer3 rice group s0 trait=YLD_WS done
+2026-12-10 03:32:59,109 robustness rice rob_outer3 done
+2026-12-10 03:33:00,047 rob_clusters5 rice group s0 trait=YLD_DS done
+2026-12-10 03:33:00,819 rob_clusters5 rice group s0 trait=YLD_WS done
+2026-12-10 03:33:00,846 robustness rice rob_clusters5 done
+2026-12-10 03:33:02,127 rob_reestimate rice group s0 trait=YLD_DS done
+2026-12-10 03:33:03,095 rob_reestimate rice group s0 trait=YLD_WS done
+2026-12-10 03:33:03,123 robustness rice rob_reestimate done
+2026-12-10 03:33:04,092 rob_k5 rice group s0 trait=YLD_DS done
+2026-12-10 03:33:05,267 rob_k5 rice group s0 trait=YLD_WS done
+2026-12-10 03:33:05,296 robustness rice rob_k5 done
+2026-12-10 03:33:05,939 rob_inner3 rice group s0 trait=YLD_DS done
+2026-12-10 03:33:07,080 rob_inner3 rice group s0 trait=YLD_WS done
+2026-12-10 03:33:07,093 robustness rice rob_inner3 done
+2026-12-10 03:33:07,808 rob_alpha0.2 rice group s0 trait=YLD_DS done
+2026-12-10 03:33:08,857 rob_alpha0.2 rice group s0 trait=YLD_WS done
+2026-12-10 03:33:08,871 robustness rice rob_alpha0.2 done
+2026-12-10 03:33:10,607 rob_alpha0.05 rice group s0 trait=YLD_DS done
+2026-12-10 03:33:11,439 rob_alpha0.05 rice group s0 trait=YLD_WS done
+2026-12-10 03:33:11,463 robustness rice rob_alpha0.05 done
+/home/user/b_4/Target_Journal_Submission/code/src/relcp/data/loaders.py:131: RuntimeWarning: invalid value encountered in cast
+  X = G.values.astype(np.float32)
+2026-12-10 03:33:18,251 rob_train0.5 soynam group s0 trait=yield done
+2026-12-10 03:33:18,268 robustness soynam rob_train0.5 done
+2026-12-10 03:33:21,983 rob_markers0.1 soynam group s0 trait=yield done
+2026-12-10 03:33:22,005 robustness soynam rob_markers0.1 done
+2026-12-10 03:33:25,757 rob_noise0.5 soynam group s0 trait=yield done
+2026-12-10 03:33:25,772 robustness soynam rob_noise0.5 done
+2026-12-10 03:33:27,719 rob_outer3 soynam group s0 trait=yield done
+2026-12-10 03:33:27,735 robustness soynam rob_outer3 done
+2026-12-10 03:33:31,478 rob_k5 soynam group s0 trait=yield done
+2026-12-10 03:33:31,494 robustness soynam rob_k5 done
+2026-12-10 03:33:34,829 rob_inner3 soynam group s0 trait=yield done
+2026-12-10 03:33:34,846 robustness soynam rob_inner3 done
+2026-12-10 03:33:38,524 rob_alpha0.2 soynam group s0 trait=yield done
+2026-12-10 03:33:38,539 robustness soynam rob_alpha0.2 done
+2026-12-10 03:33:41,988 rob_alpha0.05 soynam group s0 trait=yield done
+2026-12-10 03:33:42,004 robustness soynam rob_alpha0.05 done
+2026-12-10 03:33:42,004 stage robustness finished in 1.2 min
+/home/user/b_4/Target_Journal_Submission/code/src/relcp/data/loaders.py:131: RuntimeWarning: invalid value encountered in cast
+  X = G.values.astype(np.float32)
+2026-12-10 03:33:50,595 gen_cluster soynam group s0 trait=yield done
+2026-12-10 03:33:51,730 gen_half soynam group s0 trait=yield done
+2026-12-10 03:33:51,744 generalization seed 0 done
+2026-12-10 03:33:51,745 stage generalization finished in 0.2 min
+loaded 40,912 per-line records from 48 units
+/home/user/b_4/Target_Journal_Submission/code/src/relcp/data/loaders.py:131: RuntimeWarning: invalid value encountered in cast
+  X = G.values.astype(np.float32)
+/home/user/b_4/Target_Journal_Submission/code/src/relcp/data/loaders.py:131: RuntimeWarning: invalid value encountered in cast
+  X = G.values.astype(np.float32)
+analysis finished -> /home/user/b_4/Target_Journal_Submission/results/quick
+2026-12-10 03:34:13,485 all requested stages finished in 10.1 min
+DONE

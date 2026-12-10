@@ -117,7 +117,7 @@ def fig_structure(cfg, P):
         m[te] = True
         ax.scatter(pcs[~m, 0], pcs[~m, 1], s=3, c="#b8b8b8", lw=0, label="training groups")
         ax.scatter(pcs[m, 0], pcs[m, 1], s=3, c="#6a4ce2", lw=0, label="held-out groups")
-        ax.set_title(f"{DS_LABEL[name]} (n={ds.n}, {len(set(ds.groups))} groups)", fontsize=8)
+        ax.set_title(f"{DS_LABEL[name]}\n(n={ds.n}, {len(set(ds.groups))} groups)", fontsize=8)
         ax.set_xlabel("PC1")
         ax.set_ylabel("PC2" if name == cfg["run"]["datasets"][0] else "")
         ax.set_xticks([])
@@ -218,7 +218,7 @@ def fig_ablation(SC, proposed, P, LABEL):
     d["gap"] = (d.coverage - 0.9).abs()
     pt = d.groupby(["method", "dataset", "trait"], as_index=False).mean(numeric_only=True)
     fig, axes = plt.subplots(1, 3, figsize=(6.7, 2.6), sharey=True)
-    for ax, (col, ttl) in zip(axes, (("gap", "|coverage - 0.90|"), ("bin_gap_mean", "Conditional gap (quintiles)"),
+    for ax, (col, ttl) in zip(axes, (("gap", "|coverage - 0.90|"), ("bin_gap_mean", "Conditional gap"),
                                      ("width_rel", "Relative width"))):
         for i, m in enumerate(keys):
             s = pt[pt.method == m][col]

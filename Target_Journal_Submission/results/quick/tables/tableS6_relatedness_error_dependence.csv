@@ -1,0 +1,5 @@
+dataset,n_trait_cells,median_spearman,ci_lo,ci_hi,min_spearman,max_spearman,abs_err_low_over_high_rho
+rice,2,0.0982,0.096,0.1005,0.096,0.1005,0.8103
+soynam,1,0.008,,,0.008,0.008,0.9634
+wheat,1,-0.0441,,,-0.0441,-0.0441,1.0874
+all,4,0.052,-0.0441,0.1005,-0.0441,0.1005,0.9179

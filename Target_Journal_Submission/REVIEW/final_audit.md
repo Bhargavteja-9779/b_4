@@ -18,7 +18,7 @@ Date of audit: 2026-12-10. Performed by the research agent on the package in thi
 | Item | Evidence |
 |---|---|
 | Unit tests | `python -m pytest -q tests`: 18 passed (conformal quantile and coverage under exchangeability, normalised/Mondrian intervals, fold construction, leakage checks, REML/PEV, statistics helpers). |
-| Quick mode from scratch | QUICK_RESULT_PLACEHOLDER |
+| Quick mode from scratch | `python run_all.py --mode quick` run from an empty `results/quick` folder: all seven stages completed in 10.1 min without error (main 5.8 min, robustness 1.2 min, generalisation 0.2 min, analysis included); outputs: `results/quick/{metrics.json, statistics.json, tables/, figures/}`; log `results/quick_run.log`. |
 | Full run | `run_all.py --mode full --stages main,robustness,generalization`: 324 result units, 1,978,260 per-line records; main 45.7 min (final segment), robustness 84.2 min, generalisation 8.8 min on 4 CPU cores; resumed after four interruptions (the first deliberate, three container restarts); only the unit in progress was recomputed each time. Analysis stage (`scripts/analyze.py full`) was re-run several times after text-driven additions; it regenerates all tables, figures, `metrics.json` and `statistics.json` in a few minutes. |
 | Determinism | Seeds are predefined in the configuration (0–4; 100–101 for development) and fold assignment is derived from a keyed hash of dataset, protocol, seed and fold count; LightGBM/MLP threads may cause floating-point differences at the 1e-6 level, which were not investigated. |
 | Data | Public sources, SHA-256 manifest (`code/data/raw/MANIFEST.json`, raw files not committed); label-free audit re-run in this session (`results/audit/leakage_audit.json`; SoyNAM source now reads 2011–2013). |
@@ -48,4 +48,12 @@ Date of audit: 2026-12-10. Performed by the research agent on the package in thi
 
 ## 6. Decision
 
-DECISION_PLACEHOLDER
+**Decision: READY FOR SUBMISSION — conditional on the human-only items in Section 5.**
+
+This is the agent's judgement about the scientific package, not a prediction that the paper will be accepted, and not a statement that nothing remains to be done. The reasoning:
+
+* **What is complete.** The pre-specified design was run in full (324 units, 1,978,260 per-line records; three datasets, 14 trait cells, four predictors, two protocols, nine interval procedures, 19 robustness scenarios). Every number in the manuscript is traced to a machine-generated result file (214 values in `manuscript/number_audit.json`); the 54 references were re-resolved against Crossref/OpenAlex; the unit tests pass (18); a from-scratch quick-mode run finished without errors; the DOCX files were re-opened and checked against the journal's formatting rules; ten simulated review rounds were run and their findings were fixed in the text, the code or the analysis.
+* **Why no further experiment was started.** The main hypothesis for the new method (RM-CP) was tested as designed and **was not supported**; the paper reports that and recommends the simpler, group-wise cross-conformal procedure, whose coverage was within −0.002 and +0.025 of nominal in every one of the 14 cells. The remaining weaknesses (rejection-risk report: novelty HIGH, external validity HIGH, baseline adequacy MEDIUM) would be reduced only by new data panels with real family structure, a weighted-conformal baseline or a theoretical result. These are extensions beyond this study's pre-specified scope; adding them now, after seeing the results, would change the question rather than strengthen the answer, and no experiment in the current design is outstanding. The paper states these limits in Section 4.5.
+* **Residual risk (not zero).** A reviewer may regard the advance as incremental, the three panels as too few, and the 72-day figure as an empirical median that the journal does not promise. See `REVIEW/rejection_risk_report.md` for all 13 categories.
+* **What would change this decision to NOT READY.** Failure of any Section 5 item (author, funding, competing-interest and generative-AI declarations; human verification of the content and references; repository DOI; confirmation of reference style and fee), or a human check of the cited papers' full texts that contradicts a statement in the Introduction or Discussion.
+

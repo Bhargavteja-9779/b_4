@@ -1,0 +1,13 @@
+method,dataset,trait,model,group,coverage,rho,n
+grp,rice,YLD_WS,gblup,C06,0.68,0.496,25.0
+grp,soynam,yield,mlp,F12,0.7,0.332,140.0
+grp,soynam,yield,gblup,F12,0.707,0.332,140.0
+grp,rice,YLD_WS,lgbm,C06,0.72,0.496,25.0
+grp,rice,YLD_WS,mlp,C06,0.72,0.496,25.0
+grp,wheat,GY_env1,mlp,C08,0.743,0.274,35.0
+grp,soynam,yield,lgbm,F12,0.75,0.332,140.0
+grp,rice,YLD_WS,mlp,C07,0.778,0.354,9.0
+grp,rice,YLD_WS,lgbm,C07,0.778,0.354,9.0
+grp,rice,YLD_WS,gblup,C07,0.778,0.354,9.0
+grp,soynam,yield,lgbm,F09,0.786,0.329,140.0
+grp,soynam,yield,mlp,F09,0.793,0.329,140.0
