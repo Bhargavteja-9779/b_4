@@ -145,3 +145,11 @@
 /home/user/b_4/Target_Journal_Submission/code/src/relcp/data/loaders.py:131: RuntimeWarning: invalid value encountered in cast
   X = G.values.astype(np.float32)
 2026-12-10 00:08:03,108 dataset soynam: 5478 lines x 4315 markers, 40 groups
+2026-12-10 00:12:34,477 main soynam random s1 trait=yield done
+=== 2026-12-10 00:39:44 container restarted (3rd); resuming full run ===
+2026-12-10 00:39:47,273 hardware: {'device': 'cpu', 'cpu_count': 4, 'platform': 'Linux-6.18.44-fc-v1478-x86_64-with-glibc2.39', 'python': '3.13.18', 'torch': '2.15.0+cpu'}
+2026-12-10 00:39:49,038 dataset wheat: 599 lines x 1183 markers, 10 groups
+2026-12-10 00:39:53,659 dataset rice: 315 lines x 10000 markers, 8 groups
+/home/user/b_4/Target_Journal_Submission/code/src/relcp/data/loaders.py:131: RuntimeWarning: invalid value encountered in cast
+  X = G.values.astype(np.float32)
+2026-12-10 00:39:58,906 dataset soynam: 5478 lines x 4315 markers, 40 groups
