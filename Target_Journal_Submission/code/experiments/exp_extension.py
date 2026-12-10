@@ -28,7 +28,7 @@ def run(which: str = "main") -> None:
                 for seed in e["seeds"]:
                     run_unit(ds, protocol, seed, e["models"], cfg, OUT, tag="ext", methods=e["methods"])
     elif which == "cvp":
-        c = e["cvp"]
+        c = cfg["cvp"]
         for name in c["datasets"]:
             ds = load_dataset(name, cfg)
             for seed in c["seeds"]:

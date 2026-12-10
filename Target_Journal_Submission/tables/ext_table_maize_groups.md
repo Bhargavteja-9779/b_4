@@ -1,0 +1,26 @@
+| dataset   | protocol   | method   |   coverage |   abs_gap |   width_rel |   iscore_rel |
+|:----------|:-----------|:---------|-----------:|----------:|------------:|-------------:|
+| maize     | group      | cv_rand  |      0.839 |     0.061 |       2.340 |        3.702 |
+| maize     | group      | grp      |      0.913 |     0.013 |       2.837 |        3.540 |
+| maize     | group      | grp_norm |      0.884 |     0.016 |       2.625 |        3.497 |
+| maize     | group      | wcp_grp  |      0.989 |     0.089 |       5.294 |        5.387 |
+| maize     | group      | wcp_rand |      0.978 |     0.078 |       5.077 |        5.253 |
+| maize     | group      | wcp_rho  |      0.922 |     0.022 |       3.109 |        3.624 |
+| maize     | random     | cv_rand  |      0.916 |     0.016 |       2.465 |        3.153 |
+| maize     | random     | grp      |      0.946 |     0.046 |       2.860 |        3.288 |
+| maize     | random     | grp_norm |      0.925 |     0.025 |       2.588 |        3.103 |
+| maize     | random     | wcp_grp  |      0.947 |     0.047 |       2.867 |        3.293 |
+| maize     | random     | wcp_rand |      0.916 |     0.016 |       2.478 |        3.159 |
+| maize     | random     | wcp_rho  |      0.903 |     0.003 |       2.343 |        3.143 |
+| maize_gg  | group      | cv_rand  |      0.803 |     0.097 |       2.298 |        4.176 |
+| maize_gg  | group      | grp      |      0.883 |     0.017 |       2.918 |        3.958 |
+| maize_gg  | group      | grp_norm |      0.860 |     0.040 |       2.772 |        4.020 |
+| maize_gg  | group      | wcp_grp  |      0.951 |     0.051 |       4.684 |        5.111 |
+| maize_gg  | group      | wcp_rand |      0.949 |     0.049 |       4.547 |        4.944 |
+| maize_gg  | group      | wcp_rho  |      0.837 |     0.063 |       2.504 |        3.892 |
+| maize_gg  | random     | cv_rand  |      0.910 |     0.010 |       2.461 |        3.168 |
+| maize_gg  | random     | grp      |      0.953 |     0.053 |       3.006 |        3.379 |
+| maize_gg  | random     | grp_norm |      0.938 |     0.038 |       2.766 |        3.183 |
+| maize_gg  | random     | wcp_grp  |      0.952 |     0.052 |       3.012 |        3.377 |
+| maize_gg  | random     | wcp_rand |      0.912 |     0.012 |       2.481 |        3.171 |
+| maize_gg  | random     | wcp_rho  |      0.898 |     0.002 |       2.351 |        3.162 |

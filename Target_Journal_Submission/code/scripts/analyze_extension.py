@@ -237,6 +237,44 @@ def main() -> None:
            TABLES / "ext_table_wcp_sensitivity")
         metrics["wcp_sensitivity"] = g.to_dict(orient="records")
 
+    # ---- group CV+ comparator (Amendment A4; descriptive, no test), real data -------------------------------------------
+    cv = SC[(SC.tag == "cvp") & (SC.protocol == "group") & (SC.dataset != "maize_gg")]
+    cvp_cell = None
+    if len(cv):
+        cvp_cell = cv.groupby(["dataset", "trait", "method"], as_index=False).mean(numeric_only=True)
+        cvp_cell["abs_gap"] = (cvp_cell["coverage"] - NOM).abs()
+        rows = []
+        for ds, g in cvp_cell.groupby("dataset"):
+            for m in ("cv_rand", "rand_cvp", "grp", "grp_cvp"):
+                x = g[g.method == m]
+                if len(x):
+                    rows.append({"dataset": ds, "method": m, "n_cells": len(x), "coverage": x.coverage.mean(), "abs_gap": x.abs_gap.mean(),
+                                 "width_rel": x.width_rel.mean(), "iscore_rel": x.iscore_rel.mean()})
+        for label, dss in (("all", NEW + OLD), ("new", NEW), ("original", OLD)):
+            g = cvp_cell[cvp_cell.dataset.isin(dss)]
+            for m in ("cv_rand", "rand_cvp", "grp", "grp_cvp"):
+                x = g[g.method == m]
+                if len(x):
+                    rows.append({"dataset": f"[{label} cells]", "method": m, "n_cells": len(x), "coverage": x.coverage.mean(),
+                                 "abs_gap": x.abs_gap.mean(), "width_rel": x.width_rel.mean(), "iscore_rel": x.iscore_rel.mean()})
+        CV = pd.DataFrame(rows)
+        md(CV, TABLES / "ext_table_cvplus")
+        pv = cvp_cell.pivot_table(index=["dataset", "trait"], columns="method", values=["coverage", "width_rel"])
+        metrics["cvplus_real"] = {
+            "table": CV.to_dict(orient="records"),
+            "n_cells": int(len(pv)),
+            "median_cov_diff_grpcvp_minus_grp": float(np.median(pv[("coverage", "grp_cvp")] - pv[("coverage", "grp")])),
+            "max_abs_cov_diff_grpcvp_vs_grp": float(np.abs(pv[("coverage", "grp_cvp")] - pv[("coverage", "grp")]).max()),
+            "median_width_ratio_grpcvp_over_grp": float(np.median(pv[("width_rel", "grp_cvp")] / pv[("width_rel", "grp")])),
+            "seeds": sorted(int(s) for s in cv["seed"].unique()) if "seed" in cv else None}
+    cp = EXT / "simulation_cvp.csv"
+    if cp.exists():
+        sc_ = pd.read_csv(cp)
+        g = sc_.groupby(["scenario", "method"]).agg(coverage=("coverage", "mean"), width_rel=("width_rel", "mean"),
+                                                    n_rep=("rep", "nunique")).reset_index()
+        md(g, TABLES / "ext_table_simulation_cvplus")
+        metrics["cvplus_simulation"] = g.to_dict(orient="records")
+
     # ---- simulation ---------------------------------------------------------------------------------------------------
     sp = EXT / "simulation_results.csv"
     if sp.exists():

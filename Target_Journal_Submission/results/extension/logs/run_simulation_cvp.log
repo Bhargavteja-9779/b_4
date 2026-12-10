@@ -1,0 +1,44 @@
+[Parallel(n_jobs=2)]: Using backend LokyBackend with 2 concurrent workers.
+[Parallel(n_jobs=2)]: Done  14 tasks      | elapsed:    6.8s
+[Parallel(n_jobs=2)]: Done  68 tasks      | elapsed:   23.9s
+[Parallel(n_jobs=2)]: Done 158 tasks      | elapsed:   47.2s
+[Parallel(n_jobs=2)]: Done 284 tasks      | elapsed:  1.3min
+[Parallel(n_jobs=2)]: Done 360 out of 360 | elapsed:  1.8min finished
+                         coverage  width_rel
+scenario       method                       
+control_random cv_rand      0.898      3.074
+               grp          0.911      3.196
+               grp_cvp      0.913      3.236
+               rand_cvp     0.901      3.099
+fam_F010       cv_rand      0.775      2.350
+               grp          0.906      3.282
+               grp_cvp      0.910      3.324
+               rand_cvp     0.776      2.351
+few_groups     cv_rand      0.886      3.151
+               grp          0.898      3.273
+               grp_cvp      0.901      3.297
+               rand_cvp     0.888      3.165
+het_corr04     cv_rand      0.887      3.195
+               grp          0.901      3.316
+               grp_cvp      0.900      3.324
+               rand_cvp     0.888      3.201
+het_corr07     cv_rand      0.884      3.144
+               grp          0.898      3.272
+               grp_cvp      0.899      3.280
+               rand_cvp     0.885      3.154
+novel_F025     cv_rand      0.884      3.152
+               grp          0.889      3.185
+               grp_cvp      0.892      3.204
+               rand_cvp     0.888      3.174
+pop_F002       cv_rand      0.901      3.209
+               grp          0.901      3.219
+               grp_cvp      0.903      3.235
+               rand_cvp     0.901      3.225
+pop_F010       cv_rand      0.890      3.077
+               grp          0.906      3.229
+               grp_cvp      0.906      3.246
+               rand_cvp     0.892      3.103
+pop_F025       cv_rand      0.864      2.956
+               grp          0.899      3.248
+               grp_cvp      0.900      3.264
+               rand_cvp     0.866      2.972

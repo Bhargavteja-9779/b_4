@@ -1,0 +1,9 @@
+2026-12-10 15:47:39,509 dataset apple: 233 lines x 2805 markers, 17 groups
+2026-12-10 15:47:40,477 dataset pine: 861 lines x 3430 markers, 71 groups
+2026-12-10 15:47:51,297 dataset rdp1: 413 lines x 10000 markers, 5 groups
+2026-12-10 15:47:58,437 dataset maize: 246 lines x 10000 markers, 8 groups
+2026-12-10 15:47:58,727 dataset wheat: 599 lines x 1183 markers, 10 groups
+2026-12-10 15:48:05,359 dataset rice: 315 lines x 10000 markers, 8 groups
+/home/user/b_4/Target_Journal_Submission/code/src/relcp/data/loaders.py:131: RuntimeWarning: invalid value encountered in cast
+  X = G.values.astype(np.float32)
+2026-12-10 15:48:12,019 dataset soynam: 5478 lines x 4315 markers, 40 groups

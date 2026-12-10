@@ -1,0 +1,263 @@
+{
+  "apple": {
+    "n_lines": 233,
+    "n_markers_after_qc": 2805,
+    "n_groups": 17,
+    "group_kind": "family",
+    "group_sizes_min_median_max": [
+      11,
+      14.0,
+      15
+    ],
+    "duplicate_id_count": 0,
+    "hygiene": {
+      "rule": "exclude lines with a near-identical genotype (r>=0.98) in a different group",
+      "n_excluded": 10,
+      "n_before": 243
+    },
+    "exact_duplicate_genotype_sets": 0,
+    "exact_duplicate_sets_spanning_groups": 0,
+    "near_duplicate_pairs_r_ge_0.98": 0,
+    "near_duplicate_pairs_spanning_groups": 0,
+    "mean_relationship_within_groups": 0.22502655358943685,
+    "mean_relationship_between_groups": -0.017700377849460113,
+    "group_folds_disjoint_by_construction": true,
+    "traits": {
+      "WT_HB": {
+        "n": 233,
+        "missing_frac": 0.0,
+        "n_abs_z_gt_4": 0,
+        "mean": 183.28884120171676,
+        "sd": 35.934611693203344
+      },
+      "GRE_HB": {
+        "n": 233,
+        "missing_frac": 0.0,
+        "n_abs_z_gt_4": 0,
+        "mean": 2.284420600858369,
+        "sd": 1.2221435941516117
+      },
+      "FF_HB": {
+        "n": 233,
+        "missing_frac": 0.0,
+        "n_abs_z_gt_4": 0,
+        "mean": 8.734163090128755,
+        "sd": 1.7258231373169746
+      },
+      "CRI_HB": {
+        "n": 233,
+        "missing_frac": 0.0,
+        "n_abs_z_gt_4": 0,
+        "mean": 4.814291845493562,
+        "sd": 0.829043888406073
+      }
+    },
+    "meta": {
+      "source": "ASRgenomics::apple, from Kumar et al. 2015 (247 apple clones from full-sib families, 2,828 SNP)",
+      "qc": {
+        "n_markers_in": 2828,
+        "n_markers_kept": 2805,
+        "maf_min": 0.05,
+        "miss_max": 0.2
+      },
+      "trait_note": "fruit-quality phenotypes as provided, Hawkes Bay site (suffix HB); trait names as in the source file",
+      "group_definition": "17 real full-sib families (column Family)",
+      "hygiene": {
+        "rule": "exclude lines with a near-identical genotype (r>=0.98) in a different group",
+        "n_excluded": 10,
+        "n_before": 243
+      }
+    }
+  },
+  "pine": {
+    "n_lines": 861,
+    "n_markers_after_qc": 3430,
+    "n_groups": 71,
+    "group_kind": "family",
+    "group_sizes_min_median_max": [
+      1,
+      14.0,
+      16
+    ],
+    "duplicate_id_count": 0,
+    "hygiene": {
+      "rule": "exclude lines with a near-identical genotype (r>=0.98) in a different group",
+      "n_excluded": 0,
+      "n_before": 861
+    },
+    "exact_duplicate_genotype_sets": 0,
+    "exact_duplicate_sets_spanning_groups": 0,
+    "near_duplicate_pairs_r_ge_0.98": 0,
+    "near_duplicate_pairs_spanning_groups": 0,
+    "mean_relationship_within_groups": 0.44667416330685555,
+    "mean_relationship_between_groups": -0.007945929084663348,
+    "group_folds_disjoint_by_construction": true,
+    "traits": {
+      "DBH_Adj": {
+        "n": 861,
+        "missing_frac": 0.0,
+        "n_abs_z_gt_4": 0,
+        "mean": 0.29362309936236936,
+        "sd": 1.5468302183519123
+      }
+    },
+    "meta": {
+      "source": "ASRgenomics::pine, from Resende et al. 2012 (loblolly pine, 4,853 SNP)",
+      "qc": {
+        "n_markers_in": 4853,
+        "n_markers_kept": 3430,
+        "maf_min": 0.05,
+        "miss_max": 0.2
+      },
+      "trait_note": "DBH_Adj: deregressed estimated breeding value for diameter at breast height at age 6 (site Nassau), as provided",
+      "group_definition": "71 full-sib families (Mother x Father)",
+      "hygiene": {
+        "rule": "exclude lines with a near-identical genotype (r>=0.98) in a different group",
+        "n_excluded": 0,
+        "n_before": 861
+      }
+    }
+  },
+  "rdp1": {
+    "n_lines": 413,
+    "n_markers_after_qc": 10000,
+    "n_groups": 5,
+    "group_kind": "subpopulation",
+    "group_sizes_min_median_max": [
+      57,
+      87.0,
+      97
+    ],
+    "duplicate_id_count": 0,
+    "hygiene": {
+      "rule": "exclude lines with a near-identical genotype (r>=0.98) in a different group",
+      "n_excluded": 0,
+      "n_before": 413
+    },
+    "exact_duplicate_genotype_sets": 0,
+    "exact_duplicate_sets_spanning_groups": 0,
+    "near_duplicate_pairs_r_ge_0.98": 15,
+    "near_duplicate_pairs_spanning_groups": 0,
+    "mean_relationship_within_groups": 0.46921670846304186,
+    "mean_relationship_between_groups": -0.12371301464765136,
+    "group_folds_disjoint_by_construction": true,
+    "traits": {
+      "FT_AR": {
+        "n": 374,
+        "missing_frac": 0.09443099273607747,
+        "n_abs_z_gt_4": 1,
+        "mean": 87.94439187483958,
+        "sd": 12.610353004066338
+      },
+      "PH": {
+        "n": 383,
+        "missing_frac": 0.07263922518159804,
+        "n_abs_z_gt_4": 0,
+        "mean": 116.58263848801569,
+        "sd": 21.064931590438764
+      },
+      "SL": {
+        "n": 377,
+        "missing_frac": 0.0871670702179177,
+        "n_abs_z_gt_4": 1,
+        "mean": 8.400282308814322,
+        "sd": 0.9493862470425397
+      },
+      "SNP_PAN": {
+        "n": 376,
+        "missing_frac": 0.08958837772397099,
+        "n_abs_z_gt_4": 1,
+        "mean": 4.854190060215426,
+        "sd": 0.3294244156920272
+      }
+    },
+    "meta": {
+      "source": "Rice Diversity Panel 1, 44K SNP set (Zhao et al. 2011 Nat Commun; ricediversity.org)",
+      "qc": {
+        "n_markers_in": 36901,
+        "n_markers_kept": 33171,
+        "maf_min": 0.05,
+        "miss_max": 0.2,
+        "n_markers_subsampled": 10000
+      },
+      "trait_note": "phenotypes as provided; missing codes (-9) set to NaN",
+      "group_definition": "5 real subpopulations (labels merged below 20 accessions: ['AROMATIC'] -> ADMIX)",
+      "hygiene": {
+        "rule": "exclude lines with a near-identical genotype (r>=0.98) in a different group",
+        "n_excluded": 0,
+        "n_before": 413
+      }
+    }
+  },
+  "maize": {
+    "n_lines": 246,
+    "n_markers_after_qc": 10000,
+    "n_groups": 8,
+    "group_kind": "genotype_cluster",
+    "group_sizes_min_median_max": [
+      6,
+      26.0,
+      92
+    ],
+    "duplicate_id_count": 0,
+    "hygiene": {
+      "rule": "exclude lines with a near-identical genotype (r>=0.98) in a different group",
+      "n_excluded": 0,
+      "n_before": 246
+    },
+    "exact_duplicate_genotype_sets": 0,
+    "exact_duplicate_sets_spanning_groups": 0,
+    "near_duplicate_pairs_r_ge_0.98": 0,
+    "near_duplicate_pairs_spanning_groups": 0,
+    "mean_relationship_within_groups": 0.0808708483280759,
+    "mean_relationship_between_groups": -0.025962317637622218,
+    "group_folds_disjoint_by_construction": true,
+    "traits": {
+      "grain.yield": {
+        "n": 246,
+        "missing_frac": 0.0,
+        "n_abs_z_gt_4": 0,
+        "mean": -1.1986798184570796e-15,
+        "sd": 0.9712465995282425
+      },
+      "grain.number": {
+        "n": 246,
+        "missing_frac": 0.0,
+        "n_abs_z_gt_4": 0,
+        "mean": -1.3309678562530656e-13,
+        "sd": 378.6309732402687
+      },
+      "seed.size": {
+        "n": 246,
+        "missing_frac": 0.0,
+        "n_abs_z_gt_4": 0,
+        "mean": 2.1951726795840493e-14,
+        "sd": 18.786891905833436
+      },
+      "anthesis": {
+        "n": 246,
+        "missing_frac": 0.0,
+        "n_abs_z_gt_4": 0,
+        "mean": 1.0398186376977075e-15,
+        "sd": 2.340703967941259
+      }
+    },
+    "meta": {
+      "source": "statgenGWAS::drops (DROPS maize panel; 246 lines, 10 field experiments, 41,722 SNP)",
+      "qc": {
+        "n_markers_in": 41722,
+        "n_markers_kept": 41722,
+        "maf_min": 0.05,
+        "miss_max": 0.2,
+        "n_markers_subsampled": 10000
+      },
+      "trait_note": "line effects from an additive line + experiment backfitting model",
+      "group_definition": "Ward clusters (k=8) on top-10 marker PCs",
+      "hygiene": {
+        "rule": "exclude lines with a near-identical genotype (r>=0.98) in a different group",
+        "n_excluded": 0,
+        "n_before": 246
+      }
+    }
+  }
+}

@@ -1,0 +1,100 @@
+[Parallel(n_jobs=2)]: Using backend LokyBackend with 2 concurrent workers.
+[Parallel(n_jobs=2)]: Done  14 tasks      | elapsed:    7.1s
+[Parallel(n_jobs=2)]: Done  68 tasks      | elapsed:   27.6s
+[Parallel(n_jobs=2)]: Done 158 tasks      | elapsed:   59.8s
+[Parallel(n_jobs=2)]: Done 284 tasks      | elapsed:  1.6min
+[Parallel(n_jobs=2)]: Done 446 tasks      | elapsed:  2.5min
+[Parallel(n_jobs=2)]: Done 644 tasks      | elapsed:  3.3min
+[Parallel(n_jobs=2)]: Done 720 out of 720 | elapsed:  3.8min finished
+                                 coverage  width_rel
+variant scenario       method                       
+C0.01   control_random cv_rand      0.898      3.074
+                       grp          0.911      3.196
+                       wcp_grp      0.911      3.203
+                       wcp_rand     0.898      3.078
+                       wcp_rho      0.898      3.073
+        fam_F010       cv_rand      0.775      2.350
+                       grp          0.906      3.282
+                       wcp_grp      0.933      3.598
+                       wcp_rand     0.822      2.616
+                       wcp_rho      0.819      2.618
+        few_groups     cv_rand      0.886      3.151
+                       grp          0.898      3.273
+                       wcp_grp      0.932      3.612
+                       wcp_rand     0.922      3.467
+                       wcp_rho      0.920      3.462
+        het_corr04     cv_rand      0.887      3.195
+                       grp          0.901      3.316
+                       wcp_grp      0.909      3.416
+                       wcp_rand     0.897      3.291
+                       wcp_rho      0.929      3.608
+        het_corr07     cv_rand      0.884      3.144
+                       grp          0.898      3.272
+                       wcp_grp      0.910      3.392
+                       wcp_rand     0.896      3.248
+                       wcp_rho      0.927      3.562
+        novel_F025     cv_rand      0.884      3.152
+                       grp          0.889      3.185
+                       wcp_grp      0.931      3.629
+                       wcp_rand     0.929      3.588
+                       wcp_rho      0.922      3.515
+        pop_F002       cv_rand      0.901      3.209
+                       grp          0.901      3.219
+                       wcp_grp      0.906      3.263
+                       wcp_rand     0.905      3.248
+                       wcp_rho      0.907      3.283
+        pop_F010       cv_rand      0.890      3.077
+                       grp          0.906      3.229
+                       wcp_grp      0.914      3.328
+                       wcp_rand     0.899      3.180
+                       wcp_rho      0.929      3.502
+        pop_F025       cv_rand      0.864      2.956
+                       grp          0.899      3.248
+                       wcp_grp      0.914      3.435
+                       wcp_rand     0.880      3.091
+                       wcp_rho      0.908      3.352
+clip0.1 control_random cv_rand      0.898      3.074
+                       grp          0.911      3.196
+                       wcp_grp      0.911      3.202
+                       wcp_rand     0.899      3.078
+                       wcp_rho      0.898      3.071
+        fam_F010       cv_rand      0.775      2.350
+                       grp          0.906      3.282
+                       wcp_grp      0.974      4.398
+                       wcp_rand     0.899      3.190
+                       wcp_rho      0.905      3.238
+        few_groups     cv_rand      0.886      3.151
+                       grp          0.898      3.273
+                       wcp_grp      0.998      6.492
+                       wcp_rand     0.997      6.110
+                       wcp_rho      0.997      6.110
+        het_corr04     cv_rand      0.887      3.195
+                       grp          0.901      3.316
+                       wcp_grp      0.943      3.937
+                       wcp_rand     0.935      3.792
+                       wcp_rho      0.972      4.369
+        het_corr07     cv_rand      0.884      3.144
+                       grp          0.898      3.272
+                       wcp_grp      0.944      3.877
+                       wcp_rand     0.933      3.704
+                       wcp_rho      0.971      4.297
+        novel_F025     cv_rand      0.884      3.152
+                       grp          0.889      3.185
+                       wcp_grp      0.972      4.388
+                       wcp_rand     0.970      4.326
+                       wcp_rho      0.970      4.326
+        pop_F002       cv_rand      0.901      3.209
+                       grp          0.901      3.219
+                       wcp_grp      0.912      3.321
+                       wcp_rand     0.909      3.297
+                       wcp_rho      0.922      3.494
+        pop_F010       cv_rand      0.890      3.077
+                       grp          0.906      3.229
+                       wcp_grp      0.944      3.814
+                       wcp_rand     0.935      3.649
+                       wcp_rho      0.973      4.236
+        pop_F025       cv_rand      0.864      2.956
+                       grp          0.899      3.248
+                       wcp_grp      0.965      4.300
+                       wcp_rand     0.944      3.889
+                       wcp_rho      0.957      4.028

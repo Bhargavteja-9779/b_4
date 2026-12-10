@@ -1,0 +1,116 @@
+{
+ "tests": [
+  {
+   "family": "N",
+   "name": "N1 cv_rand coverage < 0.90 (new cells)",
+   "n": 13,
+   "p": 0.0006103515625,
+   "median": 0.8475609756097561,
+   "mean": 0.8467862279959235,
+   "effect_median_cov_minus_nominal": -0.05243902439024395,
+   "p_holm": 0.001220703125
+  },
+  {
+   "family": "N",
+   "name": "N2 |gap| group CC < |gap| cv_rand (new cells)",
+   "n_pairs": 13,
+   "median_diff": -0.03983739837398381,
+   "mean_diff": -0.04821575821940004,
+   "p": 0.0003662109375,
+   "rank_biserial": -0.9560439560439561,
+   "ci": [
+    -0.06585365853658542,
+    -0.007725321888411907
+   ],
+   "p_holm": 0.0010986328125
+  },
+  {
+   "family": "N",
+   "name": "N3 |gap| group CC vs RM-CP (new cells)",
+   "n_pairs": 13,
+   "median_diff": -0.005150214592274827,
+   "mean_diff": -0.004932496007816294,
+   "p": 0.0732421875,
+   "rank_biserial": -0.4725274725274725,
+   "ci": [
+    -0.014095744680851174,
+    0.001061007957559701
+   ],
+   "note": "alternative 'less' = group CC has the smaller |gap|; RM-CP better would be a positive median difference",
+   "p_holm": 0.0732421875
+  },
+  {
+   "family": "W",
+   "name": "W group CC vs wcp_rand (all cells)",
+   "n_pairs": 27,
+   "median_diff": -0.059854014598540006,
+   "mean_diff": -0.05205566654016825,
+   "p": 1.4901161193847656e-08,
+   "rank_biserial": -1.0,
+   "ci": [
+    -0.06951219512195128,
+    -0.029184549356223277
+   ],
+   "p_holm": 4.470348358154297e-08
+  },
+  {
+   "family": "W",
+   "name": "W group CC vs wcp_grp (all cells)",
+   "n_pairs": 27,
+   "median_diff": -0.05785953177257497,
+   "mean_diff": -0.04636368265043758,
+   "p": 1.4901161193847656e-08,
+   "rank_biserial": -1.0,
+   "ci": [
+    -0.07408759124087605,
+    -0.026711185308847973
+   ],
+   "p_holm": 4.470348358154297e-08
+  },
+  {
+   "family": "W",
+   "name": "W group CC vs wcp_rho (all cells)",
+   "n_pairs": 27,
+   "median_diff": -0.01416957026713117,
+   "mean_diff": -0.018660886738726463,
+   "p": 1.5929341316223145e-05,
+   "rank_biserial": -0.8624338624338624,
+   "ci": [
+    -0.01788321167883211,
+    -0.01000365096750655
+   ],
+   "p_holm": 1.5929341316223145e-05
+  },
+  {
+   "family": "S",
+   "name": "S1 Spearman(log R, cv_rand deficit) < 0 (new cells)",
+   "n": 13,
+   "spearman": -0.9835164835164836,
+   "p": 8.056072866047618e-10,
+   "p_holm": 1.6112145732095236e-09
+  },
+  {
+   "family": "S",
+   "name": "S2 shift-index fit beats constant deficit on new cells",
+   "n_pairs": 13,
+   "median_diff": 0.02306000536269428,
+   "mean_diff": 0.03016240138915128,
+   "p": 0.0001220703125,
+   "rank_biserial": 1.0,
+   "ci": [
+    0.018047140681236452,
+    0.034141980717633115
+   ],
+   "mae_fit": 0.009828342378558052,
+   "mae_constant": 0.03999074376770933,
+   "slope": -0.376627369358966,
+   "intercept": 0.009765135134422518,
+   "p_holm": 0.0001220703125
+  }
+ ],
+ "notes": {
+  "unit": "trait cell (dataset x trait), predictors GBLUP and RKHS averaged, seeds averaged",
+  "multiplicity": "Holm within family (N: 3 tests, W: 3, S: 2)",
+  "design": "supplementary/extension_preregistration.md"
+ }
+}

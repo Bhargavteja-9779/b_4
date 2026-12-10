@@ -1,0 +1,10 @@
+| family   | name                                                   |        n |      p |   median |   p_holm |   n_pairs |   median_diff |   rank_biserial |   spearman |   mae_fit |   mae_constant |
+|:---------|:-------------------------------------------------------|---------:|-------:|---------:|---------:|----------:|--------------:|----------------:|-----------:|----------:|---------------:|
+| N        | N1 cv_rand coverage < 0.90 (new cells)                 |  13.0000 | 0.0006 |   0.8476 |   0.0012 |  nan      |      nan      |        nan      |   nan      |  nan      |       nan      |
+| N        | N2 |gap| group CC < |gap| cv_rand (new cells)          | nan      | 0.0004 | nan      |   0.0011 |   13.0000 |       -0.0398 |         -0.9560 |   nan      |  nan      |       nan      |
+| N        | N3 |gap| group CC vs RM-CP (new cells)                 | nan      | 0.0732 | nan      |   0.0732 |   13.0000 |       -0.0052 |         -0.4725 |   nan      |  nan      |       nan      |
+| W        | W group CC vs wcp_rand (all cells)                     | nan      | 0.0000 | nan      |   0.0000 |   27.0000 |       -0.0599 |         -1.0000 |   nan      |  nan      |       nan      |
+| W        | W group CC vs wcp_grp (all cells)                      | nan      | 0.0000 | nan      |   0.0000 |   27.0000 |       -0.0579 |         -1.0000 |   nan      |  nan      |       nan      |
+| W        | W group CC vs wcp_rho (all cells)                      | nan      | 0.0000 | nan      |   0.0000 |   27.0000 |       -0.0142 |         -0.8624 |   nan      |  nan      |       nan      |
+| S        | S1 Spearman(log R, cv_rand deficit) < 0 (new cells)    |  13.0000 | 0.0000 | nan      |   0.0000 |  nan      |      nan      |        nan      |    -0.9835 |  nan      |       nan      |
+| S        | S2 shift-index fit beats constant deficit on new cells | nan      | 0.0001 | nan      |   0.0001 |   13.0000 |        0.0231 |          1.0000 |   nan      |    0.0098 |         0.0400 |
