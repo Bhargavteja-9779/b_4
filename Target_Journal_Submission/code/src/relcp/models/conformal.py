@@ -98,3 +98,20 @@ def mondrian_interval(yhat: np.ndarray, rho_te: np.ndarray, rho_cal: np.ndarray,
 def symmetric_interval(yhat: np.ndarray, e_cal: np.ndarray, alpha: float):
     q = conformal_quantile(np.abs(e_cal), alpha)
     return yhat - q, yhat + q
+
+
+def cv_plus_interval(pred_te_folds: np.ndarray, fid_cal: np.ndarray, e_cal: np.ndarray, alpha: float):
+    """CV+ interval (Barber et al., 2021): lower = floor(alpha (n+1))-th smallest of mu_{k(i)}(x) - R_i, upper =
+    ceil((1-alpha)(n+1))-th smallest of mu_{k(i)}(x) + R_i, with R_i the absolute out-of-fold residual and k(i) the fold of
+    calibration line i.  ``pred_te_folds`` has one column per fold model.  Folds made of whole groups give the group CV+,
+    a K-fold analogue of the hierarchical jackknife+ of Lee, Barber and Willett (2026).  If a rank falls outside 1..n the
+    corresponding bound is the extreme value (finite fallback, as for the other procedures).
+    """
+    R = np.abs(np.asarray(e_cal, float))
+    n = len(R)
+    mu = pred_te_folds[:, fid_cal]                                   # (m, n)
+    k_lo = max(int(np.floor(alpha * (n + 1))), 1)
+    k_hi = min(int(np.ceil((1.0 - alpha) * (n + 1))), n)
+    lo = np.partition(mu - R[None, :], k_lo - 1, axis=1)[:, k_lo - 1]
+    hi = np.partition(mu + R[None, :], k_hi - 1, axis=1)[:, k_hi - 1]
+    return lo, hi

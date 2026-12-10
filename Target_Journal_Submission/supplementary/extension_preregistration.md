@@ -131,3 +131,22 @@ avoid a straw man, two more weight settings are added to the sensitivity analysi
 **probabilities clipped to [0.1, 0.9]** (bounded weights). The frozen setting (10 coordinates, C = 1, clip 0.01) remains the
 pre-specified result of family W; the alternatives are reported next to it and are never substituted for it. The simulation is also
 re-run with the two new settings for the weighted procedures (file `simulation_wcp_variants.csv`).
+
+## Amendment A4 (before any group-CV+ result existed)
+
+While reading the closest theory (Lee, Barber and Willett, hierarchical exchangeability, with a hierarchical jackknife+ that has a
+1 - 2 alpha guarantee when groups are exchangeable) it became clear that the cross-fitted calibration used here is a heuristic
+relative to that theory. A **CV+ comparator over group folds** (`grp_cvp`; K-fold analogue of the hierarchical jackknife+; each
+calibration line contributes mu_{k(i)}(x) -/+ R_i, Barber et al. 2021 definition of CV+) and its random-fold counterpart
+(`rand_cvp`) are therefore added: on the simulation replicates (same seeds, file `simulation_cvp.csv`) and on all seven panels
+under the group protocol with GBLUP and RKHS, seeds 0-2 (tag `cvp`). Descriptive only (no hypothesis test, no new family). What had
+been seen when this was decided: the simulation results (frozen and A3 weight settings) and a one-seed smoke test; none of
+the real-panel results of the extension had been tabulated.
+
+## Disclosed correction of an expectation (not a hypothesis)
+
+E3 says the re-run of the original panels "must reproduce the stored values". The random stream of the inner cross-fitting folds and
+of the split-conformal partition includes the run tag, so the interval procedures of the extension re-randomise those partitions.
+The analysis therefore checks that point predictions and relatedness values reproduce exactly (same outer folds and seeds) and
+reports the difference in cell-level coverage and width of the unweighted procedures between the two runs as a stability check
+under re-randomisation.

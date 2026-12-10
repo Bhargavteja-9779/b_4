@@ -268,3 +268,26 @@ def test_weighted_procedures_are_deterministic_and_do_not_see_test_phenotypes():
     for k in ("wcp_rand", "wcp_grp", "wcp_rho"):
         assert np.all(a[f"hi_{k}"] >= a[f"lo_{k}"])
     assert "diag_q_rand" in ta and ta["diag_ess_pc"] > 1
+
+
+def test_cv_plus_interval_matches_definition_and_group_folds_are_used():
+    from relcp.training.uq_fold import run_fold
+
+    rng = np.random.default_rng(5)
+    m, n, J = 6, 50, 5
+    pred = rng.normal(size=(m, J))
+    fid = rng.integers(0, J, n)
+    e = rng.normal(size=n)
+    lo, hi = cp.cv_plus_interval(pred, fid, e, 0.1)
+    for j in range(m):
+        v_lo = np.sort(pred[j, fid] - np.abs(e))
+        v_hi = np.sort(pred[j, fid] + np.abs(e))
+        assert lo[j] == v_lo[int(np.floor(0.1 * (n + 1))) - 1] and hi[j] == v_hi[int(np.ceil(0.9 * (n + 1))) - 1]
+    cfg = load_config("quick")
+    X, y = simulate(n=160, p=300, seed=11)
+    groups = np.array([f"G{i % 8}" for i in range(160)])
+    tr = np.where(~np.isin(groups, ["G0", "G1"]))[0]
+    te = np.where(np.isin(groups, ["G0", "G1"]))[0]
+    ctx = build_fold_context(X, tr)
+    a, _ = run_fold(KernelMixedModel("linear"), ctx, tr, te, y, groups, cfg, 0, ("t",), ["grp", "grp_cvp", "rand_cvp"], 0.1)
+    assert np.all(a["hi_grp_cvp"] >= a["lo_grp_cvp"]) and np.all(np.isfinite(a["lo_rand_cvp"]))

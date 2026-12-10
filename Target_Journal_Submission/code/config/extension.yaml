@@ -53,6 +53,12 @@ extension:
                {wcp_n_pc: 10, wcp_C: 0.01}, {wcp_n_pc: 10, wcp_C: 1.0, wcp_clip: 0.1}]   # last two: Amendment A3
     methods: [cv_rand, grp, wcp_rand, wcp_grp, wcp_rho]
 
+cvp:                                 # Amendment A4: group CV+ comparator (descriptive, no test)
+  datasets: [apple, pine, rdp1, maize, wheat, rice, soynam]
+  models: [gblup, rkhs]
+  seeds: [0, 1, 2]
+  methods: [cv_rand, grp, grp_cvp, rand_cvp]
+
 simulation:
   n_snp: 3000
   n_qtl: 100

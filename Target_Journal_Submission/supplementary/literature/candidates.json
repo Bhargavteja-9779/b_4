@@ -91,12 +91,6 @@
   "title": "Conformal prediction with conditional guarantees"
  },
  {
-  "key": "dunn2023",
-  "author": "Dunn",
-  "year": 2023,
-  "title": "Distribution-Free Prediction Sets for Two-Layer Hierarchical Models"
- },
- {
   "key": "gibbs2021",
   "author": "Gibbs",
   "year": 2021,
@@ -431,5 +425,59 @@
   "author": "Bhattacharyya",
   "year": 2026,
   "title": "Group-weighted conformal prediction"
+ },
+ {
+  "key": "leebarber2026",
+  "author": "Lee",
+  "year": 2026,
+  "title": "Distribution-free inference with hierarchical data"
+ },
+ {
+  "key": "dunn2023",
+  "author": "Dunn",
+  "year": 2023,
+  "title": "Distribution-Free Prediction Sets for Two-Layer Hierarchical Models"
+ },
+ {
+  "key": "allohibi2026",
+  "author": "Allohibi",
+  "year": 2026,
+  "title": "Grouped Validation and Conformal Calibration for Clustered Cross-National Data with an Application to Harmonized Learning Outcomes"
+ },
+ {
+  "key": "barber2023beyond",
+  "author": "Barber",
+  "year": 2023,
+  "title": "Conformal prediction beyond exchangeability"
+ },
+ {
+  "key": "balding1995",
+  "author": "Balding",
+  "year": 1995,
+  "title": "A method for quantifying differentiation between populations at multi-allelic loci and its implications for investigating identity and paternity"
+ },
+ {
+  "key": "zhao2011",
+  "author": "Zhao",
+  "year": 2011,
+  "title": "Genome-wide association mapping reveals a rich genetic architecture of complex traits in Oryza sativa"
+ },
+ {
+  "key": "resende2012",
+  "author": "Resende",
+  "year": 2012,
+  "title": "Accuracy of genomic selection methods in a standard data set of loblolly pine (Pinus taeda L.)"
+ },
+ {
+  "key": "kumar2015apple",
+  "author": "Kumar",
+  "year": 2015,
+  "title": "Genome-enabled estimates of additive and nonadditive genetic variances and prediction of apple phenotypes across environments"
+ },
+ {
+  "key": "millet2016",
+  "author": "Millet",
+  "year": 2016,
+  "title": "Genome-wide analysis of yield in Europe: allelic effects vary with drought and heat scenarios"
  }
 ]

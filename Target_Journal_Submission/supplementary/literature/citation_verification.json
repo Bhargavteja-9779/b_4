@@ -1997,5 +1997,262 @@
   "pages": "1171-1199",
   "type": "article",
   "sim": 1.0
+ },
+ {
+  "key": "leebarber2026",
+  "candidate": {
+   "key": "leebarber2026",
+   "author": "Lee",
+   "year": 2026,
+   "title": "Distribution-free inference with hierarchical data"
+  },
+  "status": "VERIFIED",
+  "source": "crossref",
+  "doi": "10.1145/3786352",
+  "title": "Distribution-free inference with hierarchical data",
+  "year": 2026,
+  "authors": [
+   "Lee, Yonghoon",
+   "Barber, Rina",
+   "Willett, Rebecca"
+  ],
+  "container": "ACM Journal of Data Science",
+  "volume": null,
+  "issue": null,
+  "pages": null,
+  "type": "journal-article",
+  "publisher": "Association for Computing Machinery (ACM)"
+ },
+ {
+  "key": "dunn2023",
+  "candidate": {
+   "key": "dunn2023",
+   "author": "Dunn",
+   "year": 2023,
+   "title": "Distribution-Free Prediction Sets for Two-Layer Hierarchical Models"
+  },
+  "status": "VERIFIED",
+  "source": "crossref",
+  "doi": "10.1080/01621459.2022.2060112",
+  "title": "Distribution-Free Prediction Sets for Two-Layer Hierarchical Models",
+  "year": 2022,
+  "authors": [
+   "Dunn, Robin",
+   "Wasserman, Larry",
+   "Ramdas, Aaditya"
+  ],
+  "container": "Journal of the American Statistical Association",
+  "volume": "118",
+  "issue": "544",
+  "pages": "2491-2502",
+  "type": "journal-article",
+  "publisher": "Informa UK Limited"
+ },
+ {
+  "key": "allohibi2026",
+  "candidate": {
+   "key": "allohibi2026",
+   "author": "Allohibi",
+   "year": 2026,
+   "title": "Grouped Validation and Conformal Calibration for Clustered Cross-National Data with an Application to Harmonized Learning Outcomes"
+  },
+  "status": "VERIFIED",
+  "source": "crossref",
+  "doi": "10.3390/math14214055",
+  "title": "Grouped Validation and Conformal Calibration for Clustered Cross-National Data with an Application to Harmonized Learning Outcomes",
+  "year": 2026,
+  "authors": [
+   "Allohibi, Jeza"
+  ],
+  "container": "Mathematics",
+  "volume": "14",
+  "issue": "21",
+  "pages": "4055",
+  "type": "journal-article",
+  "publisher": "MDPI AG"
+ },
+ {
+  "key": "barber2023beyond",
+  "candidate": {
+   "key": "barber2023beyond",
+   "author": "Barber",
+   "year": 2023,
+   "title": "Conformal prediction beyond exchangeability"
+  },
+  "status": "VERIFIED",
+  "source": "crossref",
+  "doi": "10.1214/23-aos2276",
+  "title": "Conformal prediction beyond exchangeability",
+  "year": 2023,
+  "authors": [
+   "Barber, Rina Foygel",
+   "Cand\u00e8s, Emmanuel J.",
+   "Ramdas, Aaditya",
+   "Tibshirani, Ryan J."
+  ],
+  "container": "The Annals of Statistics",
+  "volume": "51",
+  "issue": "2",
+  "pages": "816-845",
+  "type": "journal-article",
+  "publisher": "Institute of Mathematical Statistics"
+ },
+ {
+  "key": "balding1995",
+  "candidate": {
+   "key": "balding1995",
+   "author": "Balding",
+   "year": 1995,
+   "title": "A method for quantifying differentiation between populations at multi-allelic loci and its implications for investigating identity and paternity"
+  },
+  "status": "VERIFIED",
+  "source": "crossref",
+  "doi": "10.1007/bf01441146",
+  "title": "A method for quantifying differentiation between populations at multi-allelic loci and its implications for investigating identity and paternity",
+  "year": 1995,
+  "authors": [
+   "Balding, David J.",
+   "Nichols, Richard A."
+  ],
+  "container": "Genetica",
+  "volume": "96",
+  "issue": "1-2",
+  "pages": "3-12",
+  "type": "journal-article",
+  "publisher": "Springer Science and Business Media LLC"
+ },
+ {
+  "key": "zhao2011",
+  "candidate": {
+   "key": "zhao2011",
+   "author": "Zhao",
+   "year": 2011,
+   "title": "Genome-wide association mapping reveals a rich genetic architecture of complex traits in Oryza sativa"
+  },
+  "status": "VERIFIED",
+  "source": "crossref",
+  "doi": "10.1038/ncomms1467",
+  "title": "Genome-wide association mapping reveals a rich genetic architecture of complex traits in Oryza sativa",
+  "year": 2011,
+  "authors": [
+   "Zhao, Keyan",
+   "Tung, Chih-Wei",
+   "Eizenga, Georgia C.",
+   "Wright, Mark H.",
+   "Ali, M. Liakat",
+   "Price, Adam H.",
+   "Norton, Gareth J.",
+   "Islam, M. Rafiqul",
+   "Reynolds, Andy",
+   "Mezey, Jason",
+   "McClung, Anna M.",
+   "Bustamante, Carlos D.",
+   "McCouch, Susan R."
+  ],
+  "container": "Nature Communications",
+  "volume": "2",
+  "issue": "1",
+  "pages": null,
+  "type": "journal-article",
+  "publisher": "Springer Science and Business Media LLC"
+ },
+ {
+  "key": "resende2012",
+  "candidate": {
+   "key": "resende2012",
+   "author": "Resende",
+   "year": 2012,
+   "title": "Accuracy of genomic selection methods in a standard data set of loblolly pine (Pinus taeda L.)"
+  },
+  "status": "VERIFIED",
+  "source": "crossref",
+  "doi": "10.1534/genetics.111.137026",
+  "title": "Accuracy of Genomic Selection Methods in a Standard Data Set of Loblolly Pine (<i>Pinus taeda</i>L.)",
+  "year": 2012,
+  "authors": [
+   "Resende, M F R",
+   "Mu\u00f1oz, P",
+   "Resende, M D V",
+   "Garrick, D J",
+   "Fernando, R L",
+   "Davis, J M",
+   "Jokela, E J",
+   "Martin, T A",
+   "Peter, G F",
+   "Kirst, M"
+  ],
+  "container": "Genetics",
+  "volume": "190",
+  "issue": "4",
+  "pages": "1503-1510",
+  "type": "journal-article",
+  "publisher": "Oxford University Press (OUP)"
+ },
+ {
+  "key": "kumar2015apple",
+  "candidate": {
+   "key": "kumar2015apple",
+   "author": "Kumar",
+   "year": 2015,
+   "title": "Genome-enabled estimates of additive and nonadditive genetic variances and prediction of apple phenotypes across environments"
+  },
+  "status": "VERIFIED",
+  "source": "crossref",
+  "doi": "10.1534/g3.115.021105",
+  "title": "Genome-Enabled Estimates of Additive and Nonadditive Genetic Variances and Prediction of Apple Phenotypes Across Environments",
+  "year": 2015,
+  "authors": [
+   "Kumar, Satish",
+   "Molloy, Claire",
+   "Mu\u00f1oz, Patricio",
+   "Daetwyler, Hans",
+   "Chagn\u00e9, David",
+   "Volz, Richard"
+  ],
+  "container": "G3 Genes|Genomes|Genetics",
+  "volume": "5",
+  "issue": "12",
+  "pages": "2711-2718",
+  "type": "journal-article",
+  "publisher": "Oxford University Press (OUP)"
+ },
+ {
+  "key": "millet2016",
+  "candidate": {
+   "key": "millet2016",
+   "author": "Millet",
+   "year": 2016,
+   "title": "Genome-wide analysis of yield in Europe: allelic effects vary with drought and heat scenarios"
+  },
+  "status": "VERIFIED",
+  "source": "crossref",
+  "doi": "10.1104/pp.16.00621",
+  "title": "Genome-wide analysis of yield in Europe: allelic effects as functions of drought and heat scenarios",
+  "year": 2016,
+  "authors": [
+   "Millet, Emilie",
+   "Welcker, Claude",
+   "Kruijer, Willem",
+   "Negro, Sandra",
+   "Nicolas, Stephane",
+   "Praud, Sebastien",
+   "Ranc, Nicolas",
+   "Presterl, Thomas",
+   "Tuberosa, Roberto",
+   "Bedo, Zoltan",
+   "Draye, Xavier",
+   "Usadel, Bjoern",
+   "Charcosset, Alain",
+   "van Eeuwijk, Fred",
+   "Tardieu, Francois",
+   "Coupel-Ledru, Aude",
+   "Bauland, Cyril"
+  ],
+  "container": "Plant Physiology",
+  "volume": null,
+  "issue": null,
+  "pages": "pp.00621.2016",
+  "type": "journal-article",
+  "publisher": "Oxford University Press (OUP)"
  }
 ]

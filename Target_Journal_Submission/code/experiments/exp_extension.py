@@ -27,6 +27,12 @@ def run(which: str = "main") -> None:
             for protocol in ("group", "random"):
                 for seed in e["seeds"]:
                     run_unit(ds, protocol, seed, e["models"], cfg, OUT, tag="ext", methods=e["methods"])
+    elif which == "cvp":
+        c = e["cvp"]
+        for name in c["datasets"]:
+            ds = load_dataset(name, cfg)
+            for seed in c["seeds"]:
+                run_unit(ds, "group", seed, c["models"], cfg, OUT, tag="cvp", methods=c["methods"])
     elif which == "sens":
         s = e["sensitivity"]
         for name in s["datasets"]:

@@ -29,18 +29,20 @@ def run_fold(model, ctx: FoldContext, tr: np.ndarray, te: np.ndarray, y_all: np.
     state = getattr(fitted, "state", None)
     out = {"yhat": yhat, "rho": rho_te}
 
-    need_rand = any(m in methods for m in ("gauss", "cv_rand", "rand_norm", "wcp_rand", "wcp_rho"))
-    need_grp = any(m in methods for m in ("grp", "grp_norm", "grp_norm_naive", "grp_mond", "wcp_grp"))
+    need_rand = any(m in methods for m in ("gauss", "cv_rand", "rand_norm", "wcp_rand", "wcp_rho", "rand_cvp"))
+    need_grp = any(m in methods for m in ("grp", "grp_norm", "grp_norm_naive", "grp_mond", "wcp_grp", "grp_cvp"))
     if need_rand:
         t0 = time.perf_counter()
         fr = random_folds(tr, J, rng_for(*key, "rand-inner"))
-        idx_r, pred_r, rho_r, fid_r = crossfit(model, ctx, tr, y_all, fr, seed, state, K, k_rel, reestimate)
+        res_r = crossfit(model, ctx, tr, y_all, fr, seed, state, K, k_rel, reestimate, te if "rand_cvp" in methods else None)
+        idx_r, pred_r, rho_r, fid_r = res_r[:4]
         e_r = y_all[idx_r] - pred_r
         timing["crossfit_random"] = time.perf_counter() - t0
     if need_grp:
         t0 = time.perf_counter()
         fg = group_folds(tr, groups, J, rng_for(*key, "grp-inner"))
-        idx_g, pred_g, rho_g, fid_g = crossfit(model, ctx, tr, y_all, fg, seed, state, K, k_rel, reestimate)
+        res_g = crossfit(model, ctx, tr, y_all, fg, seed, state, K, k_rel, reestimate, te if "grp_cvp" in methods else None)
+        idx_g, pred_g, rho_g, fid_g = res_g[:4]
         e_g = y_all[idx_g] - pred_g
         timing["crossfit_group"] = time.perf_counter() - t0
 
@@ -70,6 +72,10 @@ def run_fold(model, ctx: FoldContext, tr: np.ndarray, te: np.ndarray, y_all: np.
         iv["rand_norm"] = cp.normalized_interval(yhat, rho_te, rho_r, e_r, alpha, uq["min_sigma_frac"], fid_r, uq["normalizer"])
     if "grp" in methods:
         iv["grp"] = cp.symmetric_interval(yhat, e_g, alpha)
+    if "grp_cvp" in methods:
+        iv["grp_cvp"] = cp.cv_plus_interval(res_g[4], fid_g, e_g, alpha)
+    if "rand_cvp" in methods:
+        iv["rand_cvp"] = cp.cv_plus_interval(res_r[4], fid_r, e_r, alpha)
     if "grp_norm" in methods:
         iv["grp_norm"] = cp.normalized_interval(yhat, rho_te, rho_g, e_g, alpha, uq["min_sigma_frac"], fid_g, uq["normalizer"])
     if "grp_norm_naive" in methods:

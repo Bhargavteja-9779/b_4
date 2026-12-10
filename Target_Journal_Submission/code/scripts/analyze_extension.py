@@ -38,37 +38,45 @@ KEY = ["cv_rand", "grp", "grp_norm", "wcp_rand", "wcp_grp", "wcp_rho"]
 
 # --------------------------------------------------------------------------------------------------------------
 def determinism_check(S_ext: pd.DataFrame) -> dict:
-    """The unweighted procedures of the extension runs on the original panels must reproduce the stored original units."""
+    """Re-run check on the original panels (GBLUP/RKHS, seeds 0-4).
+
+    The outer folds, the fitted predictors and the relatedness values must reproduce the stored original units exactly
+    (same seeds).  The inner cross-fitting folds and the split-conformal partition are drawn with a random stream that
+    includes the run tag ('main' vs 'ext'), so the *interval* procedures are re-randomised: their cell-level coverage
+    and width are compared with the original run as a check of stability under re-randomisation.
+    """
     raw = ROOT / "results" / "raw"
-    worst, n_cmp, per = 0.0, 0, {}
-    meths = ["gauss", "pev", "split", "cv_rand", "grp", "grp_norm", "grp_norm_naive", "grp_mond", "rand_norm"]
+    worst_pred, worst_rho, n_cmp = 0.0, 0.0, 0
     for f in sorted((EXT / "raw").glob("ext__*.parquet")):
         if "__timing" in f.name or f.name.split("__")[1] not in OLD:
             continue
         o = raw / f.name.replace("ext__", "main__", 1)
         if not o.exists():
             continue
-        a, b = pd.read_parquet(f), pd.read_parquet(o)
+        a, b = pd.read_parquet(f, columns=["trait", "fold", "line_id", "yhat", "rho"]), pd.read_parquet(o, columns=["trait", "fold", "line_id", "yhat", "rho"])
         key = ["trait", "fold", "line_id"]
         a = a.assign(line_id=a.line_id.astype(str)).set_index(key).sort_index()
         b = b.assign(line_id=b.line_id.astype(str)).set_index(key).sort_index()
         if not a.index.equals(b.index):
-            per[f.name] = "index mismatch"
-            continue
-        d = 0.0
-        for m in meths:
-            for pre in ("lo_", "hi_"):
-                c = pre + m
-                if c in a and c in b and a[c].notna().any():
-                    d = max(d, float(np.nanmax(np.abs(a[c].values.astype(float) - b[c].values.astype(float)))))
-        d = max(d, float(np.nanmax(np.abs(a["yhat"].values.astype(float) - b["yhat"].values.astype(float)))))
-        worst = max(worst, d)
+            return {"error": f"index mismatch in {f.name}"}
+        worst_pred = max(worst_pred, float(np.nanmax(np.abs(a["yhat"].values.astype(float) - b["yhat"].values.astype(float)))))
+        worst_rho = max(worst_rho, float(np.nanmax(np.abs(a["rho"].values.astype(float) - b["rho"].values.astype(float)))))
         n_cmp += 1
-    return {"units_compared": n_cmp, "max_abs_difference_interval_or_prediction": worst, "mismatches": per}
+    S0 = pd.read_csv(ROOT / "results" / "raw_results.csv")
+    S0 = S0[(S0.tag == "main") & S0.model.isin(["gblup", "rkhs"]) & S0.dataset.isin(OLD)]
+    k = ["dataset", "trait", "model", "protocol", "seed", "method"]
+    M = S0.merge(S_ext[S_ext.tag == "ext"], on=k, suffixes=("_main", "_ext"))
+    out = {"units_compared": n_cmp, "max_abs_diff_point_prediction": worst_pred, "max_abs_diff_relatedness": worst_rho,
+           "n_method_cells_compared": int(len(M)), "by_method": {}}
+    for m, g in M.groupby("method"):
+        out["by_method"][m] = {"mean_abs_coverage_diff": float((g.coverage_main - g.coverage_ext).abs().mean()),
+                               "max_abs_coverage_diff": float((g.coverage_main - g.coverage_ext).abs().max()),
+                               "mean_rel_width_diff": float(((g.width_rel_main - g.width_rel_ext) / g.width_rel_main).abs().mean())}
+    return out
 
 
 def shift_index_table(tm: pd.DataFrame, CELL: pd.DataFrame) -> pd.DataFrame:
-    t = tm[(tm.tag == "ext") & (tm.protocol == "group")].copy()
+    t = tm[(tm.tag == "ext") & (tm.protocol == "group") & (tm.dataset != "maize_gg")].copy()
     t["R"] = t["diag_q_group"] / t["diag_q_rand"]
     R = t.groupby(["dataset", "trait"], as_index=False)["R"].mean()
     c = CELL[(CELL.protocol == "group") & (CELL.method == "cv_rand")][["dataset", "trait", "coverage"]].rename(
@@ -92,7 +100,7 @@ def main() -> None:
     S = summarize(df)
     S.to_csv(EXT / "raw_results_extension.csv", index=False)
     SC = cell_means(S)                                    # seeds averaged
-    E = SC[SC.tag == "ext"]
+    E = SC[(SC.tag == "ext") & (SC.dataset != "maize_gg")]
     CELL = E.groupby(["dataset", "trait", "protocol", "method"], as_index=False).mean(numeric_only=True)   # predictors averaged
     CELL["gap"] = (CELL["coverage"] - NOM).abs()
     metrics: dict = {"n_records": int(len(df)), "n_cells_new": int(CELL[CELL.dataset.isin(NEW)][["dataset", "trait"]].drop_duplicates().shape[0]),
@@ -129,7 +137,7 @@ def main() -> None:
     metrics["overall"] = OVR.to_dict(orient="records")
 
     # ---- weighted-conformal diagnostics ---------------------------------------------------------------------------
-    T = tm[tm.tag == "ext"].copy()
+    T = tm[(tm.tag == "ext") & (tm.dataset != "maize_gg")].copy()
     T["ess_frac"] = T["diag_ess_pc"] / T["n_train"]
     DG = T.groupby(["dataset", "protocol"], as_index=False).agg(
         ess_frac_mean=("ess_frac", "mean"), ess_frac_min=("ess_frac", "min"), capped_wcp_rand=("diag_cap_wcp_rand", "mean"),
@@ -137,6 +145,12 @@ def main() -> None:
         folds_all_capped=("diag_cap_wcp_rand", lambda s: float((s >= 0.999).mean())))
     md(DG, TABLES / "ext_table_wcp_diagnostics")
 
+    # ---- sensitivity: maize with the four published genetic groups (Amendment A2) ---------------------------------------
+    GG = SC[(SC.tag == "ext") & (SC.dataset.isin(["maize", "maize_gg"]))]
+    GG = GG.groupby(["dataset", "protocol", "method"], as_index=False).mean(numeric_only=True)
+    GG = GG[GG.method.isin(KEY)]
+    GG["abs_gap"] = (GG["coverage"] - NOM).abs()
+    md(GG[["dataset", "protocol", "method", "coverage", "abs_gap", "width_rel", "iscore_rel"]], TABLES / "ext_table_maize_groups")
     # ---- statistics ---------------------------------------------------------------------------------------------------
     out: dict = {"tests": [], "notes": {"unit": "trait cell (dataset x trait), predictors GBLUP and RKHS averaged, seeds averaged",
                                         "multiplicity": "Holm within family (N: 3 tests, W: 3, S: 2)",
@@ -223,6 +237,17 @@ def main() -> None:
                                                     r=("pearson_r", "mean"), R=("shift_index", "mean"), n_rep=("rep", "nunique")).reset_index()
         md(g, TABLES / "ext_table_simulation")
         metrics["simulation"] = g.to_dict(orient="records")
+        vp = EXT / "simulation_wcp_variants.csv"
+        if vp.exists():
+            v = pd.read_csv(vp)
+            gv = v.groupby(["variant", "scenario", "method"]).agg(coverage=("coverage", "mean"), width_rel=("width_rel", "mean"),
+                                                                 n_rep=("rep", "nunique")).reset_index()
+            fr = sim[sim.method.isin(["wcp_rand", "wcp_grp", "wcp_rho"])].groupby(["scenario", "method"]).agg(
+                coverage=("coverage", "mean"), width_rel=("width_rel", "mean"), n_rep=("rep", "nunique")).reset_index()
+            fr["variant"] = "frozen"
+            gv = pd.concat([fr, gv])
+            md(gv[["variant", "scenario", "method", "n_rep", "coverage", "width_rel"]], TABLES / "ext_table_simulation_wcp_variants")
+            metrics["simulation_wcp_variants"] = gv.to_dict(orient="records")
 
     (EXT / "metrics_extension.json").write_text(json.dumps(metrics, indent=1, default=float))
     (EXT / "statistics_extension.json").write_text(json.dumps(out, indent=1, default=float))

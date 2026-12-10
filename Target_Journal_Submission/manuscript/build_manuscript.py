@@ -50,6 +50,9 @@ PREFIX = "S" if MODE == "supp" else ""
 VER = {r["key"]: r for r in json.load(open(ROOT / "supplementary" / "literature" / "citation_verification.json"))}
 METRICS = json.load(open(RES / "metrics.json"))
 STATS = json.load(open(RES / "statistics.json"))
+_EXT = ROOT / "results" / "extension"
+EXTM = json.load(open(_EXT / "metrics_extension.json")) if (MODE != "quick" and (_EXT / "metrics_extension.json").exists()) else {}
+EXTS = json.load(open(_EXT / "statistics_extension.json")) if (MODE != "quick" and (_EXT / "statistics_extension.json").exists()) else {"tests": []}
 import yaml  # noqa: E402
 AUDIT = json.load(open(ROOT / "results" / "audit" / "leakage_audit.json"))
 DEV = json.load(open(ROOT / "results" / "development" / "dev_normalizer_selection.json"))
@@ -68,8 +71,8 @@ def _fmt(v, f):
 def resolve_number(spec: str) -> str:
     body, _, f = spec.partition("|")
     kind, _, rest = body.partition(":")
-    if kind in ("m", "a", "d", "k"):
-        v = {"m": METRICS, "a": AUDIT, "d": DEV, "k": CONFIG}[kind]
+    if kind in ("m", "a", "d", "k", "x", "xl"):
+        v = {"m": METRICS, "a": AUDIT, "d": DEV, "k": CONFIG, "x": EXTM, "xl": EXTM}[kind]
         for part in rest.split("."):
             v = v[int(part)] if isinstance(v, list) else v[part]
         out = _fmt(v, f)
@@ -82,16 +85,16 @@ def resolve_number(spec: str) -> str:
         if len(df) != 1:
             raise ValueError(f"table lookup not unique: {spec} -> {len(df)} rows")
         out = _fmt(df.iloc[0][col], f)
-    elif kind == "t":
+    elif kind in ("t", "xt"):
         fam, sub, field = rest.split(";")
-        hits = [t for t in STATS["tests"] if t["family"] == fam and sub in t["name"]]
+        hits = [t for t in (STATS if kind == "t" else EXTS)["tests"] if t["family"] == fam and sub in t["name"]]
         if len(hits) != 1:
             raise ValueError(f"stat lookup not unique: {spec} -> {len(hits)} hits")
         v = hits[0][field]
         out = _fmt(v, f)
-    elif kind == "s":   # aggregate over a family of tests: s:family;agg;field[;name substring]
+    elif kind in ("s", "xs"):   # aggregate over a family of tests: s:family;agg;field[;name substring]
         fam, agg, field, *sub = rest.split(";")
-        hits = [h for h in STATS["tests"] if h["family"] == fam and (not sub or sub[0] in h["name"])]
+        hits = [h for h in (STATS if kind == "s" else EXTS)["tests"] if h["family"] == fam and (not sub or sub[0] in h["name"])]
         vals = np.array([h[field] for h in hits if h.get(field) is not None], dtype=float)
         vals = vals[~np.isnan(vals)]
         if len(vals) == 0:
