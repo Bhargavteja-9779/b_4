@@ -11,12 +11,20 @@ from docx.shared import Mm, Pt
 
 ROOT = Path(__file__).resolve().parents[1]
 M = json.load(open(ROOT / "results" / "metrics.json"))
+X = json.load(open(ROOT / "results" / "extension" / "metrics_extension.json"))
+XS = {t["name"][:2]: t for t in json.load(open(ROOT / "results" / "extension" / "statistics_extension.json"))["tests"]}
 T3 = pd.read_csv(ROOT / "tables" / "table3_intervals_group_shift.csv").set_index("key")
-T3B = pd.read_csv(ROOT / "tables" / "table3b_intervals_random_control.csv").set_index("key")
+OV = pd.read_csv(ROOT / "tables" / "ext_table_overall.csv")
+OV = OV[(OV.protocol == "group") & (OV.cells == "all")].set_index("method")
+OVR = pd.read_csv(ROOT / "tables" / "ext_table_overall.csv")
+OVR = OVR[(OVR.protocol == "random") & (OVR.cells == "all")].set_index("method")
+PC = pd.read_csv(ROOT / "tables" / "ext_table_panel_coverage.csv").set_index("panel")
+SS = X["simulation_summary"]
 D = M["derived"]
 
 TITLE = ("Group-wise cross-conformal calibration restores interval coverage for genomic prediction of unseen groups of crop lines, "
-         "whereas relatedness scaling does not improve it")
+         "whereas relatedness scaling and covariate-shift weighting do not")
+NC = f"{X['n_cells_original']} + {X['n_cells_new']}"
 
 paras = [
     "[Date]",
@@ -25,23 +33,27 @@ paras = [
     "Dear Editor,",
     "Genomic selection ranks breeding candidates by predicted genetic value, but breeders also need to know how far a prediction may be from the truth. "
     "We submit a study of whether prediction intervals for genomic prediction keep their stated coverage when the candidates belong to families or groups "
-    "that were not in the training population, which is the usual situation when a programme predicts new crosses. The study uses three public crop panels "
-    f"(wheat, rice and the SoyNAM soybean population; {M['n_trait_cells']} trait cells), four predictors (GBLUP, a kernel mixed model, gradient boosting and a neural network), "
-    "nine interval procedures, predefined seeds (five for the kernel models, three for the two slower models), hypotheses and an analysis plan written before the full evaluation, and Holm-adjusted tests.",
-    f"The main findings are as follows. Leave-groups-out validation lowered the correlation between predictions and phenotypes by {D['accuracy_drop_mean_r']:.2f} on average, and intervals calibrated with "
-    f"random folds under-covered the nominal 90% (random-fold cross-conformal {T3.loc['cv_rand','coverage']:.3f}, split conformal {T3.loc['split','coverage']:.3f}, Gaussian plug-in {T3.loc['gauss','coverage']:.3f}), most clearly "
-    "in SoyNAM, which has real families. Calibrating on residuals from cross-fitting over whole groups restored coverage "
-    f"({T3.loc['grp','coverage']:.3f}) at a {D['width_increase_pct_grp_vs_cv_rand']:.0f}% increase in interval width and one extra cross-fitting pass, and was conservative when there was no shift "
-    f"({T3B.loc['grp','coverage']:.3f}). We also tested a relatedness-scaled refinement that we had designed and pre-specified as the primary expectation (RM-CP). It did not improve on group-wise calibration "
-    "and was significantly worse than group-wise calibration in the ablation on two metrics (the marginal coverage gap and the interval score); an exploratory analysis indicates that the size of the prediction error was unrelated to relatedness in these panels. "
-    "Coverage within individual held-out groups stayed uneven, and ranking candidates by interval lower bounds did not change the selection.",
+    "that were not in the training population, which is the usual situation when a programme predicts new crosses. The study uses seven public crop panels "
+    f"(wheat, rice, the SoyNAM soybean population, apple, loblolly pine, the Rice Diversity Panel and maize; {NC} trait cells), up to four predictors (GBLUP, a kernel mixed model, gradient boosting and a neural network "
+    "on the first three panels; the two kernel predictors on the others), twelve interval procedures including covariate-shift-weighted conformal prediction, predefined seeds, "
+    "hypotheses and an analysis plan written before the evaluation, and Holm-adjusted tests. The four additional panels, the weighted procedures and a known-truth simulation "
+    "were added after the first results in an extension whose protocol was committed to the project repository before any new result was computed, with four amendments that are disclosed.",
+    f"The main findings are as follows. Leave-groups-out validation lowered the correlation between predictions and phenotypes by {D['accuracy_drop_mean_r']:.2f} on average in the first three panels, and intervals calibrated with "
+    f"random folds under-covered the nominal 90% (random-fold cross-conformal {OV.loc['cv_rand','coverage']:.3f} over all {int(OV.loc['grp','n_cells'])} cells; {PC.loc['Rice diversity panel','cv_rand']:.3f} in the Rice Diversity Panel, "
+    f"{PC.loc['SoyNAM','cv_rand']:.3f} in SoyNAM). Calibrating on residuals from cross-fitting over whole groups restored coverage "
+    f"({OV.loc['grp','coverage']:.3f}; within 0.03 of nominal in {int(OV.loc['grp','n_within_0.03'])} of {int(OV.loc['grp','n_cells'])} cells) at one extra cross-fitting pass and a modest increase in width, and the result replicated on the four new panels "
+    f"(Holm-adjusted p = {XS['N1']['p_holm']:.4f} and {XS['N2']['p_holm']:.4f} in the confirmatory tests). The relatedness-scaled refinement that we had designed and pre-specified as the primary expectation (RM-CP) did not improve on group-wise "
+    f"calibration (absolute gap {OV.loc['grp_norm','abs_gap']:.3f} against {OV.loc['grp','abs_gap']:.3f}), because the size of the prediction error did not depend on relatedness. Weighted conformal prediction, the standard remedy for covariate shift, "
+    f"did not replace it: with weights estimated from genotypes it over-covered with much wider intervals when whole groups were held out (coverage {OV.loc['wcp_grp','coverage']:.3f}, relative width {OV.loc['wcp_grp','width_rel']:.1f} against {OV.loc['grp','width_rel']:.1f}). "
+    f"In simulations with known truth, group-wise calibration reached {SS['grp_cov_min_exch']:.2f} to {SS['grp_cov_max_exch']:.2f} whenever the held-out groups were exchangeable with the training groups, and a label-free shift index computed on the training lines tracked "
+    "the coverage deficit of random-fold calibration. Coverage within individual held-out groups stayed uneven, and ranking candidates by interval lower bounds did not change the selection.",
     "We believe the manuscript suits the readership of the Plant Breeding section for three reasons: it addresses a practical problem for breeders with data and code that are public, "
-    "it reports a negative result for a plausible, pre-specified method rather than only the successful part, and it gives concrete recommendations (calibrate by cross-fitting over families "
-    "or clusters, compare random and leave-groups-out accuracy, and report coverage within groups). We do not present group-wise cross-fitting as a new conformal method; it is an application of "
-    "cross-conformal prediction to the structure of breeding data, and the manuscript states the limits of the novelty and of the evidence (three panels, genotype clusters rather than "
-    "families in two of them, retrospective cross-validation).",
+    "it reports negative results for two plausible methods (relatedness scaling and covariate-shift weighting) rather than only the successful part, and it gives concrete recommendations (calibrate by cross-fitting over families "
+    "or clusters, compare random and leave-groups-out accuracy or compute the shift index, and report coverage within groups). We do not present group-wise cross-fitting as a new conformal method: it is an application of "
+    "cross-conformal prediction to the structure of breeding data, closely related to recent theory for hierarchically exchangeable data (Lee, Barber and Willett, 2026), for which we claim no guarantee; the manuscript states the limits of the novelty and of the evidence "
+    "(genotype clusters rather than families in three of the panels, an additive simulation with a weak predictor, only two kernel predictors in the extension, retrospective cross-validation).",
     "Declarations. The work is original, has not been published and is not under consideration elsewhere [authors to confirm]. All authors have approved the submission [authors to confirm]. "
-    "All datasets are public, and the code, frozen configuration, per-line raw results and the scripts that generate every number, table and figure are provided in the submission package "
+    "All datasets are public, and the code, frozen configuration, per-line raw results, the protocol of the extension and the scripts that generate every number, table and figure are provided in the submission package "
     "[repository DOI to be added]. Generative AI use: the study design, code, experiments, statistics, figures and the first draft of the manuscript were produced autonomously by an AI coding agent "
     "under the constraints set by the authors, as declared in the generative-AI statement of the manuscript; the authors are responsible for verifying the content before submission "
     "[authors to complete their verification statement].",

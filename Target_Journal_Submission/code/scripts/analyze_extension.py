@@ -362,9 +362,17 @@ def main() -> None:
 
     (EXT / "metrics_extension.json").write_text(json.dumps(metrics, indent=1, default=float))
     (EXT / "statistics_extension.json").write_text(json.dumps(out, indent=1, default=float))
-    md(pd.DataFrame([{k: v for k, v in t.items() if k in ("family", "name", "n", "n_pairs", "median_diff", "median", "spearman",
-                                                           "p", "p_holm", "rank_biserial", "mae_fit", "mae_constant")}
-                     for t in out["tests"]]), TABLES / "ext_table_statistics", floatfmt=".4f")
+    rows = []
+    for tt in out["tests"]:
+        if "spearman" in tt:
+            stat, kind = tt["spearman"], "Spearman correlation"
+        elif "median_diff" in tt:
+            stat, kind = tt["median_diff"], "median paired difference"
+        else:
+            stat, kind = tt["median"], "median cell coverage"
+        rows.append({"family": tt["family"], "test": tt["name"], "n": tt.get("n_pairs", tt.get("n")), "statistic": stat, "statistic_type": kind,
+                     "rank_biserial": tt.get("rank_biserial", float("nan")), "p": tt["p"], "p_holm": tt["p_holm"]})
+    md(pd.DataFrame(rows).fillna(""), TABLES / "ext_table_statistics", floatfmt=".4f")
     try:
         from relcp.visualization import figures_ext
         figures_ext.make_all(CELL, SI, sim if sp.exists() else None, DG)

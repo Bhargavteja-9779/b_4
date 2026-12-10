@@ -1,9 +1,9 @@
-family,name,n,p,median,p_holm,n_pairs,median_diff,rank_biserial,spearman,mae_fit,mae_constant
-N,N1 cv_rand coverage < 0.90 (new cells),13.0,0.0006103515625,0.8475609756097561,0.001220703125,,,,,,
-N,N2 |gap| group CC < |gap| cv_rand (new cells),,0.0003662109375,,0.0010986328125,13.0,-0.03983739837398381,-0.9560439560439561,,,
-N,N3 |gap| group CC vs RM-CP (new cells),,0.0732421875,,0.0732421875,13.0,-0.005150214592274827,-0.4725274725274725,,,
-W,W group CC vs wcp_rand (all cells),,1.4901161193847656e-08,,4.470348358154297e-08,27.0,-0.059854014598540006,-1.0,,,
-W,W group CC vs wcp_grp (all cells),,1.4901161193847656e-08,,4.470348358154297e-08,27.0,-0.05785953177257497,-1.0,,,
-W,W group CC vs wcp_rho (all cells),,1.5929341316223145e-05,,1.5929341316223145e-05,27.0,-0.01416957026713117,-0.8624338624338624,,,
-S,"S1 Spearman(log R, cv_rand deficit) < 0 (new cells)",13.0,8.056072866047618e-10,,1.6112145732095236e-09,,,,-0.9835164835164836,,
-S,S2 shift-index fit beats constant deficit on new cells,,0.0001220703125,,0.0001220703125,13.0,0.02306000536269428,1.0,,0.009828342378558052,0.03999074376770933
+family,test,n,statistic,statistic_type,rank_biserial,p,p_holm
+N,N1 cv_rand coverage < 0.90 (new cells),13,0.8475609756097561,median cell coverage,,0.0006103515625,0.001220703125
+N,N2 |gap| group CC < |gap| cv_rand (new cells),13,-0.03983739837398381,median paired difference,-0.9560439560439561,0.0003662109375,0.0010986328125
+N,N3 |gap| group CC vs RM-CP (new cells),13,-0.005150214592274827,median paired difference,-0.4725274725274725,0.0732421875,0.0732421875
+W,W group CC vs wcp_rand (all cells),27,-0.059854014598540006,median paired difference,-1.0,1.4901161193847656e-08,4.470348358154297e-08
+W,W group CC vs wcp_grp (all cells),27,-0.05785953177257497,median paired difference,-1.0,1.4901161193847656e-08,4.470348358154297e-08
+W,W group CC vs wcp_rho (all cells),27,-0.01416957026713117,median paired difference,-0.8624338624338624,1.5929341316223145e-05,1.5929341316223145e-05
+S,"S1 Spearman(log R, cv_rand deficit) < 0 (new cells)",13,-0.9835164835164836,Spearman correlation,,8.056072866047618e-10,1.6112145732095236e-09
+S,S2 shift-index fit beats constant deficit on new cells,13,0.02306000536269428,median paired difference,1.0,0.0001220703125,0.0001220703125

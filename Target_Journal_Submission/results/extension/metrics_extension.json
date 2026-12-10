@@ -1,5 +1,5 @@
 {
- "n_records": 506468,
+ "n_records": 511260,
  "n_cells_new": 13,
  "n_cells_original": 14,
  "determinism": {
@@ -1094,47 +1094,92 @@
   {
    "tag": "wcps2",
    "method": "cv_rand",
-   "coverage": 0.8589315525876461,
-   "width_rel": 2.9288553637277497,
+   "coverage": 0.8597662771285476,
+   "width_rel": 2.9515479014265478,
    "n_cells": 4,
    "setting": "10 coordinates, C=0.1",
-   "abs_gap": 0.04106844741235394
+   "abs_gap": 0.04023372287145244
   },
   {
    "tag": "wcps2",
    "method": "grp",
-   "coverage": 0.9073455759599333,
-   "width_rel": 3.319795234002742,
+   "coverage": 0.9063021702838063,
+   "width_rel": 3.3233736365567523,
    "n_cells": 4,
    "setting": "10 coordinates, C=0.1",
-   "abs_gap": 0.007345575959933237
+   "abs_gap": 0.006302170283806308
   },
   {
    "tag": "wcps2",
    "method": "wcp_grp",
-   "coverage": 0.9465776293823038,
-   "width_rel": 4.660009623220078,
+   "coverage": 0.9453255425709516,
+   "width_rel": 4.674705362635845,
    "n_cells": 4,
    "setting": "10 coordinates, C=0.1",
-   "abs_gap": 0.04657762938230381
+   "abs_gap": 0.04532554257095156
   },
   {
    "tag": "wcps2",
    "method": "wcp_rand",
-   "coverage": 0.931135225375626,
-   "width_rel": 4.434015384128346,
+   "coverage": 0.9292570951585977,
+   "width_rel": 4.407015734311578,
    "n_cells": 4,
    "setting": "10 coordinates, C=0.1",
-   "abs_gap": 0.031135225375625963
+   "abs_gap": 0.029257095158597646
   },
   {
    "tag": "wcps2",
    "method": "wcp_rho",
-   "coverage": 0.8756260434056762,
-   "width_rel": 3.0535611899925197,
+   "coverage": 0.8743739565943238,
+   "width_rel": 3.0756318191883185,
    "n_cells": 4,
    "setting": "10 coordinates, C=0.1",
-   "abs_gap": 0.024373956594323842
+   "abs_gap": 0.025626043405676202
+  },
+  {
+   "tag": "wcps3",
+   "method": "cv_rand",
+   "coverage": 0.8643572621035058,
+   "width_rel": 2.9610930407594256,
+   "n_cells": 4,
+   "setting": "10 coordinates, C=10",
+   "abs_gap": 0.03564273789649419
+  },
+  {
+   "tag": "wcps3",
+   "method": "grp",
+   "coverage": 0.9073455759599333,
+   "width_rel": 3.319795234002742,
+   "n_cells": 4,
+   "setting": "10 coordinates, C=10",
+   "abs_gap": 0.007345575959933237
+  },
+  {
+   "tag": "wcps3",
+   "method": "wcp_grp",
+   "coverage": 0.9390651085141903,
+   "width_rel": 5.155197434454605,
+   "n_cells": 4,
+   "setting": "10 coordinates, C=10",
+   "abs_gap": 0.039065108514190316
+  },
+  {
+   "tag": "wcps3",
+   "method": "wcp_rand",
+   "coverage": 0.92779632721202,
+   "width_rel": 5.0248974202538115,
+   "n_cells": 4,
+   "setting": "10 coordinates, C=10",
+   "abs_gap": 0.027796327212019967
+  },
+  {
+   "tag": "wcps3",
+   "method": "wcp_rho",
+   "coverage": 0.8823038397328882,
+   "width_rel": 3.134457766579547,
+   "n_cells": 4,
+   "setting": "10 coordinates, C=10",
+   "abs_gap": 0.01769616026711185
   },
   {
    "tag": "wcps_frozen",
