@@ -373,6 +373,17 @@ def main(mode: str = "full") -> None:
                             "excluded_by_hygiene": (v.get("hygiene") or {}).get("n_excluded", 0)} for k, v in a.items()])
         md(t1, P["tables"] / "table1_datasets")
 
+    # ---------------- development experiment (mouse panel): difficulty-function families + the unscaled group reference -------
+    dev_p = P["results"] / "development" / "dev_normalizer_selection.json"
+    if dev_p.exists():
+        dv = json.loads(dev_p.read_text())
+        rows = [{"variant": f"RM-CP, {d['kind']} difficulty function", "protocol": d["protocol"], "coverage": d["coverage"],
+                 "bin_gap_mean": d["bin_gap_mean"], "width_rel": d["width_rel"], "validity": d["validity"]} for d in dv["detail"]]
+        rows += [{"variant": "Group cross-conformal (no scaling), reference", "protocol": d["protocol"], "coverage": d["coverage"],
+                  "bin_gap_mean": d["bin_gap_mean"], "width_rel": d["width_rel"],
+                  "validity": 0.5 * abs(d["coverage"] - 0.9) + 0.5 * d["bin_gap_mean"]} for d in dv["reference_unnormalised_grp"]]
+        md(pd.DataFrame(rows), P["tables"] / "tableS8_dev_difficulty_function")
+
     # ---------------- derived quantities quoted in the manuscript (so that every number comes from a result file) ----
     ig = metrics["intervals_group"]
     ir = metrics["intervals_random_control"]

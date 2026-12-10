@@ -71,19 +71,18 @@ def fig_workflow(P):
     box(X[0], YT, W, H, "Training lines:\ngenotypes,\nphenotypes,\ngroup labels")
     box(X[1], YT, W, H, "Group cross-fitting:\nleave whole groups\nout, predict the\nheld-out groups")
     box(X[2], YT, W, H, "Held-out residuals $e_i$\nand relatedness $\\rho_i$\nto the fitted lines")
-    box(X[3], YT, W, H, "Difficulty function\n$\\hat\\sigma(\\rho)$ (binned,\ncross-fitted) and $\\hat q$",
-        fc="#ece8fb", ec="#6a4ce2")
+    box(X[3], YT, W, H, "Quantile $\\hat q$ of $|e_i|$\n(group CC); RM-CP:\nof $|e_i|/\\hat\\sigma(\\rho_i)$")
     box(X[0], YB, W, H, "Unlabelled\ncandidates\n(genotypes only)")
     box(X[1], YB, W, H, "Final predictor\nfitted on all\ntraining lines:\n$\\hat y(x)$")
-    box(X[2], YB, W, H, "Relatedness of each\ncandidate to the\ntraining set, $\\rho(x)$")
-    box(X[3], YB, W, H, "RM-CP interval\n$\\hat y(x)\\pm\\hat q\\,\\hat\\sigma(\\rho(x))$", fc="#ece8fb",
-        ec="#6a4ce2", bold=True)
+    box(X[2], YB, W, H, "Relatedness of each\ncandidate to the\ntraining set, $\\rho(x)$\n(RM-CP only)", fc="#ece8fb", ec="#6a4ce2")
+    box(X[3], YB, W, H, "Interval\ngroup CC: $\\hat y\\pm\\hat q$\nRM-CP: $\\hat y\\pm\\hat q\\,\\hat\\sigma(\\rho(x))$",
+        bold=True)
     for k in range(3):
         arrow(X[k] + W, YT + H / 2, X[k + 1], YT + H / 2)
         arrow(X[k] + W, YB + H / 2, X[k + 1], YB + H / 2)
     arrow(X[0] + W / 2, YT, X[1] + W / 2, YB + H)
     arrow(X[3] + W / 2, YT, X[3] + W / 2, YB + H)
-    ax.set_title("RM-CP: relatedness-matched conformal prediction", loc="left")
+    ax.set_title("Group cross-conformal calibration and its relatedness-scaled refinement (RM-CP)", loc="left", fontsize=9)
     _save(fig, P, "fig1_workflow")
 
 
@@ -354,20 +353,20 @@ def fig_rho_matching(tm_like, P):
         ax.set_xlabel("Relatedness $\\rho$ (median, 10-90% range)")
         ax.set_title("Leave-groups-out" if proto == "group" else "Random CV", fontsize=8)
     h, l = axes[0].get_legend_handles_labels()
-    fig.legend(h, l, loc="lower center", ncol=3, fontsize=8, bbox_to_anchor=(0.5, -0.07), columnspacing=1.0, handletextpad=0.4)
+    fig.legend(h, l, loc="lower center", ncol=3, fontsize=8, bbox_to_anchor=(0.5, -0.17), columnspacing=1.0, handletextpad=0.4)
     _save(fig, P, "fig11_relatedness_matching")
 
 
 def fig_distributions(df, P):
-    fig, axes = plt.subplots(1, 3, figsize=(7.0, 2.3))
+    fig, axes = plt.subplots(1, 3, figsize=(7.0, 2.7))
     for ax, ds in zip(axes, ("wheat", "rice", "soynam")):
         d = df[(df.dataset == ds) & (df.tag == "main") & (df.protocol == "group") & (df.model == df.model.iloc[0]) & (df.seed == df.seed.iloc[0])]
         for tr, g in d.groupby("trait"):
             z = (g.y - g.y.mean()) / g.sd_y
-            ax.hist(z, bins=30, histtype="step", lw=2.0, alpha=0.9, label=tr)
+            ax.hist(z, bins=30, histtype="step", lw=1.1, alpha=0.9, label=tr)
         ax.set_title(DS_LABEL[ds], fontsize=8)
         ax.set_xlabel("standardised phenotype")
-        ax.legend(fontsize=8, ncol=1)
+        ax.legend(fontsize=6.5, ncol=2, loc="upper center", bbox_to_anchor=(0.5, -0.36), frameon=False, columnspacing=0.8, handlelength=1.2)
     _save(fig, P, "figS1_trait_distributions")
 
 

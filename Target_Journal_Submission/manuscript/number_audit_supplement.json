@@ -1,0 +1,18 @@
+[
+ {
+  "placeholder": "m:n_trait_cells|d",
+  "value": "14"
+ },
+ {
+  "placeholder": "d:validity_by_kind.binned|.4f",
+  "value": "0.0173"
+ },
+ {
+  "placeholder": "d:validity_by_kind.linear|.4f",
+  "value": "0.0190"
+ },
+ {
+  "placeholder": "d:validity_by_kind.isotonic|.4f",
+  "value": "0.0800"
+ }
+]

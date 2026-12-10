@@ -80,7 +80,9 @@ def severity_vs_coverage(PMc: pd.DataFrame, SC: pd.DataFrame, nominal: float = 0
     for m in cov.columns:
         s = out[["delta_r", m]].dropna()
         r = spearmanr(s.delta_r, s[m])
-        res[m] = {"spearman_delta_r_vs_coverage_minus_nominal": float(r.statistic), "p_unadjusted": float(r.pvalue), "n_cells": int(len(s))}
+        res[m] = {"spearman_delta_r_vs_coverage_minus_nominal": float(r.statistic), "p_unadjusted": float(r.pvalue), "n_cells": int(len(s)),
+                  "min_coverage_minus_nominal": float(s[m].min()), "max_coverage_minus_nominal": float(s[m].max()),
+                  "median_coverage_minus_nominal": float(s[m].median())}
     return out, {"note": "post hoc, exploratory; 14 trait cells, not independent", **res}
 
 

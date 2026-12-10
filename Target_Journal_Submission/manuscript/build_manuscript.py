@@ -60,6 +60,8 @@ USED_NUMBERS: list[dict] = []   # audit trail: every placeholder, its source and
 
 # ----------------------------------------------------------------------------------------------------- numbers
 def _fmt(v, f):
+    if f == "d" and abs(v) >= 1000:   # thousands separator for counts, consistent with the literal counts in the text
+        return format(int(v), ",d")
     return format(v, f) if f else str(v)
 
 
@@ -112,8 +114,13 @@ def resolve_number(spec: str) -> str:
 
 
 # ------------------------------------------------------------------------------------------------- citations
+def _nc(x: str) -> str:
+    """Names stored in capitals by the registry (e.g. PATTERSON) are shown in title case."""
+    return x.title() if len(x) > 1 and x.isupper() else x
+
+
 def _surname(a: str) -> str:
-    return a.split(",")[0].strip() if "," in a else a.strip().split(" ")[-1]
+    return _nc(a.split(",")[0].strip() if "," in a else a.strip().split(" ")[-1])
 
 
 def cite_label(key: str, narrative: bool) -> str:
@@ -136,7 +143,7 @@ def initials(a: str) -> str:
         parts = a.strip().split(" ")
         fam, giv = parts[-1], " ".join(parts[:-1])
     ini = " ".join(p[0].upper() + "." for p in re.split(r"[ \-\.]+", giv.strip()) if p)
-    return f"{fam.strip()}, {ini}".strip().rstrip(",")
+    return f"{_nc(fam.strip())}, {ini}".strip().rstrip(",")
 
 
 def reference_entry(key: str) -> str:
@@ -298,9 +305,12 @@ def add_table(doc, csv: str, colspec: list[tuple[str, str, str]], caption: str, 
             s = "" if pd.isna(v) else (format(v, f) if f and not isinstance(v, str) else str(v))
             cells[j].text = ""
             add_inline(cells[j].paragraphs[0], s, 9)
-    first_text = df[colspec[0][0]].dtype == object
     total = 160.0
-    widths = ([total * 0.38] + [total * 0.62 / (len(colspec) - 1)] * (len(colspec) - 1)) if first_text and len(colspec) > 1 else [total / len(colspec)] * len(colspec)
+    lens = []
+    for col, head, f in colspec:
+        vals = [len(str(x)) if isinstance(x, str) else (len(format(x, f)) if f and not pd.isna(x) else 4) for x in df[col].tolist()]
+        lens.append(float(min(max(max(vals + [3]), max(len(w) for w in head.split()), 5), 34)) + 3.0)
+    widths = [total * x / sum(lens) for x in lens]
     t.autofit = False
     for r in t.rows:
         for j, c in enumerate(r.cells):
@@ -358,7 +368,18 @@ def main() -> None:
         SRC.write_text(text + "\n")
     else:
         text = SRC.read_text()
-    text = re.sub(r"\{\{([^}]+)\}\}", lambda m: resolve_number(m.group(1)), text)
+    failures: list[str] = []
+
+    def _safe(m):
+        try:
+            return resolve_number(m.group(1))
+        except Exception as e:   # collect every failing placeholder, report together
+            failures.append(f"{{{{{m.group(1)}}}}} -> {type(e).__name__}: {e}")
+            return "?"
+
+    text = re.sub(r"\{\{([^}]+)\}\}", _safe, text)
+    if failures:
+        raise ValueError(f"{len(failures)} placeholder(s) failed:\n  " + "\n  ".join(failures))
     for bad in ("TODO", "TBD", "FIXME", "XXX", "{{", "}}", "nan%", " nan "):
         if bad in text:
             raise ValueError(f"unfinished text marker in manuscript source: {bad!r}")
@@ -395,6 +416,7 @@ def main() -> None:
         elif b.startswith("@wordcount"):
             wc_par = para(doc, "", 11, italic=True, space_after=8)   # filled at the end
         elif b.startswith("@back:"):
+            in_body = False
             head, *rest = b.split("\n")
             para(doc, head[len("@back:"):].strip(), 14, bold=True, space_after=4, keep_next=True)
             if rest:

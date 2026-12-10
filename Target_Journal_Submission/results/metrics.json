@@ -1744,32 +1744,50 @@
   "cv_rand": {
    "spearman_delta_r_vs_coverage_minus_nominal": -0.9208791208791209,
    "p_unadjusted": 2.9815431614565473e-06,
-   "n_cells": 14
+   "n_cells": 14,
+   "min_coverage_minus_nominal": -0.10160642570281131,
+   "max_coverage_minus_nominal": 0.01380778588807785,
+   "median_coverage_minus_nominal": -0.03011126868824482
   },
   "gauss": {
    "spearman_delta_r_vs_coverage_minus_nominal": -0.8901098901098902,
    "p_unadjusted": 1.9985404224781275e-05,
-   "n_cells": 14
+   "n_cells": 14,
+   "min_coverage_minus_nominal": -0.09334306924668367,
+   "max_coverage_minus_nominal": -0.0029542920847268617,
+   "median_coverage_minus_nominal": -0.02417918753478021
   },
   "grp": {
    "spearman_delta_r_vs_coverage_minus_nominal": -0.8008805726386151,
    "p_unadjusted": 0.0005771389515662825,
-   "n_cells": 14
+   "n_cells": 14,
+   "min_coverage_minus_nominal": -0.002392877017250994,
+   "max_coverage_minus_nominal": 0.024878345498783427,
+   "median_coverage_minus_nominal": 0.006176220031641699
   },
   "grp_norm": {
    "spearman_delta_r_vs_coverage_minus_nominal": -0.5076923076923077,
    "p_unadjusted": 0.06383915813376863,
-   "n_cells": 14
+   "n_cells": 14,
+   "min_coverage_minus_nominal": -0.039598540145985406,
+   "max_coverage_minus_nominal": 0.03924191750278705,
+   "median_coverage_minus_nominal": 0.009084585420144675
   },
   "pev": {
    "spearman_delta_r_vs_coverage_minus_nominal": -0.8857142857142857,
    "p_unadjusted": 2.5040044989174716e-05,
-   "n_cells": 14
+   "n_cells": 14,
+   "min_coverage_minus_nominal": -0.0776013143483022,
+   "max_coverage_minus_nominal": 0.028832116788321205,
+   "median_coverage_minus_nominal": -0.007518383481946056
   },
   "split": {
    "spearman_delta_r_vs_coverage_minus_nominal": -0.8725274725274725,
    "p_unadjusted": 4.680621207250763e-05,
-   "n_cells": 14
+   "n_cells": 14,
+   "min_coverage_minus_nominal": -0.10304855786783496,
+   "max_coverage_minus_nominal": 0.012043795620437892,
+   "median_coverage_minus_nominal": -0.0211906968693642
   }
  },
  "exploratory_soynam_cluster_alignment": {
