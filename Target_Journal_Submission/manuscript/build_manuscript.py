@@ -309,9 +309,11 @@ def add_table(doc, csv: str, colspec: list[tuple[str, str, str]], caption: str, 
     lens = []
     for col, head, f in colspec:
         vals = [len(str(x)) if isinstance(x, str) else (len(format(x, f)) if f and not pd.isna(x) else 4) for x in df[col].tolist()]
-        lens.append(float(min(max(max(vals + [3]), max(len(w) for w in head.split()), 5), 34)) + 3.0)
+        lens.append(float(min(max(1.1 * max(vals + [3]), 1.45 * max(len(w) for w in head.split()), 5), 36)) + 3.0)
     widths = [total * x / sum(lens) for x in lens]
     t.autofit = False
+    for j, col in enumerate(t.columns):
+        col.width = Mm(widths[j])
     for r in t.rows:
         for j, c in enumerate(r.cells):
             c.width = Mm(widths[j])

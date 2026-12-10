@@ -125,3 +125,6 @@ soynam {'n_lines': 1385, 'n_markers_after_qc': 4315, 'n_groups': 10, 'exact_dupl
 /home/user/b_4/Target_Journal_Submission/code/src/relcp/data/loaders.py:131: RuntimeWarning: invalid value encountered in cast
   X = G.values.astype(np.float32)
 2026-12-10 03:29:29,055 dataset soynam: 1385 lines x 4315 markers, 10 groups
+2026-12-10 03:31:03,978 main soynam group s0 trait=yield done
+2026-12-10 03:32:32,745 main soynam random s0 trait=yield done
+2026-12-10 03:32:32,783 stage main finished in 5.8 min
