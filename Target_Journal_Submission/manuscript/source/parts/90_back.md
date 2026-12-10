@@ -17,6 +17,6 @@ This study, from the choice of research question through the experiments, statis
 We thank the maintainers of the public datasets and software used.
 
 @back:Supplementary material
-Supplementary Tables S1–S13 (point accuracy, random-validation control, breakdowns by predictor and by panel, group-bootstrap coverage intervals, ablation, robustness, efficiency, selection, relatedness–error dependence, worst-covered groups and every statistical test) and Supplementary Figures S1–S4 are in the file Supplementary_Material.docx. The supplementary archive also contains the development experiment for the difficulty function, the literature matrix, the novelty defence, the leakage audit and the simulated review rounds.
+Supplementary Tables S1–S14 (point accuracy, random-validation control, breakdowns by predictor and by panel, group-bootstrap coverage intervals, ablation, robustness, efficiency, selection, relatedness–error dependence, worst-covered groups, every statistical test and the development experiment) and Supplementary Figures S1–S4 are in the file Supplementary_Material.docx. The supplementary archive also contains the literature matrix, the novelty defence, the leakage audit and the simulated review rounds.
 
 @references

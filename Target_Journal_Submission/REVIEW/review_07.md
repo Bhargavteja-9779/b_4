@@ -1,0 +1,11 @@
+# Review round 7 — novelty and significance (simulated reviewer)
+
+Searches repeated in this round: two web searches (grouped/leave-group-out conformal; conformal prediction for genomic prediction in plant breeding) and an OpenAlex lookup. They found no evaluation of grouped cross-conformal calibration for crop genomic prediction on real data, and one closely related general method (group-weighted conformal prediction, Bhattacharyya and Barber, Electron. J. Stat. 2026, verified; DOI 10.1214/26-ejs2506). The earlier literature matrix (`supplementary/literature_matrix.md`) and novelty defence (`supplementary/novelty_defense.md`) remain valid.
+
+| # | Concern | Severity | Verification | Action |
+|---|---|---|---|---|
+| 7.1 | The recommended method is an application of cross-conformal prediction with group folds; the method that was meant to be the novel contribution (RM-CP) failed. Is the paper publishable? | major | Correct: the contribution is empirical (evidence on real crop panels, quantification of the under-coverage and its relation to accuracy loss, a negative result for relatedness scaling, within-group coverage and selection analyses). The manuscript says so in the Discussion (4.4), the cover letter and the title. | **Kept honest framing**; claims were reduced to what the data show. Residual risk: an editor may judge the advance incremental. |
+| 7.2 | The novelty statements must be hedged because the search was not systematic. | major | Intro and 4.4 use "in the literature we searched … we did not find" and "our literature search was not a systematic review". | Kept. |
+| 7.3 | Group-weighted conformal prediction and covariate-shift CP were not discussed. | moderate | Verified and added (see round 2). | **Fixed.** |
+| 7.4 | The related simulated-sesame study (Kumar et al. 2026) overlaps. | moderate | Cited in Intro, 4.1 and 4.4; differences stated (real data, real families, group shift defined by held-out groups, comparison of nine procedures). | Kept. |
+| 7.5 | Significance: modest effect sizes (0.04–0.05 in coverage on average). | moderate | The average hides large deficits in SoyNAM (random-fold coverage 0.815; −0.10 in the worst cell). Stated in 3.2 and 3.7. | Kept. |

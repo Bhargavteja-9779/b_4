@@ -252,6 +252,34 @@
   "value": "2"
  },
  {
+  "placeholder": "s:H1_accuracy_loss_under_shift;count;p_holm|d",
+  "value": "4"
+ },
+ {
+  "placeholder": "s:H2_baseline_undercoverage_under_shift;count;p_holm|d",
+  "value": "14"
+ },
+ {
+  "placeholder": "s:H3_marginal_validity;count;p_holm|d",
+  "value": "14"
+ },
+ {
+  "placeholder": "s:H4_conditional_validity;count;p_holm|d",
+  "value": "14"
+ },
+ {
+  "placeholder": "s:H5_width_cost;count;p_holm|d",
+  "value": "12"
+ },
+ {
+  "placeholder": "s:ablation;count;p_holm|d",
+  "value": "15"
+ },
+ {
+  "placeholder": "s:selection;count;p_holm|d",
+  "value": "10"
+ },
+ {
   "placeholder": "k:study.device",
   "value": "auto"
  },

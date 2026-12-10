@@ -1,7 +1,10 @@
-# RM-CP: relatedness-matched conformal prediction for genomic selection of unseen groups
+# Group-wise cross-conformal calibration for genomic prediction of unseen groups (code and reproducibility package)
 
 Code, configuration and tests that reproduce every number, table and figure of the manuscript
-*Calibrating genomic prediction intervals for candidates from unseen groups* (target journal: Frontiers in Plant Science).
+*Group-wise cross-conformal calibration restores interval coverage for genomic prediction of unseen groups of crop lines,
+whereas relatedness scaling does not improve it* (target journal: Frontiers in Plant Science).
+The package name `relcp` comes from the relatedness-scaled variant RM-CP that this study was designed to test; the main
+result is that group-wise cross-fitting (key `grp`) restores coverage and the relatedness scaling (key `grp_norm`) does not help.
 
 ## What the code does
 
@@ -11,8 +14,7 @@ on three real crop panels (BGLR wheat, IRRI rice breeding lines, SoyNAM) under
 * **leave-groups-out** 5-fold validation (whole families or genotype clusters held out), and
 * **random** 5-fold validation (exchangeable control).
 
-Interval procedures: Gaussian plug-in, model-based PEV, split conformal, random-fold cross-conformal, group cross-conformal,
-**RM-CP** (group cross-fitting + cross-fitted relatedness-scaled widths, key `grp_norm`), and three ablations
+Interval procedures: Gaussian plug-in, model-based PEV, split conformal, random-fold cross-conformal, group cross-conformal (key `grp`), **RM-CP** (group cross-fitting + cross-fitted relatedness-scaled widths, key `grp_norm`), and three ablations
 (`grp_norm_naive`, `grp_mond`, `rand_norm`). The design (datasets, seeds, hyperparameters, robustness grid) is frozen in
 `config/default.yaml` (`config/quick.yaml` = reduced version for pipeline verification).
 
@@ -23,7 +25,7 @@ python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt            # or: conda env create -f environment.yml
 python -m pytest -q tests                  # 18 unit tests, a few seconds
 python run_all.py --mode quick             # reduced end-to-end run (outputs in ../results/quick)
-python run_all.py --mode full              # complete study (hours on CPU; resumable)
+python run_all.py --mode full              # complete study (about 2.3 h of computation on 4 CPU cores; resumable)
 ```
 
 `run_all.py` stages: `download` (public data with SHA-256 manifest), `audit` (label-free leakage audit), `development`
@@ -76,3 +78,19 @@ records source URLs and checksums.
 * LightGBM and the MLP use fixed, untuned hyperparameters and fewer seeds than the kernel models (compute budget).
 * No finite-sample coverage theorem is claimed for RM-CP; coverage is assessed empirically.
 * Cells of the same dataset share lines and population structure; p-values summarise consistency across the studied cells.
+
+## Observed run times and interruptions (reported run)
+
+Stage wall-clock on 4 CPU cores (no GPU): main 45.7 min (after the last restart; earlier segments were also completed), robustness 84.2 min,
+generalisation 8.8 min, analysis a few minutes, 324 stored result units. The reported run was interrupted four times (once deliberately to add
+diagnostic logging, three times because the cloud container running it was restarted). Because finished units are stored as parquet files and skipped,
+each interruption cost only the unit in progress; seeds are fixed by the configuration, so a recomputed unit is identical. Re-running a stage
+(`--stages ...`) after any change reproduces the same files.
+
+## Verification performed on this package
+
+* `python -m pytest -q tests`: 18 tests pass.
+* `python run_all.py --mode quick` from an empty `results/quick` folder runs end to end (all stages, tables, figures).
+* `python scripts/analyze.py full` regenerates `results/metrics.json`, `results/statistics.json`, all tables and figures from the stored per-line results.
+* `python ../manuscript/build_manuscript.py --pdf` rebuilds the manuscript; every number in it is read from the result files (see `manuscript/number_audit.json`).
+

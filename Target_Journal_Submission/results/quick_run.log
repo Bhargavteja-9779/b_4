@@ -1,0 +1,127 @@
+2026-12-10 03:24:08,300 hardware: {'device': 'cpu', 'cpu_count': 4, 'platform': 'Linux-6.18.44-fc-v1478-x86_64-with-glibc2.39', 'python': '3.13.18', 'torch': '2.15.0+cpu'}
+[skip] BGLR_1.1.4.tar.gz exists
+[skip] BGLR_1.1.4.tar.gz exists
+[skip] SoyNAM_1.6.2.tar.gz exists
+[skip] 2012DSRYT_Predicted_means_FINAL_PUBLIC.csv exists
+[skip] 2012WSRYT_Predicted_means_FINAL_PUBLIC.csv exists
+[skip] MET_crfilt_.90_outliers_removed_for_RRBlup_line_corrected.csv exists
+{
+ "wheat/wheat.RData": "871052338900",
+ "mice/mice.RData": "5aec95f77364",
+ "soynam/soynam.RData": "0baeb6c35a12",
+ "rice/2012DSRYT_Predicted_means_FINAL_PUBLIC.csv": "d5b817991850",
+ "rice/2012WSRYT_Predicted_means_FINAL_PUBLIC.csv": "363b58d24bf4",
+ "rice/MET_crfilt_.90_outliers_removed_for_RRBlup_line_corrected.csv": "2219fa933557"
+}
+wheat {'n_lines': 599, 'n_markers_after_qc': 1183, 'n_groups': 10, 'exact_duplicate_genotype_sets': 0, 'exact_duplicate_sets_spanning_groups': 0, 'near_duplicate_pairs_spanning_groups': 0}
+rice {'n_lines': 315, 'n_markers_after_qc': 2000, 'n_groups': 8, 'exact_duplicate_genotype_sets': 0, 'exact_duplicate_sets_spanning_groups': 0, 'near_duplicate_pairs_spanning_groups': 0}
+/home/user/b_4/Target_Journal_Submission/code/src/relcp/data/loaders.py:131: RuntimeWarning: invalid value encountered in cast
+  X = G.values.astype(np.float32)
+soynam {'n_lines': 1385, 'n_markers_after_qc': 4315, 'n_groups': 10, 'exact_duplicate_genotype_sets': 1, 'exact_duplicate_sets_spanning_groups': 0, 'near_duplicate_pairs_spanning_groups': 0}
+2026-12-10 03:24:28,731 dev_isotonic mice_dev group s100 trait=BMI done
+2026-12-10 03:24:33,414 dev_isotonic mice_dev group s100 trait=BodyLength done
+2026-12-10 03:24:41,241 dev_isotonic mice_dev group s101 trait=BMI done
+2026-12-10 03:24:45,622 dev_isotonic mice_dev group s101 trait=BodyLength done
+2026-12-10 03:24:53,505 dev_isotonic mice_dev random s100 trait=BMI done
+2026-12-10 03:24:57,831 dev_isotonic mice_dev random s100 trait=BodyLength done
+2026-12-10 03:25:05,701 dev_isotonic mice_dev random s101 trait=BMI done
+2026-12-10 03:25:09,859 dev_isotonic mice_dev random s101 trait=BodyLength done
+2026-12-10 03:25:17,504 dev_linear mice_dev group s100 trait=BMI done
+2026-12-10 03:25:21,945 dev_linear mice_dev group s100 trait=BodyLength done
+2026-12-10 03:25:29,790 dev_linear mice_dev group s101 trait=BMI done
+2026-12-10 03:25:33,638 dev_linear mice_dev group s101 trait=BodyLength done
+2026-12-10 03:25:41,272 dev_linear mice_dev random s100 trait=BMI done
+2026-12-10 03:25:45,672 dev_linear mice_dev random s100 trait=BodyLength done
+2026-12-10 03:25:52,860 dev_linear mice_dev random s101 trait=BMI done
+2026-12-10 03:25:57,128 dev_linear mice_dev random s101 trait=BodyLength done
+2026-12-10 03:26:05,084 dev_binned mice_dev group s100 trait=BMI done
+2026-12-10 03:26:08,745 dev_binned mice_dev group s100 trait=BodyLength done
+2026-12-10 03:26:16,432 dev_binned mice_dev group s101 trait=BMI done
+2026-12-10 03:26:20,722 dev_binned mice_dev group s101 trait=BodyLength done
+2026-12-10 03:26:28,641 dev_binned mice_dev random s100 trait=BMI done
+2026-12-10 03:26:32,754 dev_binned mice_dev random s100 trait=BodyLength done
+2026-12-10 03:26:39,844 dev_binned mice_dev random s101 trait=BMI done
+2026-12-10 03:26:43,596 dev_binned mice_dev random s101 trait=BodyLength done
+{
+ "validity_by_kind": {
+  "binned": 0.0173,
+  "linear": 0.019,
+  "isotonic": 0.08
+ },
+ "selected": "binned",
+ "detail": [
+  {
+   "kind": "binned",
+   "protocol": "group",
+   "coverage": 0.9089,
+   "bin_gap_mean": 0.0139,
+   "width_rel": 3.3837,
+   "validity": 0.0114
+  },
+  {
+   "kind": "binned",
+   "protocol": "random",
+   "coverage": 0.9228,
+   "bin_gap_mean": 0.0235,
+   "width_rel": 3.3958,
+   "validity": 0.0232
+  },
+  {
+   "kind": "isotonic",
+   "protocol": "group",
+   "coverage": 0.8822,
+   "bin_gap_mean": 0.0239,
+   "width_rel": 3.1499,
+   "validity": 0.0208
+  },
+  {
+   "kind": "isotonic",
+   "protocol": "random",
+   "coverage": 0.7621,
+   "bin_gap_mean": 0.1403,
+   "width_rel": 2.4535,
+   "validity": 0.1391
+  },
+  {
+   "kind": "linear",
+   "protocol": "group",
+   "coverage": 0.909,
+   "bin_gap_mean": 0.0131,
+   "width_rel": 3.391,
+   "validity": 0.0111
+  },
+  {
+   "kind": "linear",
+   "protocol": "random",
+   "coverage": 0.9255,
+   "bin_gap_mean": 0.0284,
+   "width_rel": 3.4517,
+   "validity": 0.027
+  }
+ ],
+ "reference_unnormalised_grp": [
+  {
+   "protocol": "group",
+   "coverage": 0.902,
+   "bin_gap_mean": 0.0109,
+   "width_rel": 3.321
+  },
+  {
+   "protocol": "random",
+   "coverage": 0.916,
+   "bin_gap_mean": 0.0179,
+   "width_rel": 3.302
+  }
+ ]
+}
+2026-12-10 03:26:43,845 dataset wheat: 599 lines x 1183 markers, 10 groups
+2026-12-10 03:27:11,769 main wheat group s0 trait=GY_env1 done
+2026-12-10 03:27:39,503 main wheat random s0 trait=GY_env1 done
+2026-12-10 03:27:44,409 dataset rice: 315 lines x 2000 markers, 8 groups
+2026-12-10 03:28:08,988 main rice group s0 trait=YLD_DS done
+2026-12-10 03:28:34,887 main rice group s0 trait=YLD_WS done
+2026-12-10 03:28:58,932 main rice random s0 trait=YLD_DS done
+2026-12-10 03:29:24,211 main rice random s0 trait=YLD_WS done
+/home/user/b_4/Target_Journal_Submission/code/src/relcp/data/loaders.py:131: RuntimeWarning: invalid value encountered in cast
+  X = G.values.astype(np.float32)
+2026-12-10 03:29:29,055 dataset soynam: 1385 lines x 4315 markers, 10 groups

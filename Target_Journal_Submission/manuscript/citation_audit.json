@@ -2,6 +2,7 @@
  "cited_keys": [
   "barber2021jackknife",
   "barber2023",
+  "bhattacharyya2026",
   "bostrom2020",
   "clark2012",
   "crossa2017",
@@ -54,11 +55,12 @@
   "xu2026",
   "yun2026"
  ],
- "n_cited": 53,
+ "n_cited": 54,
  "all_verified": true,
  "dois": {
   "barber2021jackknife": "10.1214/20-aos1965",
   "barber2023": "10.1214/23-aos2276",
+  "bhattacharyya2026": "https://doi.org/10.1214/26-ejs2506",
   "bostrom2020": null,
   "clark2012": "10.1186/1297-9686-44-4",
   "crossa2017": "10.1016/j.tplants.2017.08.011",

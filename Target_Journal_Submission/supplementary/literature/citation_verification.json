@@ -353,12 +353,13 @@
    "Henrik Bostr\u00f6m",
    "Ulf Johansson"
   ],
-  "container": null,
-  "volume": null,
+  "container": "Proceedings of Machine Learning Research",
+  "volume": "128",
   "issue": null,
   "pages": "114-133",
   "type": "article",
-  "sim": 1.0
+  "sim": 1.0,
+  "url": "http://proceedings.mlr.press/v128/bostrom20a/bostrom20a.pdf"
  },
  {
   "key": "gibbs2025",
@@ -1362,12 +1363,13 @@
    "Qiwei Ye",
    "Tie\u2010Yan Liu"
   ],
-  "container": "neural information processing systems",
+  "container": "Advances in Neural Information Processing Systems",
   "volume": "30",
   "issue": null,
   "pages": "",
   "type": "conference-paper",
-  "sim": 1.0
+  "sim": 1.0,
+  "url": "https://proceedings.neurips.cc/paper_files/paper/2017/hash/6449f44a102fde848669bdd9eb6b76fa-Abstract.html"
  },
  {
   "key": "paszke2019",
@@ -1546,7 +1548,8 @@
   "issue": "1",
   "pages": "1-30",
   "type": "article",
-  "sim": 1.0
+  "sim": 1.0,
+  "url": "https://jmlr.csail.mit.edu/papers/volume7/demsar06a/demsar06a.pdf"
  },
  {
   "key": "ward1963",
@@ -1970,5 +1973,29 @@
   "pages": "713-724",
   "type": "journal-article",
   "publisher": "Oxford University Press (OUP)"
+ },
+ {
+  "key": "bhattacharyya2026",
+  "candidate": {
+   "key": "bhattacharyya2026",
+   "author": "Bhattacharyya",
+   "year": 2026,
+   "title": "Group-weighted conformal prediction"
+  },
+  "status": "VERIFIED",
+  "source": "openalex",
+  "doi": "https://doi.org/10.1214/26-ejs2506",
+  "title": "Group-weighted conformal prediction",
+  "year": 2026,
+  "authors": [
+   "Aabesh Bhattacharyya",
+   "Rina Foygel Barber"
+  ],
+  "container": "Electronic Journal of Statistics",
+  "volume": "20",
+  "issue": "1",
+  "pages": "1171-1199",
+  "type": "article",
+  "sim": 1.0
  }
 ]

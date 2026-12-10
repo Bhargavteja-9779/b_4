@@ -1,0 +1,7 @@
+2026-12-10 03:23:03,925 hardware: {'device': 'cpu', 'cpu_count': 4, 'platform': 'Linux-6.18.44-fc-v1478-x86_64-with-glibc2.39', 'python': '3.13.18', 'torch': '2.15.0+cpu'}
+wheat {'n_lines': 599, 'n_markers_after_qc': 1183, 'n_groups': 10, 'exact_duplicate_genotype_sets': 0, 'exact_duplicate_sets_spanning_groups': 0, 'near_duplicate_pairs_spanning_groups': 0}
+rice {'n_lines': 315, 'n_markers_after_qc': 10000, 'n_groups': 8, 'exact_duplicate_genotype_sets': 0, 'exact_duplicate_sets_spanning_groups': 0, 'near_duplicate_pairs_spanning_groups': 0}
+/home/user/b_4/Target_Journal_Submission/code/src/relcp/data/loaders.py:131: RuntimeWarning: invalid value encountered in cast
+  X = G.values.astype(np.float32)
+soynam {'n_lines': 5478, 'n_markers_after_qc': 4315, 'n_groups': 40, 'exact_duplicate_genotype_sets': 1, 'exact_duplicate_sets_spanning_groups': 0, 'near_duplicate_pairs_spanning_groups': 0}
+2026-12-10 03:23:17,433 all requested stages finished in 0.2 min

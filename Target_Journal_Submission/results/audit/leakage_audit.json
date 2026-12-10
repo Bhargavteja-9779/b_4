@@ -208,7 +208,7 @@
       }
     },
     "meta": {
-      "source": "SoyNAM::soynam (Song et al. 2017; 40 NAM families, 18 environments 2012-2013)",
+      "source": "SoyNAM::soynam (Song et al. 2017; 40 NAM families, 18 environments 2011-2013)",
       "qc": {
         "n_markers_in": 4611,
         "n_markers_kept": 4315,

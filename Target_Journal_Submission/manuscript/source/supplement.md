@@ -4,7 +4,7 @@ This file accompanies the main manuscript. Every number in the tables is generat
 
 ## Supplementary data description
 
-<<FIGURE|figS1_trait_distributions.png|170|Distributions of the standardised phenotypes of the trait cells analysed in each panel (one outer-fold assignment shown; histograms of the standardised phenotype of all lines with a record).>>
+<<FIGURE|figS1_trait_distributions.png|180|Distributions of the standardised phenotypes of the trait cells analysed in (A) wheat, (B) rice and (C) SoyNAM (histograms of the standardised phenotype of the lines with a record, for one outer-fold assignment).>>
 
 Figure S1 shows that the traits are close to symmetric; SoyNAM line effects have a few outliers in the tails, these were not removed.
 
@@ -22,7 +22,7 @@ Table S1 gives predictive ability, relatedness and relative error by panel and p
 
 <<TABLE|tableS5_coverage_group_bootstrap|dataset:Panel:,method:Procedure:,coverage:Coverage:.3f,ci_lo:Lower 95% limit:.3f,ci_hi:Upper 95% limit:.3f|Coverage under leave-groups-out validation by panel with 95% percentile intervals from a bootstrap that resamples held-out groups (families in SoyNAM, clusters in wheat and rice).>>
 
-<<FIGURE|fig11_relatedness_matching.png|170|Relatedness of the test lines and of the calibration lines to the models that predicted them (median and 10–90% range, means over folds, seeds and trait cells). Left, leave-groups-out validation; right, random cross-validation. Calibration lines are those of random-fold cross-conformal prediction and of group cross-fitting.>>
+<<FIGURE|fig11_relatedness_matching.png|180|Relatedness of the test lines and of the calibration lines to the models that predicted them (median and 10–90% range, means over folds, seeds and trait cells). (A) Leave-groups-out validation; (B) random cross-validation. Calibration lines are those of random-fold cross-conformal prediction and of group cross-fitting.>>
 
 Figure S2 shows the relatedness of the test lines and of the calibration lines of the two cross-fitting schemes, which explains the different calibration of random-fold and group-wise intervals (Section 3.3 of the main text).
 
@@ -36,13 +36,13 @@ Figure S2 shows the relatedness of the test lines and of the calibration lines o
 
 <<TABLE|table7_efficiency|dataset:Panel:,model:Predictor:,protocol:Protocol:,n_train:Training lines:.0f,cost_point_only:Point:.3f,cost_split:Split:.3f,cost_cvrand:Cross-conformal (random):.3f,cost_rmcp:Group CC / RM-CP:.3f,rmcp_over_point_x:Ratio to point:.2f,rmcp_over_cvrand_x:Ratio to random-fold:.2f|Wall-clock cost per outer fold and trait, in seconds (CPU, four cores), averaged over trait cells and seeds, and ratios of the cost of group CC and RM-CP to the cost of fitting the predictor once and to the cost of random-fold cross-conformal prediction.>>
 
-<<FIGURE|fig8_efficiency.png|170|Wall-clock seconds per outer fold and trait of random-fold cross-conformal prediction and of group cross-conformal prediction and RM-CP (which share the cost of one group cross-fitting pass), by panel and predictor under leave-groups-out validation, on a log scale.>>
+<<FIGURE|fig8_efficiency.png|180|Wall-clock seconds per outer fold and trait of random-fold cross-conformal prediction and of group cross-conformal prediction and RM-CP (which share the cost of one group cross-fitting pass), by panel and predictor under leave-groups-out validation, on a log scale.>>
 
 ## Selection decisions
 
 <<TABLE|table9_selection|model:Predictor:,scorer:Ranking score:,mean_z:Mean standardised phenotype of the selected 10%:.3f,bad_rate:Share of selected lines below the trait median:.3f|Quality of the top 10% of test candidates selected by the point prediction or by the lower bound of an interval, under leave-groups-out validation (means over trait cells). PEV lower bounds are available for the kernel models only; intervals of constant width rank candidates as the point prediction does.>>
 
-<<FIGURE|fig10_selection.png|170|Mean standardised phenotype (left) and share below the trait median (right) among the top 10% of candidates selected by the point prediction or by the lower bound of an interval, by predictor under leave-groups-out validation. Bars are means over trait cells; PEV lower bounds are defined for the kernel models only.>>
+<<FIGURE|fig10_selection.png|180|(A) Mean standardised phenotype and (B) share below the trait median among the top 10% of candidates selected by the point prediction or by the lower bound of an interval, by predictor under leave-groups-out validation. Bars are means over trait cells; PEV lower bounds are defined for the kernel models only.>>
 
 ## Relatedness and error
 

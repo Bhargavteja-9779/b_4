@@ -36,7 +36,16 @@ def _style():
     })
 
 
+def _letters(fig):
+    """Label multi-panel figures (A), (B), ... as required by the target journal (panel titles are left-aligned)."""
+    ax = [a for a in fig.axes if a.get_title(loc="left").strip()]
+    if len(ax) >= 2:
+        for i, a in enumerate(ax):
+            a.set_title(f"({chr(65 + i)}) " + a.get_title(loc="left"), loc="left")
+
+
 def _save(fig, P, name):
+    _letters(fig)
     for ext in ("png", "pdf"):
         fig.savefig(P["figures"] / f"{name}.{ext}")
     plt.close(fig)
@@ -389,7 +398,7 @@ def fig_relatedness_error(cells, P):
     a.set_xticklabels(["1\nleast", "2", "3", "4", "5\nmost"])
     a.set_xlabel("Relatedness quintile of the candidate")
     a.set_ylabel("Mean absolute error / cell mean")
-    a.set_title("(a) Error size is flat in relatedness")
+    a.set_title("Error size is flat in relatedness")
     a.legend(loc="upper center", bbox_to_anchor=(0.5, -0.30), ncol=3, columnspacing=1.0, handletextpad=0.4)
     rng = np.random.default_rng(0)
     for k, ds in enumerate(("wheat", "rice", "soynam")):
@@ -401,7 +410,7 @@ def fig_relatedness_error(cells, P):
     b.set_xticklabels([DS_LABEL[d] for d in ("wheat", "rice", "soynam")])
     b.set_ylabel("Spearman r (relatedness, |error|)")
     b.set_ylim(-0.3, 0.3)
-    b.set_title("(b) Rank correlation per trait cell")
+    b.set_title("Rank correlation per trait cell")
     fig.tight_layout()
     _save(fig, P, "fig12_error_vs_relatedness")
 
