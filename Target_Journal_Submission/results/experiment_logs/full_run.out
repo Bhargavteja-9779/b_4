@@ -660,3 +660,16 @@
 2026-12-10 02:38:04,547 rob_inner10 soynam group s1 trait=yield done
 2026-12-10 02:40:03,104 rob_inner10 soynam group s1 trait=protein done
 2026-12-10 02:40:03,230 robustness soynam rob_inner10 done
+2026-12-10 02:41:39,254 rob_alpha0.2 soynam group s0 trait=yield done
+2026-12-10 02:42:36,774 rob_alpha0.2 soynam group s0 trait=protein done
+2026-12-10 02:44:05,749 rob_alpha0.2 soynam group s1 trait=yield done
+2026-12-10 02:45:01,427 rob_alpha0.2 soynam group s1 trait=protein done
+2026-12-10 02:45:01,532 robustness soynam rob_alpha0.2 done
+2026-12-10 02:46:26,121 rob_alpha0.05 soynam group s0 trait=yield done
+2026-12-10 02:47:22,085 rob_alpha0.05 soynam group s0 trait=protein done
+2026-12-10 02:48:46,189 rob_alpha0.05 soynam group s1 trait=yield done
+2026-12-10 02:49:41,301 rob_alpha0.05 soynam group s1 trait=protein done
+2026-12-10 02:49:41,421 robustness soynam rob_alpha0.05 done
+2026-12-10 02:49:41,422 stage robustness finished in 84.2 min
+/home/user/b_4/Target_Journal_Submission/code/src/relcp/data/loaders.py:131: RuntimeWarning: invalid value encountered in cast
+  X = G.values.astype(np.float32)
