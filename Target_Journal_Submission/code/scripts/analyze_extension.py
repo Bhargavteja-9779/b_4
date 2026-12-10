@@ -108,6 +108,15 @@ def main() -> None:
     metrics["determinism"] = determinism_check(S)
     print("determinism:", metrics["determinism"])
 
+    ap = EXT / "audit" / "leakage_audit_extension.json"
+    if ap.exists():
+        a = json.loads(ap.read_text())
+        t1 = pd.DataFrame([{"dataset": k, "lines": v["n_lines"], "markers": v["n_markers_after_qc"], "groups": v["n_groups"],
+                            "group_kind": v["group_kind"], "group_size_min_med_max": "/".join(f"{x:g}" for x in v["group_sizes_min_median_max"]),
+                            "traits": len(v["traits"]), "rel_within": v["mean_relationship_within_groups"],
+                            "rel_between": v["mean_relationship_between_groups"],
+                            "excluded_by_hygiene": (v.get("hygiene") or {}).get("n_excluded", 0)} for k, v in a.items()])
+        md(t1, TABLES / "ext_table_datasets")
     # ---- descriptive table: per panel, group protocol and random protocol --------------------------------------
     rows = []
     for proto in ("group", "random"):

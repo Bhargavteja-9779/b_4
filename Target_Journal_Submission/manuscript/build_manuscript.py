@@ -57,6 +57,9 @@ import yaml  # noqa: E402
 AUDIT = json.load(open(ROOT / "results" / "audit" / "leakage_audit.json"))
 DEV = json.load(open(ROOT / "results" / "development" / "dev_normalizer_selection.json"))
 CONFIG = yaml.safe_load(open(ROOT / "code" / "config" / "default.yaml"))
+CONFIGX = yaml.safe_load(open(ROOT / "code" / "config" / "extension.yaml"))
+_AX = ROOT / "results" / "extension" / "audit" / "leakage_audit_extension.json"
+AUDITX = json.load(open(_AX)) if _AX.exists() else {}
 FONT = "Times New Roman"
 USED_NUMBERS: list[dict] = []   # audit trail: every placeholder, its source and the formatted value
 
@@ -71,8 +74,8 @@ def _fmt(v, f):
 def resolve_number(spec: str) -> str:
     body, _, f = spec.partition("|")
     kind, _, rest = body.partition(":")
-    if kind in ("m", "a", "d", "k", "x", "xl"):
-        v = {"m": METRICS, "a": AUDIT, "d": DEV, "k": CONFIG, "x": EXTM, "xl": EXTM}[kind]
+    if kind in ("m", "a", "d", "k", "x", "ke", "ax"):
+        v = {"m": METRICS, "a": AUDIT, "d": DEV, "k": CONFIG, "x": EXTM, "ke": CONFIGX, "ax": AUDITX}[kind]
         for part in rest.split("."):
             v = v[int(part)] if isinstance(v, list) else v[part]
         out = _fmt(v, f)
