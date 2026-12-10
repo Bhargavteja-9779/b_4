@@ -593,3 +593,30 @@
 2026-12-10 01:37:58,392 rob_markers0.1 soynam group s0 trait=yield done
 2026-12-10 01:38:47,409 rob_markers0.1 soynam group s0 trait=protein done
 2026-12-10 01:40:00,433 rob_markers0.1 soynam group s1 trait=yield done
+2026-12-10 01:40:53,893 rob_markers0.1 soynam group s1 trait=protein done
+2026-12-10 01:40:53,982 robustness soynam rob_markers0.1 done
+2026-12-10 01:42:07,127 rob_markers0.01 soynam group s0 trait=yield done
+2026-12-10 01:42:57,165 rob_markers0.01 soynam group s0 trait=protein done
+2026-12-10 01:44:12,960 rob_markers0.01 soynam group s1 trait=yield done
+2026-12-10 01:45:03,502 rob_markers0.01 soynam group s1 trait=protein done
+2026-12-10 01:45:03,591 robustness soynam rob_markers0.01 done
+2026-12-10 01:46:21,390 rob_noise0.5 soynam group s0 trait=yield done
+2026-12-10 01:47:11,915 rob_noise0.5 soynam group s0 trait=protein done
+2026-12-10 01:48:30,030 rob_noise0.5 soynam group s1 trait=yield done
+2026-12-10 01:49:19,935 rob_noise0.5 soynam group s1 trait=protein done
+2026-12-10 01:49:20,041 robustness soynam rob_noise0.5 done
+2026-12-10 01:50:37,368 rob_noise1.0 soynam group s0 trait=yield done
+2026-12-10 01:51:27,517 rob_noise1.0 soynam group s0 trait=protein done
+2026-12-10 01:52:45,073 rob_noise1.0 soynam group s1 trait=yield done
+2026-12-10 01:53:36,119 rob_noise1.0 soynam group s1 trait=protein done
+2026-12-10 01:53:36,216 robustness soynam rob_noise1.0 done
+2026-12-10 01:54:08,452 rob_outer3 soynam group s0 trait=yield done
+2026-12-10 01:54:29,956 rob_outer3 soynam group s0 trait=protein done
+2026-12-10 01:55:02,022 rob_outer3 soynam group s1 trait=yield done
+2026-12-10 01:55:23,277 rob_outer3 soynam group s1 trait=protein done
+2026-12-10 01:55:23,373 robustness soynam rob_outer3 done
+2026-12-10 01:58:43,460 rob_outer10 soynam group s0 trait=yield done
+2026-12-10 02:02:05,823 rob_outer10 soynam group s0 trait=protein done
+2026-12-10 02:05:25,509 rob_outer10 soynam group s1 trait=yield done
+2026-12-10 02:09:01,630 rob_outer10 soynam group s1 trait=protein done
+2026-12-10 02:09:01,740 robustness soynam rob_outer10 done
