@@ -291,3 +291,18 @@ def test_cv_plus_interval_matches_definition_and_group_folds_are_used():
     ctx = build_fold_context(X, tr)
     a, _ = run_fold(KernelMixedModel("linear"), ctx, tr, te, y, groups, cfg, 0, ("t",), ["grp", "grp_cvp", "rand_cvp"], 0.1)
     assert np.all(a["hi_grp_cvp"] >= a["lo_grp_cvp"]) and np.all(np.isfinite(a["lo_rand_cvp"]))
+
+
+def test_known_truth_simulation_is_deterministic_and_holds_out_whole_groups():
+    from relcp.data.simulate import SCENARIOS, simulate as sim_struct
+
+    scfg = {"n_snp": 400, "n_qtl": 20, "n_groups": 10, "group_size": 12, "n_test_groups": 3, "h2": 0.5}
+    for sc in SCENARIOS:
+        X1, y1, g1, te1 = sim_struct(sc, scfg, np.random.default_rng(3))
+        X2, y2, g2, te2 = sim_struct(sc, scfg, np.random.default_rng(3))
+        assert np.array_equal(X1, X2) and np.array_equal(y1, y2) and np.array_equal(te1, te2), sc.name
+        assert X1.shape[0] == len(y1) == len(g1) and np.isfinite(y1).all()
+        if sc.name == "control_random":
+            continue        # random lines are held out, not whole groups
+        held = set(g1[te1])
+        assert held and all(set(np.where(g1 == k)[0]) <= set(te1) for k in held), sc.name   # every held-out group is held out completely

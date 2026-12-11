@@ -23,7 +23,7 @@ Interval procedures: Gaussian plug-in, model-based PEV, split conformal, random-
 ```bash
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt            # or: conda env create -f environment.yml
-python -m pytest -q tests                  # 22 unit tests, a few seconds
+python -m pytest -q tests                  # 23 unit tests, a few seconds
 python run_all.py --mode quick             # reduced end-to-end run (outputs in ../results/quick)
 python run_all.py --mode full              # complete study incl. the extension (original stages about 2.3 h; extension about 6-8 h on 4 CPU cores; resumable)
 python run_all.py --mode full --stages ext_download,ext_audit,ext_main,ext_extra,ext_cvp,ext_sens,ext_simulation,ext_analysis   # extension only
@@ -51,7 +51,7 @@ src/relcp/
   evaluation/      coverage / width / interval score / conditional-coverage metrics
   statistics/      Wilcoxon tests, bootstrap, cluster bootstrap, Holm
   visualization/   publication figures (PNG + PDF, journal sizing)
-experiments/       dev_normalizer.py (pre-registered rule), exp_main.py, exp_robustness.py, exp_generalization.py, exp_extension.py, exp_simulation.py
+experiments/       dev_normalizer.py (rule fixed before the run), exp_main.py, exp_robustness.py, exp_generalization.py, exp_extension.py, exp_simulation.py
 scripts/           download_data.py, leakage_audit.py, analyze.py (tables, metrics.json, statistics.json, figures), download_extension.py, leakage_audit_extension.py, analyze_extension.py
 tests/             unit tests (conformal validity, REML/PEV, fold construction, leakage checks)
 ```
@@ -88,15 +88,28 @@ records source URLs and checksums. The four extension panels are fetched by `scr
 
 ## Observed run times and interruptions (reported run)
 
-Stage wall-clock on 4 CPU cores (no GPU): main 45.7 min (after the last restart; earlier segments were also completed), robustness 84.2 min,
+**Original study.** Stage wall-clock on 4 CPU cores (no GPU): main 45.7 min (after the last restart; earlier segments were also completed), robustness 84.2 min,
 generalisation 8.8 min, analysis a few minutes, 324 stored result units. The reported run was interrupted four times (once deliberately to add
-diagnostic logging, three times because the cloud container running it was restarted). Because finished units are stored as parquet files and skipped,
-each interruption cost only the unit in progress; seeds are fixed by the configuration, so a recomputed unit is identical. Re-running a stage
-(`--stages ...`) after any change reproduces the same files.
+diagnostic logging, three times because the cloud container running it was restarted). Finished units are stored as parquet files and skipped on
+resume, so each interruption cost only the unit in progress; the seeds and the outer folds are fixed by the configuration, so a recomputed unit gives
+identical point predictions and relatedness values. (The interval procedures that draw random inner partitions are not bit-identical when a unit is
+recomputed under a different run tag; see the determinism check below.)
+
+**Extension study.** 160 `ext` units (seven panels plus the maize published-groups sensitivity panel, GBLUP and RKHS, both protocols, seeds 0-4), 42 group-CV+ units, six
+sensitivity settings (36 units) and the simulation (360 replicate tasks, about 2 min each pass on 2 workers). The summed per-fold timings stored in the raw
+units are about 50 CPU-minutes for the `ext` units, 10 for CV+ and 37 for the sensitivity units; wall-clock was longer because the container was
+restarted twice during the extension (finished units were skipped on resume) and because two concurrent runs on four cores slowed each other
+(one SoyNAM unit took about 18 min instead of about 1.5 min); the logs are in `results/extension/logs/`.
+
+**Determinism check.** The extension re-runs the three original panels with the weighted procedures attached. `analyze_extension.py` compares 60 re-run units
+with the stored original units: point predictions and relatedness values are identical (maximum difference 0), whereas the random-partition procedures
+(random-fold CV, split conformal) differ at the Monte-Carlo level (mean absolute difference in cell coverage 0.004 for random-fold cross-conformal, 0.0006 for
+group cross-conformal; largest single cell 0.02). The numbers are in `results/extension/metrics_extension.json` (key `determinism`). Re-running a stage
+(`--stages ...`) reproduces the stored files of that stage when the run tag is unchanged.
 
 ## Verification performed on this package
 
-* `python -m pytest -q tests`: 22 tests pass.
+* `python -m pytest -q tests`: 23 tests pass.
 * `python run_all.py --mode quick` from an empty `results/quick` folder runs end to end (all stages, tables, figures).
 * `python scripts/analyze.py full` regenerates `results/metrics.json`, `results/statistics.json`, all tables and figures from the stored per-line results.
 * `python ../manuscript/build_manuscript.py --pdf` rebuilds the manuscript; every number in it is read from the result files (see `manuscript/number_audit.json`).

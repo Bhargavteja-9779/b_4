@@ -1,0 +1,21 @@
+2026-12-11 02:50:56,525 dataset apple: 233 lines x 2805 markers, 17 groups
+2026-12-11 02:50:57,043 dataset pine: 861 lines x 3430 markers, 71 groups
+2026-12-11 02:51:03,961 dataset rdp1: 413 lines x 10000 markers, 5 groups
+2026-12-11 02:51:07,330 dataset maize: 246 lines x 10000 markers, 8 groups
+2026-12-11 02:51:07,421 dataset wheat: 599 lines x 1183 markers, 10 groups
+2026-12-11 02:51:10,684 dataset rice: 315 lines x 10000 markers, 8 groups
+/home/user/b_4/Target_Journal_Submission/code/src/relcp/data/loaders.py:131: RuntimeWarning: invalid value encountered in cast
+  X = G.values.astype(np.float32)
+2026-12-11 02:51:15,433 dataset soynam: 5478 lines x 4315 markers, 40 groups
+2026-12-11 02:52:43,401 ext soynam random s2 trait=yield done
+2026-12-11 02:53:28,534 ext soynam random s2 trait=protein done
+2026-12-11 02:54:13,829 ext soynam random s2 trait=oil done
+2026-12-11 02:54:59,805 ext soynam random s2 trait=R8 done
+2026-12-11 02:56:16,898 ext soynam random s3 trait=yield done
+2026-12-11 02:56:59,307 ext soynam random s3 trait=protein done
+2026-12-11 02:57:40,511 ext soynam random s3 trait=oil done
+2026-12-11 02:58:21,671 ext soynam random s3 trait=R8 done
+2026-12-11 02:59:35,714 ext soynam random s4 trait=yield done
+2026-12-11 03:00:18,820 ext soynam random s4 trait=protein done
+2026-12-11 03:00:59,063 ext soynam random s4 trait=oil done
+2026-12-11 03:01:45,550 ext soynam random s4 trait=R8 done

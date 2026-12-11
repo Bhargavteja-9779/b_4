@@ -312,11 +312,24 @@ def add_table(doc, csv: str, colspec: list[tuple[str, str, str]], caption: str, 
             cells[j].text = ""
             add_inline(cells[j].paragraphs[0], s, 9)
     total = 160.0
-    lens = []
+    pad = 4.2
+    needs = []
     for col, head, f in colspec:
         vals = [len(str(x)) if isinstance(x, str) else (len(format(x, f)) if f and not pd.isna(x) else 4) for x in df[col].tolist()]
-        lens.append(float(min(max(1.1 * max(vals + [3]), 1.45 * max(len(w) for w in head.split()), 5), 36)) + 3.0)
-    widths = [total * x / sum(lens) for x in lens]
+        body = min(1.6 * max(vals + [3]), 45.0)
+        words = [w for w in re.split(r"[\s/-]+", head) if w] or [head]
+        hd = 1.8 * max(len(w) for w in words)
+        needs.append(max(body, hd) + pad)
+    is_text = [bool(df[col].map(lambda x: isinstance(x, str)).any()) for col, _, _ in colspec]
+    if sum(needs) <= total:
+        widths = [total * x / sum(needs) for x in needs]
+    else:
+        # keep numeric columns at their natural width; text columns wrap and absorb the shortfall
+        fixed = sum(n for n, tx in zip(needs, is_text) if not tx)
+        flex = sum(n for n, tx in zip(needs, is_text) if tx)
+        avail = max(total - fixed, 18.0 * sum(is_text))
+        widths = [(n * avail / flex if tx else n) for n, tx in zip(needs, is_text)]
+        widths = [w * total / sum(widths) for w in widths] if sum(widths) > total else widths
     t.autofit = False
     for j, col in enumerate(t.columns):
         col.width = Mm(widths[j])
@@ -328,6 +341,13 @@ def add_table(doc, csv: str, colspec: list[tuple[str, str, str]], caption: str, 
             for p in c.paragraphs:
                 p.paragraph_format.space_after = Pt(1)
                 p.paragraph_format.line_spacing = 1.0
+    from docx.oxml import OxmlElement
+    from docx.oxml.ns import qn
+    for i, r in enumerate(t.rows):
+        trPr = r._tr.get_or_add_trPr()
+        trPr.append(OxmlElement("w:cantSplit"))
+        if i == 0:
+            trPr.append(OxmlElement("w:tblHeader"))
     para(doc, "", space_after=8)
     return t
 

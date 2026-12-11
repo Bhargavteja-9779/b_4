@@ -1,4 +1,4 @@
-# Pre-registration of the extension study (written before any extension result was computed)
+# Protocol of the extension study (pre-specification, written before any extension result was computed; time-stamped by the git history, not deposited in an external registry)
 
 Status of this document. The original study (three panels, 14 trait cells, nine interval procedures) was completed and its
 results were read before this extension was designed. This file fixes the extension's design **before any extension number

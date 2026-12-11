@@ -31,13 +31,24 @@ REQUIRED = [
     ("figures", "Figures (PNG and PDF)"),
     ("tables", "Tables (CSV and Markdown)"),
     ("supplementary", "Supplementary material, literature matrix, novelty defence, design"),
-    ("REVIEW/review_01.md", "Simulated reviewer round 1 of 10 (see REVIEW/review_01.md ... review_10.md)"),
+    ("code/config/extension.yaml", "Frozen configuration of the extension study"),
+    ("code/experiments/exp_extension.py", "Extension experiments (seven panels, weighted CP, CV+, sensitivity)"),
+    ("code/experiments/exp_simulation.py", "Known-truth simulation"),
+    ("code/scripts/analyze_extension.py", "Analysis of the extension (tables, statistics, figures)"),
+    ("supplementary/extension_preregistration.md", "Protocol of the extension (time-stamped by git) with amendments A1-A4"),
+    ("results/extension/metrics_extension.json", "Aggregated metrics of the extension"),
+    ("results/extension/statistics_extension.json", "Tests of the extension (families N, W, S)"),
+    ("results/extension/simulation_results.csv", "Simulation replicates"),
+    ("results/extension/raw", "Per-line results of the extension"),
+    ("REVIEW/review_01.md", "Simulated reviewer round 1 of 13 (see REVIEW/review_01.md ... review_13.md)"),
     ("REVIEW/final_audit.md", "Final audit and decision"),
 ]
 CHECKSUM = [
     "manuscript/Final_Manuscript.docx", "manuscript/Final_Manuscript.pdf", "manuscript/cover_letter.docx",
     "supplementary/Supplementary_Material.docx", "supplementary/Supplementary_Material.pdf",
     "results/raw_results.csv", "results/metrics.json", "results/statistics.json",
+    "results/extension/metrics_extension.json", "results/extension/statistics_extension.json", "results/extension/raw_results_extension.csv",
+    "supplementary/extension_preregistration.md",
     "REVIEW/final_audit.md", "REVIEW/rejection_risk_report.md",
 ]
 
@@ -68,7 +79,7 @@ def main() -> None:
         if not ok:
             missing.append(rel)
         lines.append(f"| `{rel}` | {'present' if ok else '**MISSING**'} | {count(p) if ok else '-'} | {what} |")
-    for n in range(1, 11):
+    for n in range(1, 14):
         if not (ROOT / f"REVIEW/review_{n:02d}.md").exists():
             missing.append(f"REVIEW/review_{n:02d}.md")
     lines += ["", "## SHA-256 of the main deliverables", "", "| File | SHA-256 |", "|---|---|"]
@@ -85,6 +96,7 @@ def main() -> None:
                       ("REVIEW/docx_check.json", "re-opened DOCX structure check"),
                       ("REVIEW/claim_evidence_map.md", "claim-to-evidence map"),
                       ("results/audit/leakage_audit.json", "data-leakage audit"),
+                      ("results/extension/audit/leakage_audit_extension.json", "data-leakage audit of the four additional panels"),
                       ("results/experiment_logs/pytest.log", "unit-test log"),
                       ("results/quick_run.log", "from-scratch quick-mode run")]:
         lines.append(f"* `{rel}`: {what} ({'present' if (ROOT / rel).exists() else 'MISSING'}).")

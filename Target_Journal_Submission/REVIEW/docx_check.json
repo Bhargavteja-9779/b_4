@@ -2,9 +2,9 @@
  "main": {
   "file": "manuscript/Final_Manuscript.docx",
   "opens": true,
-  "paragraphs": 180,
-  "tables": 2,
-  "inline_images": 10,
+  "paragraphs": 229,
+  "tables": 6,
+  "inline_images": 13,
   "line_numbering": true,
   "page_number_field": true,
   "page_size_mm": [
@@ -16,7 +16,7 @@
   "fonts": [
    "Times New Roman"
   ],
-  "abstract_words": 316,
+  "abstract_words": 349,
   "has_keywords": true,
   "headings_found": [
    "1 Introduction",
@@ -34,15 +34,15 @@
    "Generative AI statement",
    "Acknowledgments"
   ],
-  "figure_captions": 10,
-  "table_captions": 2,
-  "pdf_pages": 23
+  "figure_captions": 13,
+  "table_captions": 6,
+  "pdf_pages": 33
  },
  "supplement": {
   "file": "supplementary/Supplementary_Material.docx",
   "opens": true,
-  "paragraphs": 52,
-  "tables": 14,
+  "paragraphs": 80,
+  "tables": 27,
   "inline_images": 4,
   "line_numbering": true,
   "page_number_field": true,
@@ -55,7 +55,7 @@
   "fonts": [
    "Times New Roman"
   ],
-  "pdf_pages": 15
+  "pdf_pages": 29
  },
  "cover_letter": {
   "file": "manuscript/cover_letter.docx",

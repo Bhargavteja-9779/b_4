@@ -1,0 +1,14 @@
+/home/user/b_4/Target_Journal_Submission/code/src/relcp/data/loaders.py:131: RuntimeWarning: invalid value encountered in cast
+  X = G.values.astype(np.float32)
+2026-12-11 02:42:13,091 cvp soynam group s0 trait=yield done
+2026-12-11 02:42:53,852 cvp soynam group s0 trait=protein done
+2026-12-11 02:43:37,666 cvp soynam group s0 trait=oil done
+2026-12-11 02:44:17,631 cvp soynam group s0 trait=R8 done
+2026-12-11 02:45:26,167 cvp soynam group s1 trait=yield done
+2026-12-11 02:46:07,386 cvp soynam group s1 trait=protein done
+2026-12-11 02:46:48,007 cvp soynam group s1 trait=oil done
+2026-12-11 02:47:35,597 cvp soynam group s1 trait=R8 done
+2026-12-11 02:48:48,413 cvp soynam group s2 trait=yield done
+2026-12-11 02:49:33,210 cvp soynam group s2 trait=protein done
+2026-12-11 02:50:14,761 cvp soynam group s2 trait=oil done
+2026-12-11 02:50:54,986 cvp soynam group s2 trait=R8 done

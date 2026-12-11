@@ -320,6 +320,26 @@
   "value": "4"
  },
  {
+  "placeholder": "x:determinism.units_compared|d",
+  "value": "60"
+ },
+ {
+  "placeholder": "x:determinism.by_method.grp.mean_abs_coverage_diff|.4f",
+  "value": "0.0006"
+ },
+ {
+  "placeholder": "x:determinism.by_method.cv_rand.mean_abs_coverage_diff|.4f",
+  "value": "0.0038"
+ },
+ {
+  "placeholder": "x:determinism.by_method.grp.max_abs_coverage_diff|.3f",
+  "value": "0.007"
+ },
+ {
+  "placeholder": "x:determinism.by_method.cv_rand.max_abs_coverage_diff|.3f",
+  "value": "0.020"
+ },
+ {
   "placeholder": "ke:uq.wcp_C",
   "value": "1.0"
  },
@@ -402,14 +422,6 @@
  {
   "placeholder": "ke:simulation.n_snp|,d",
   "value": "3,000"
- },
- {
-  "placeholder": "ke:simulation.n_groups",
-  "value": "24"
- },
- {
-  "placeholder": "ke:simulation.group_size",
-  "value": "50"
  },
  {
   "placeholder": "ke:simulation.n_groups",
@@ -1032,6 +1044,22 @@
   "value": "0.073"
  },
  {
+  "placeholder": "x:leave_one_panel_out.max_p_N1|.3f",
+  "value": "0.010"
+ },
+ {
+  "placeholder": "x:leave_one_panel_out.max_p_N2|.3f",
+  "value": "0.006"
+ },
+ {
+  "placeholder": "x:leave_one_panel_out.panels_with_smaller_gap_grp|d",
+  "value": "4"
+ },
+ {
+  "placeholder": "x:leave_one_panel_out.n_new_panels|d",
+  "value": "4"
+ },
+ {
   "placeholder": "c:ext_table_accuracy;dataset=rdp1;random|.2f",
   "value": "0.68"
  },
@@ -1236,8 +1264,104 @@
   "value": "0.904"
  },
  {
+  "placeholder": "c:ext_table_wcp_sensitivity;setting=5 coordinates, C=1;method=wcp_rand;coverage|.3f",
+  "value": "0.922"
+ },
+ {
+  "placeholder": "c:ext_table_wcp_sensitivity;setting=probabilities clipped to [0.1, 0.9];method=wcp_rand;coverage|.3f",
+  "value": "0.935"
+ },
+ {
+  "placeholder": "c:ext_table_wcp_sensitivity;setting=5 coordinates, C=1;method=wcp_rand;width_rel|.1f",
+  "value": "4.2"
+ },
+ {
+  "placeholder": "c:ext_table_wcp_sensitivity;setting=20 coordinates, C=1;method=wcp_rand;width_rel|.1f",
+  "value": "4.9"
+ },
+ {
+  "placeholder": "c:ext_table_wcp_sensitivity;setting=10 coordinates, C=1 (frozen);method=grp;width_rel|.1f",
+  "value": "3.1"
+ },
+ {
+  "placeholder": "c:ext_table_wcp_sensitivity;setting=10 coordinates, C=1 (frozen);method=grp;coverage|.3f",
+  "value": "0.906"
+ },
+ {
+  "placeholder": "c:ext_table_wcp_sensitivity;setting=10 coordinates, C=0.01;method=wcp_rand;coverage|.3f",
+  "value": "0.889"
+ },
+ {
+  "placeholder": "c:ext_table_wcp_sensitivity;setting=10 coordinates, C=0.01;method=wcp_rand;width_rel|.1f",
+  "value": "3.0"
+ },
+ {
+  "placeholder": "c:ext_table_wcp_sensitivity;setting=10 coordinates, C=0.01;method=cv_rand;coverage|.3f",
+  "value": "0.879"
+ },
+ {
+  "placeholder": "c:ext_table_wcp_sensitivity;setting=10 coordinates, C=0.01;method=wcp_grp;coverage|.3f",
+  "value": "0.916"
+ },
+ {
+  "placeholder": "c:ext_table_wcp_sensitivity;setting=10 coordinates, C=0.01;method=wcp_grp;width_rel|.1f",
+  "value": "3.3"
+ },
+ {
   "placeholder": "c:ext_table_overall;protocol=group;cells=all;method=grp;n_cells|d",
   "value": "27"
+ },
+ {
+  "placeholder": "x:cvplus_real.n_cells|d",
+  "value": "27"
+ },
+ {
+  "placeholder": "c:ext_table_cvplus;dataset=[all cells];method=grp_cvp;coverage|.3f",
+  "value": "0.907"
+ },
+ {
+  "placeholder": "c:ext_table_cvplus;dataset=[all cells];method=grp;coverage|.3f",
+  "value": "0.904"
+ },
+ {
+  "placeholder": "c:ext_table_cvplus;dataset=[all cells];method=cv_rand;coverage|.3f",
+  "value": "0.856"
+ },
+ {
+  "placeholder": "c:ext_table_cvplus;dataset=[all cells];method=grp_cvp;width_rel|.2f",
+  "value": "3.11"
+ },
+ {
+  "placeholder": "c:ext_table_cvplus;dataset=[all cells];method=grp;width_rel|.2f",
+  "value": "3.05"
+ },
+ {
+  "placeholder": "x:cvplus_real.median_width_ratio_grpcvp_over_grp|.2f",
+  "value": "1.02"
+ },
+ {
+  "placeholder": "x:cvplus_real.max_abs_cov_diff_grpcvp_vs_grp|.3f",
+  "value": "0.024"
+ },
+ {
+  "placeholder": "c:ext_table_cvplus;dataset=[all cells];method=rand_cvp;coverage|.3f",
+  "value": "0.861"
+ },
+ {
+  "placeholder": "c:ext_table_cvplus;dataset=[all cells];method=cv_rand;coverage|.3f",
+  "value": "0.856"
+ },
+ {
+  "placeholder": "x:cvplus_simulation_summary.max_abs_cov_diff_grpcvp_vs_grp|.3f",
+  "value": "0.004"
+ },
+ {
+  "placeholder": "x:cvplus_simulation_summary.max_width_ratio_grpcvp_over_grp|.3f",
+  "value": "1.013"
+ },
+ {
+  "placeholder": "c:ext_table_simulation_cvplus;scenario=novel_F025;method=grp_cvp;coverage|.3f",
+  "value": "0.892"
  },
  {
   "placeholder": "x:simulation_summary.n_exchangeable_scenarios|d",
@@ -1338,6 +1462,10 @@
  {
   "placeholder": "x:simulation_summary.grp_cov_novel|.3f",
   "value": "0.889"
+ },
+ {
+  "placeholder": "c:ext_table_simulation;scenario=novel_F025;method=grp;se|.3f",
+  "value": "0.005"
  },
  {
   "placeholder": "x:simulation_summary.cv_rand_cov_novel|.3f",

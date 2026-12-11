@@ -208,6 +208,19 @@ def main() -> None:
     Ga = piv("group", NEW + OLD, "gap")
     for m in ("wcp_rand", "wcp_grp", "wcp_rho"):
         fam.append(("W", f"W group CC vs {m} (all cells)", wilcoxon_paired(Ga["grp"].values, Ga[m].values, "two-sided")))
+    # leave-one-panel-out check of the confirmatory tests N1 and N2 (cells within a panel share lines, so panels are the real replicates)
+    lopo = []
+    for ds in NEW:
+        sel = [i for i in Gc.index if i[0] != ds]
+        r1 = wilcoxon_one_sample(Gc.loc[sel, "cv_rand"].values, NOM, "less")
+        r2 = wilcoxon_paired(Gg.loc[sel, "grp"].values, Gg.loc[sel, "cv_rand"].values, "less")
+        lopo.append({"left_out": ds, "n_cells": len(sel), "N1_median_coverage": float(np.median(Gc.loc[sel, "cv_rand"])), "N1_p": r1["p"],
+                     "N2_median_diff": r2["median_diff"], "N2_p": r2["p"]})
+    pan = pd.DataFrame({"deficit_cv_rand": (Gc["cv_rand"] - NOM).groupby(level=0).mean(), "gap_cv_rand": Gg["cv_rand"].groupby(level=0).mean(),
+                        "gap_grp": Gg["grp"].groupby(level=0).mean()})
+    metrics["leave_one_panel_out"] = {"rows": lopo, "max_p_N1": float(max(r["N1_p"] for r in lopo)), "max_p_N2": float(max(r["N2_p"] for r in lopo)),
+                                      "panels_with_smaller_gap_grp": int((pan["gap_grp"] < pan["gap_cv_rand"]).sum()), "n_new_panels": int(len(pan))}
+    md(pd.DataFrame(lopo), TABLES / "ext_table_leave_one_panel_out")
     SI = shift_index_table(tm, CELL)
     new_si, old_si = SI[SI.panel_set == "new"], SI[SI.panel_set == "original"]
     rs = stats.spearmanr(new_si["log_R"], new_si["deficit_cv_rand"], alternative="less")
@@ -307,6 +320,12 @@ def main() -> None:
                                                     n_rep=("rep", "nunique")).reset_index()
         md(g, TABLES / "ext_table_simulation_cvplus")
         metrics["cvplus_simulation"] = g.to_dict(orient="records")
+        pv_ = g.pivot_table(index="scenario", columns="method", values="coverage")
+        pw_ = g.pivot_table(index="scenario", columns="method", values="width_rel")
+        metrics["cvplus_simulation_summary"] = {
+            "max_abs_cov_diff_grpcvp_vs_grp": float((pv_["grp_cvp"] - pv_["grp"]).abs().max()),
+            "max_abs_cov_diff_randcvp_vs_cvrand": float((pv_["rand_cvp"] - pv_["cv_rand"]).abs().max()),
+            "max_width_ratio_grpcvp_over_grp": float((pw_["grp_cvp"] / pw_["grp"]).max())}
 
     # ---- simulation ---------------------------------------------------------------------------------------------------
     sp = EXT / "simulation_results.csv"

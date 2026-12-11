@@ -1,5 +1,27 @@
 [
  {
+  "key": "allohibi2026",
+  "doi": "10.3390/math14214055",
+  "stored_title": "Grouped Validation and Conformal Calibration for Clustered Cross-National Data with an Application to Harmonized Learning Outcomes",
+  "ok": true,
+  "checked_via": "crossref",
+  "crossref_title": "Grouped Validation and Conformal Calibration for Clustered Cross-National Data with an Application to Harmonized Learning Outcomes",
+  "crossref_year": 2026,
+  "title_sim": 1.0,
+  "first_author_match": true
+ },
+ {
+  "key": "balding1995",
+  "doi": "10.1007/bf01441146",
+  "stored_title": "A method for quantifying differentiation between populations at multi-allelic loci and its implications for investigating identity and paternity",
+  "ok": true,
+  "checked_via": "crossref",
+  "crossref_title": "A method for quantifying differentiation between populations at multi-allelic loci and its implications for investigating identity and paternity",
+  "crossref_year": 1995,
+  "title_sim": 1.0,
+  "first_author_match": true
+ },
+ {
   "key": "barber2021jackknife",
   "doi": "10.1214/20-aos1965",
   "stored_title": "Predictive inference with the jackknife+",
@@ -7,6 +29,17 @@
   "checked_via": "crossref",
   "crossref_title": "Predictive inference with the jackknife+",
   "crossref_year": 2021,
+  "title_sim": 1.0,
+  "first_author_match": true
+ },
+ {
+  "key": "barber2023beyond",
+  "doi": "10.1214/23-aos2276",
+  "stored_title": "Conformal prediction beyond exchangeability",
+  "ok": true,
+  "checked_via": "crossref",
+  "crossref_title": "Conformal prediction beyond exchangeability",
+  "crossref_year": 2023,
   "title_sim": 1.0,
   "first_author_match": true
  },
@@ -93,6 +126,17 @@
   "checked_via": "crossref",
   "crossref_title": "Polygenic scoring accuracy varies across the genetic ancestry continuum",
   "crossref_year": 2023,
+  "title_sim": 1.0,
+  "first_author_match": true
+ },
+ {
+  "key": "dunn2023",
+  "doi": "10.1080/01621459.2022.2060112",
+  "stored_title": "Distribution-Free Prediction Sets for Two-Layer Hierarchical Models",
+  "ok": true,
+  "checked_via": "crossref",
+  "crossref_title": "Distribution-Free Prediction Sets for Two-Layer Hierarchical Models",
+  "crossref_year": 2022,
   "title_sim": 1.0,
   "first_author_match": true
  },
@@ -249,12 +293,34 @@
   "first_author_match": true
  },
  {
+  "key": "kumar2015apple",
+  "doi": "10.1534/g3.115.021105",
+  "stored_title": "Genome-Enabled Estimates of Additive and Nonadditive Genetic Variances and Prediction of Apple Phenotypes Across Environments",
+  "ok": true,
+  "checked_via": "crossref",
+  "crossref_title": "Genome-Enabled Estimates of Additive and Nonadditive Genetic Variances and Prediction of Apple Phenotypes Across Environments",
+  "crossref_year": 2015,
+  "title_sim": 1.0,
+  "first_author_match": true
+ },
+ {
   "key": "kumar2026",
   "doi": "10.3389/fpls.2026.2021142",
   "stored_title": "Calibrated genomic selection: split-conformal prediction intervals for deep and linear genomic prediction in simulated sesame (Sesamum indicum L.) panels",
   "ok": true,
   "checked_via": "crossref",
   "crossref_title": "Calibrated genomic selection: split-conformal prediction intervals for deep and linear genomic prediction in simulated sesame (Sesamum indicum L.) panels",
+  "crossref_year": 2026,
+  "title_sim": 1.0,
+  "first_author_match": true
+ },
+ {
+  "key": "leebarber2026",
+  "doi": "10.1145/3786352",
+  "stored_title": "Distribution-free inference with hierarchical data",
+  "ok": true,
+  "checked_via": "crossref",
+  "crossref_title": "Distribution-free inference with hierarchical data",
   "crossref_year": 2026,
   "title_sim": 1.0,
   "first_author_match": true
@@ -299,6 +365,17 @@
   "checked_via": "crossref",
   "crossref_title": "Prediction of Total Genetic Value Using Genome-Wide Dense Marker Maps",
   "crossref_year": 2001,
+  "title_sim": 1.0,
+  "first_author_match": true
+ },
+ {
+  "key": "millet2016",
+  "doi": "10.1104/pp.16.00621",
+  "stored_title": "Genome-wide analysis of yield in Europe: allelic effects as functions of drought and heat scenarios",
+  "ok": true,
+  "checked_via": "crossref",
+  "crossref_title": "Genome-wide analysis of yield in Europe: allelic effects as functions of drought and heat scenarios",
+  "crossref_year": 2016,
   "title_sim": 1.0,
   "first_author_match": true
  },
@@ -364,6 +441,17 @@
   "checked_via": "crossref",
   "crossref_title": "Genome-Wide Regression and Prediction with the BGLR Statistical Package",
   "crossref_year": 2014,
+  "title_sim": 1.0,
+  "first_author_match": true
+ },
+ {
+  "key": "resende2012",
+  "doi": "10.1534/genetics.111.137026",
+  "stored_title": "Accuracy of Genomic Selection Methods in a Standard Data Set of Loblolly Pine (<i>Pinus taeda</i>L.)",
+  "ok": true,
+  "checked_via": "crossref",
+  "crossref_title": "Accuracy of Genomic Selection Methods in a Standard Data Set of Loblolly Pine (<i>Pinus taeda</i>L.)",
+  "crossref_year": 2012,
   "title_sim": 1.0,
   "first_author_match": true
  },
@@ -583,6 +671,17 @@
   "checked_via": "crossref",
   "crossref_title": "Locally adaptive conformal prediction intervals for polygenic score-based phenotype prediction via residual normalization and data-driven stratification",
   "crossref_year": 2026,
+  "title_sim": 1.0,
+  "first_author_match": true
+ },
+ {
+  "key": "zhao2011",
+  "doi": "10.1038/ncomms1467",
+  "stored_title": "Genome-wide association mapping reveals a rich genetic architecture of complex traits in Oryza sativa",
+  "ok": true,
+  "checked_via": "crossref",
+  "crossref_title": "Genome-wide association mapping reveals a rich genetic architecture of complex traits in Oryza sativa",
+  "crossref_year": 2011,
   "title_sim": 1.0,
   "first_author_match": true
  }
