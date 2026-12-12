@@ -1,8 +1,10 @@
 # Group-wise cross-conformal calibration restores interval coverage for genomic prediction of unseen groups of crop lines, whereas relatedness scaling and covariate-shift weighting do not
 
 @meta
-Article type: Original Research (intended journal: Frontiers in Plant Science)
-Authors, affiliations and corresponding author: [to be completed by the authors]
+Article type: Original Research (Frontiers in Plant Science, section Plant Breeding)
+Authors: Bhargav Teja P N and Rajay Vedaraj I S*
+Affiliations: [department, institution, city and country of each author]
+*Correspondence: Rajay Vedaraj I S, Rajay@vit.ac.in
 Running title: Conformal intervals for genomic prediction under group shift
 
 @abstract

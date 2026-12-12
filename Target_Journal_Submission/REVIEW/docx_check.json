@@ -2,7 +2,7 @@
  "main": {
   "file": "manuscript/Final_Manuscript.docx",
   "opens": true,
-  "paragraphs": 229,
+  "paragraphs": 231,
   "tables": 6,
   "inline_images": 13,
   "line_numbering": true,
@@ -60,7 +60,7 @@
  "cover_letter": {
   "file": "manuscript/cover_letter.docx",
   "opens": true,
-  "paragraphs": 12,
+  "paragraphs": 11,
   "tables": 0,
   "inline_images": 0,
   "line_numbering": false,

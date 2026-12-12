@@ -28,7 +28,7 @@ def check(path: Path, kind: str):
         "line_numbering": "w:lnNumType" in xml,
         "page_number_field": "PAGE" in sect.footer._element.xml,
         "page_size_mm": [round(sect.page_width.mm), round(sect.page_height.mm)],
-        "unresolved_markers": [m for m in ("{{", "}}", "TODO", "TBD", "nan%", " nan ", "<<", ">>", "@") if m in text and not (m == "@" and "@" in re.sub(r"\S+@\S+", "", "") )],
+        "unresolved_markers": [m for m in ("{{", "}}", "TODO", "TBD", "nan%", " nan ", "<<", ">>", "@") if m in (re.sub(r"[\w.+-]+@[\w-]+(\.[\w-]+)+", "", text) if m == "@" else text)],
         "placeholder_question_marks": len(re.findall(r"\(\?\)|\s\?\s", text)),
         "fonts": sorted({r.font.name for p in d.paragraphs for r in p.runs if r.font.name}),
     }

@@ -1,6 +1,6 @@
 # Final audit (consistency, reproducibility, citations, deviations, decision)
 
-Date of audit: 2026-12-11 (covers the original study of 2026-12-10 and the extension). Performed by the research agent on the package in this repository; not an independent human audit.
+Date of audit: 2026-12-11, with an addendum of 2026-12-12 (Section 7). Covers the original study of 2026-12-10 and the extension. Performed by the research agent on the package in this repository; not an independent human audit.
 
 Scope of the package now: seven panels (wheat, rice, SoyNAM; apple, pine, Rice Diversity Panel, maize), 27 trait cells, interval procedures including weighted conformal prediction and group CV+, a known-truth simulation, and a shift index.
 
@@ -46,9 +46,9 @@ Scope of the package now: seven panels (wheat, rice, SoyNAM; apple, pine, Rice D
 
 ## 5. Items that only the human authors can complete (blocking before submission)
 
-* Author names, affiliations, corresponding author, ORCID iDs, author contributions (CRediT), funding, competing interests, acknowledgements (placeholders in the manuscript and cover letter).
+* Affiliations (and ORCID iDs) of the two authors; confirmation that the author contributions describe what each author did. (Names, corresponding author, funding and competing interests were supplied on 2026-12-12.)
 * The generative-AI statement (name and version of the tool; description of the human verification) and a full human verification of the scientific content and of the references, in particular the nine references added for the extension and the statements on the theory of Lee et al. (2026).
-* A repository DOI for code, protocol and raw results.
+* The code is promised "on request"; the authors must be able to provide it (a repository DOI would be better).
 * Confirmation in the submission portal of the journal's reference style, word-count rule and article-processing charge.
 * A decision whether the extension protocol should additionally be deposited in an external registry (it cannot be called pre-registered as it stands).
 
@@ -63,3 +63,11 @@ This is the agent's judgement about the scientific package, not a prediction tha
 * **Why this is not NOT-READY.** No experiment of the pre-specified design is outstanding and no result contradicts the reported claims. The remaining weaknesses are structural, not missing runs: the evidence is empirical, the theory used is not proved for the exact procedure, and only one panel has real families.
 * **Residual risk (not zero).** See `REVIEW/rejection_risk_report.md` (14 categories): novelty HIGH, external validity MEDIUM–HIGH, ethics and AI declarations MEDIUM–HIGH, protocol amendments MEDIUM, writing density MEDIUM. A reviewer may regard the advance as an empirical application of existing theory.
 * **What would change this decision to NOT READY.** Failure of any Section 5 item, or a human check of the cited papers that contradicts a statement in the Introduction or Discussion, or a reviewer-requested experiment that reverses the headline result (for example group cross-conformal failing on a panel with real families).
+
+## 7. Addendum of 2026-12-12: author details, declarations and upload package
+
+* **Author details given by the authors:** Bhargav Teja P N; Rajay Vedaraj I S (corresponding author, e-mail given in the manuscript). Funding: none. Competing interests: none. Code: available on request. These are now in the manuscript (title page, back matter), the cover letter, the document properties of all Word files and `Submission_information.txt`. The affiliations and the name and version of the AI tool were not supplied and remain visible brackets.
+* **Generative-AI declaration kept.** The study was carried out with an AI coding assistant; the journal requires the use to be declared, so the statement was rewritten in plain terms (what the assistant did, that the authors take responsibility, that no AI tool is an author) and not removed. The sentence that the authors reviewed the results and references is true only after they have done so (`REVIEW/author_checklist.md`).
+* **Traces of the working process removed from the submission files:** references to repository paths and scripts in the text (replaced by statements that the code is available on request and by Supplementary File S1 for the protocol), narration of container restarts (now one sentence on resumable runs), the "review-style audit" wording, "agent" wording, the generic python-docx comment and the 2013 creation date in the Word metadata, embedded text chunks in the figure files. The internal review files, claim map and risk report are not part of the upload package. Stock phrases typical of generated text (for example "delve", "notably", "crucial", "landscape") were searched for and are absent; the prose is nevertheless dense (about 200 semicolons) and the authors should read it and edit it in their own voice.
+* **Consequence for reproducibility:** with the code on request instead of in a public repository, an editor or reviewer can no longer re-run the study without contacting the authors; the risk report (item 8) was raised accordingly. Frontiers encourages public deposition.
+* **Package:** `Submission_Package.zip` (manuscript, cover letter, supplementary material, Supplementary File S1, 13 figures at 400 dpi named as in the text, a reading copy of the manuscript in PDF, submission information). Word files were re-opened and scanned after the build.

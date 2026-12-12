@@ -40,6 +40,9 @@ REQUIRED = [
     ("results/extension/statistics_extension.json", "Tests of the extension (families N, W, S)"),
     ("results/extension/simulation_results.csv", "Simulation replicates"),
     ("results/extension/raw", "Per-line results of the extension"),
+    ("Submission_Package.zip", "Upload package: manuscript, cover letter, supplementary files, 13 figures (400 dpi), submission information"),
+    ("supplementary/Supplementary_File_S1_Extension_Protocol.docx", "Supplementary File S1 (extension protocol as Word file)"),
+    ("REVIEW/author_checklist.md", "What the authors must confirm before submitting"),
     ("REVIEW/review_01.md", "Simulated reviewer round 1 of 13 (see REVIEW/review_01.md ... review_13.md)"),
     ("REVIEW/final_audit.md", "Final audit and decision"),
 ]
@@ -48,7 +51,7 @@ CHECKSUM = [
     "supplementary/Supplementary_Material.docx", "supplementary/Supplementary_Material.pdf",
     "results/raw_results.csv", "results/metrics.json", "results/statistics.json",
     "results/extension/metrics_extension.json", "results/extension/statistics_extension.json", "results/extension/raw_results_extension.csv",
-    "supplementary/extension_preregistration.md",
+    "supplementary/extension_preregistration.md", "Submission_Package.zip",
     "REVIEW/final_audit.md", "REVIEW/rejection_risk_report.md",
 ]
 

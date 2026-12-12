@@ -502,8 +502,14 @@ def main() -> None:
         check_cross_references(text, len(figures), len(tables))
     if "wc_par" in locals():
         add_inline(wc_par, f"Word count (main text): {n_words:,}; figures: {len(figures)}; tables: {len(tables)}.", 11, italic=True)
-    doc.core_properties.title = title
-    doc.core_properties.author = ""
+    cp = doc.core_properties
+    cp.title = title if MODE != "supp" else "Supplementary material: " + title
+    cp.author = "Bhargav Teja P N; Rajay Vedaraj I S"
+    cp.last_modified_by = ""
+    cp.comments = ""
+    cp.subject = "Original Research, Frontiers in Plant Science"
+    import datetime as _dt
+    cp.created = cp.modified = _dt.datetime.now(_dt.timezone.utc).replace(tzinfo=None)
     doc.save(OUT)
     tag = "" if MODE != "supp" else "_supplement"
     (ROOT / "manuscript" / f"citation_audit{tag}.json").write_text(json.dumps(

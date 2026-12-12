@@ -1,0 +1,25 @@
+Journal: Frontiers in Plant Science (section: Plant Breeding)
+Article type: Original Research
+
+Title:
+Group-wise cross-conformal calibration restores interval coverage for genomic prediction of unseen groups of crop lines, whereas relatedness scaling and covariate-shift weighting do not
+
+Running title: Conformal intervals for genomic prediction under group shift
+
+Authors:
+Bhargav Teja P N
+Rajay Vedaraj I S (corresponding author), Rajay@vit.ac.in
+
+Keywords: conformal prediction; genomic selection; prediction intervals; group shift; covariate shift; relatedness; cross-validation; crop breeding
+
+Funding: no financial support was received.
+Conflict of interest: none.
+Data and code: all datasets are public (see the Data availability statement); the code is available on request.
+
+Files
+1_Manuscript.docx                      main manuscript (title page, abstract, text, references, tables, figure captions)
+2_Cover_letter.docx                    cover letter
+3_Supplementary_Material.docx          Supplementary Tables S1-S27 and Supplementary Figures S1-S4
+4_Supplementary_File_S1_Extension_Protocol.docx   protocol of the extension study
+Figures/Figure_01.png ... Figure_13.png  figures, numbered as in the manuscript (400 dpi)
+Manuscript_reading_copy.pdf            PDF of the manuscript for reading only
